@@ -38,7 +38,7 @@
             </nav>
 
             <div class="hidden shrink-0 lg:block">
-                <a href="{{ $dashboard ?? route('login') }}" class="btn {{ request()->routeIs('home') ? 'bg-white text-ink hover:bg-cream' : 'btn-primary' }} !px-5 !py-2.5">{{ $dashboard ? 'Dashboard' : 'Masuk' }} <span aria-hidden="true">&rarr;</span></a>
+                <a href="{{ $dashboard ?? route('login') }}" class="btn {{ request()->routeIs('home') ? 'bg-white/95 text-ink shadow-lg shadow-ink/10 ring-1 ring-white/60 hover:bg-white' : 'btn-primary' }} !px-6 !py-2.5">{{ $dashboard ? 'Dashboard' : 'Masuk' }}</a>
             </div>
 
             <button @click="open = !open" :aria-expanded="open.toString()" aria-label="Buka menu navigasi" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full {{ request()->routeIs('home') ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5' }} transition lg:hidden">
@@ -50,7 +50,7 @@
             @foreach($nav as [$label, $route, $pattern])
                 <a href="{{ route($route) }}" @click="open = false" class="block rounded-xl px-3 py-2.5 text-sm transition hover:bg-white {{ request()->routeIs($pattern) ? 'font-semibold text-gold' : 'text-ink/75' }}">{{ $label }}</a>
             @endforeach
-            <a href="{{ $dashboard ?? route('login') }}" class="btn btn-primary mt-3 w-full">{{ $dashboard ? 'Dashboard' : 'Masuk' }} <span aria-hidden="true">&rarr;</span></a>
+            <a href="{{ $dashboard ?? route('login') }}" class="btn btn-primary mt-3 w-full">{{ $dashboard ? 'Dashboard' : 'Masuk' }}</a>
         </div>
     </div>
 </header>
