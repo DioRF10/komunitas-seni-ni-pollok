@@ -5,7 +5,7 @@
 
 @theme {
     --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+    --font-serif: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
 
     --color-cream: #fbf4ec;
     --color-peach: #f3dcc8;
