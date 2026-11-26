@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\{Workshop, WorkshopRegistration};
+use Illuminate\Http\Request;
+
+class WorkshopController extends Controller
+{
+    private function rules(): array
+    {
+        return [
+            'judul' => 'required|string|max:150',
+            'deskripsi' => 'required|string',
+            'tanggal' => 'required|date',
+            'waktu_mulai' => 'nullable|date_format:H:i',
+            'lokasi' => 'required|string|max:150',
+            'biaya' => 'required|integer|min:0',
+            'kuota' => 'nullable|integer|min:1',
+            'pengumuman' => 'nullable|string',
+            'status' => 'required|in:draft,dibuka,ditutup,selesai',
+        ];
+    }
+
+    public function index()
+    {
+        return view('admin.workshops.index', [
+            'workshops' => Workshop::withCount([
+                'registrations as lunas_count' => fn ($q) => $q->where('status_pembayaran', 'paid'),
+                'registrations as total_count',
+            ])->orderByDesc('tanggal')->paginate(12),
+        ]);
+    }
+
+    public function create() { return view('admin.workshops.form', ['workshop' => new Workshop(['status' => 'dibuka', 'biaya' => 0])]); }
+
+    public function store(Request $request)
+    {
+        Workshop::create($request->validate($this->rules()));
+        return redirect()->route('admin.workshops.index')->with('status', 'Workshop ditambahkan.');
+    }
+
+    public function show(Workshop $workshop)
+    {
+        return view('admin.workshops.show', ['workshop' => $workshop, 'registrations' => $workshop->registrations()->latest()->get()]);
+    }
+
+    public function edit(Workshop $workshop) { return view('admin.workshops.form', compact('workshop')); }
+
+    public function update(Request $request, Workshop $workshop)
+    {
+        $workshop->update($request->validate($this->rules()));
+        return redirect()->route('admin.workshops.index')->with('status', 'Workshop diperbarui.');
+    }
+
+    public function destroy(Workshop $workshop)
+    {
+        $workshop->delete();
+        return back()->with('status', 'Workshop dihapus.');
+    }
+
+    public function verifikasi(WorkshopRegistration $registration)
+    {
+        abort_unless($registration->status_pembayaran === 'paid', 422, 'Hanya peserta yang sudah membayar yang dapat diverifikasi.');
+        $registration->update(['terverifikasi' => true]);
+        return back()->with('status', 'Peserta diverifikasi.');
+    }
+
+    public function hadir(WorkshopRegistration $registration)
+    {
+        abort_unless($registration->terverifikasi, 422, 'Verifikasi peserta terlebih dahulu.');
+        $registration->update(['hadir' => ! $registration->hadir]);
+        return back();
+    }
+}

@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Http\Controllers\Publik;
+
+use App\Http\Controllers\Controller;
+use App\Models\{Transaction, WorkshopRegistration};
+use Illuminate\Http\Request;
+
+class XenditWebhookController extends Controller
+{
+    // Endpoint: POST /webhook/xendit  (kecualikan dari CSRF di bootstrap/app.php)
+    public function handle(Request $request)
+    {
+        if ($request->header('x-callback-token') !== config('services.xendit.callback_token')) {
+            return response()->json(['message' => 'Token tidak valid'], 401);
+        }
+
+        $reg = WorkshopRegistration::with('workshop')->where('external_id', $request->input('external_id'))->first();
+        if (! $reg) return response()->json(['message' => 'Tidak ditemukan'], 404);
+
+        $status = strtoupper((string) $request->input('status'));
+
+        if (in_array($status, ['PAID', 'SETTLED']) && $reg->status_pembayaran !== 'paid') {
+            $reg->update(['status_pembayaran' => 'paid', 'paid_at' => now()]);
+            // Catat otomatis sebagai kas masuk (idempoten)
+            Transaction::firstOrCreate(
+                ['workshop_registration_id' => $reg->id],
+                ['tipe' => 'masuk', 'kategori' => 'workshop', 'jumlah' => $reg->workshop->biaya,
+                 'tanggal' => today(), 'keterangan' => 'Pendaftaran workshop: ' . $reg->workshop->judul . ' - ' . $reg->nama]
+            );
+        } elseif ($status === 'EXPIRED' && $reg->status_pembayaran === 'pending') {
+            $reg->update(['status_pembayaran' => 'expired']);
+        }
+
+        return response()->json(['message' => 'OK']);
+    }
+}

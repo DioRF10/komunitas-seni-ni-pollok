@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'Komunitas Seni Ni Pollok')</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>[x-cloak]{display:none !important}</style>
+</head>
+<body class="bg-cream font-sans text-ink antialiased">
+@php
+    $nav = [
+        ['Beranda', 'home', 'home'],
+        ['Tentang', 'tentang', 'tentang'],
+        ['Kegiatan', 'events.index', 'events.*'], // halaman acara & penampilan (kegiatan internal tidak tampil ke publik)
+        ['Workshop', 'workshops.index', 'workshop*'],
+        ['Dokumentasi', 'galeri', 'galeri'],
+        ['Kontak', 'kontak', 'kontak'],
+    ];
+    $dashboard = auth()->check() ? route(auth()->user()->isPengurus() ? 'admin.dashboard' : 'member.dashboard') : null;
+@endphp
+
+<header x-data="{ open: false }" class="absolute inset-x-0 top-0 z-30 border-b border-transparent bg-transparent">
+    <div class="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-12">
+        <div class="flex min-h-[76px] items-center justify-between gap-5">
+            <a href="{{ route('home') }}" class="inline-flex shrink-0 items-center" aria-label="Komunitas Seni Ni Pollok — Beranda">
+                <img src="{{ asset('images/logo.png') }}" alt="Komunitas Seni Ni Pollok" class="h-10 w-auto max-w-[150px] object-contain md:max-w-[180px] {{ request()->routeIs('home') ? 'brightness-0 invert' : '' }}">
+            </a>
+
+            <nav class="hidden flex-1 items-center justify-center gap-1 text-sm lg:flex">
+                @foreach($nav as [$label, $route, $pattern])
+                    <a href="{{ route($route) }}"
+                       class="whitespace-nowrap rounded-full px-3.5 py-2 transition {{ request()->routeIs('home') ? (request()->routeIs($pattern) ? 'bg-white/15 font-semibold text-white' : 'text-white/85 hover:bg-white/10 hover:text-white') : (request()->routeIs($pattern) ? 'bg-ink/5 font-semibold text-ink' : 'text-ink/70 hover:bg-ink/5 hover:text-ink') }}">{{ $label }}</a>
+                @endforeach
+            </nav>
+
+            <div class="hidden shrink-0 lg:block">
+                <a href="{{ $dashboard ?? route('login') }}" class="btn {{ request()->routeIs('home') ? 'bg-white text-ink hover:bg-cream' : 'btn-primary' }} !px-5 !py-2.5">{{ $dashboard ? 'Dashboard' : 'Masuk' }} <span aria-hidden="true">&rarr;</span></a>
+            </div>
+
+            <button @click="open = !open" :aria-expanded="open.toString()" aria-label="Buka menu navigasi" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full {{ request()->routeIs('home') ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5' }} transition lg:hidden">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+
+        <div x-show="open" x-cloak x-transition class="absolute inset-x-0 top-full border-x border-b border-ink/10 bg-cream p-4 shadow-lg lg:hidden">
+            @foreach($nav as [$label, $route, $pattern])
+                <a href="{{ route($route) }}" @click="open = false" class="block rounded-xl px-3 py-2.5 text-sm transition hover:bg-white {{ request()->routeIs($pattern) ? 'font-semibold text-gold' : 'text-ink/75' }}">{{ $label }}</a>
+            @endforeach
+            <a href="{{ $dashboard ?? route('login') }}" class="btn btn-primary mt-3 w-full">{{ $dashboard ? 'Dashboard' : 'Masuk' }} <span aria-hidden="true">&rarr;</span></a>
+        </div>
+    </div>
+</header>
+
+@yield('hero')
+
+<main>@yield('content')</main>
+
+<footer class="relative mt-12 overflow-hidden bg-ink text-white/80">
+    <div class="relative mx-auto grid max-w-7xl gap-10 px-6 py-10 lg:grid-cols-3 lg:px-12">
+        <div>
+            <a href="{{ route('home') }}" class="inline-flex" aria-label="Komunitas Seni Ni Pollok â€” Beranda">
+                <img src="{{ asset('images/logo.png') }}" alt="Komunitas Seni Ni Pollok" class="h-14 w-auto max-w-[220px] object-contain">
+            </a>
+            <p class="mt-4 max-w-xs text-sm">Komunitas seni yang berkomitmen melestarikan budaya dan mengembangkan potensi seni di lingkungan kami.</p>
+            <div class="mt-5 flex gap-3 text-white">
+                @if(config('komunitas.instagram'))
+                    <a href="https://instagram.com/{{ config('komunitas.instagram') }}" target="_blank" rel="noopener" aria-label="Instagram" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 hover:bg-white/10">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                    </a>
+                @endif
+                @if(config('komunitas.youtube'))
+                    <a href="{{ config('komunitas.youtube') }}" target="_blank" rel="noopener" aria-label="YouTube" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 hover:bg-white/10">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>
+                    </a>
+                @endif
+                @if(config('komunitas.email'))
+                    <a href="mailto:{{ config('komunitas.email') }}" aria-label="Email" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 hover:bg-white/10">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+                    </a>
+                @endif
+            </div>
+        </div>
+        <div class="text-sm">
+            <p class="mb-3 font-semibold text-white">Navigasi</p>
+            <ul class="space-y-2">
+                @foreach($nav as [$label, $route])<li><a class="hover:text-white" href="{{ route($route) }}">{{ $label }}</a></li>@endforeach
+            </ul>
+        </div>
+        <div class="text-sm">
+            <p class="mb-3 font-semibold text-white">Alamat</p>
+            <div class="flex gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+                <p>{{ config('komunitas.alamat') }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="relative mx-auto max-w-7xl border-t border-white/20 px-6 py-5 text-center text-xs text-white/70 lg:px-12">&copy; {{ date('Y') }} Komunitas Seni Ni Pollok. Semua hak dilindungi.</div>
+</footer>
+</body>
+</html>
