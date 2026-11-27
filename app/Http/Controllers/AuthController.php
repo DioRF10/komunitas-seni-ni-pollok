@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
-    public function showLogin() { return view('auth.login'); }
+    public function showLogin() { return redirect()->route('home')->with('showLoginModal', true); }
 
     public function login(Request $request)
     {
