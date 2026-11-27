@@ -15,7 +15,7 @@
     $nav = [
         ['Beranda', 'home', 'home'],
         ['Tentang', 'tentang', 'tentang'],
-        ['Kegiatan', 'events.index', 'events.*'], // halaman acara & penampilan (kegiatan internal tidak tampil ke publik)
+        ['Penampilan', 'events.index', 'events.*'], // halaman acara & penampilan (kegiatan internal tidak tampil ke publik)
         ['Workshop', 'workshops.index', 'workshop*'],
         ['Dokumentasi', 'galeri', 'galeri'],
         ['Kontak', 'kontak', 'kontak'],
@@ -27,7 +27,7 @@
     <div class="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-12">
         <div class="flex min-h-[76px] items-center justify-between gap-5">
             <a href="{{ route('home') }}" class="inline-flex shrink-0 items-center" aria-label="Komunitas Seni Ni Pollok — Beranda">
-                <img src="{{ asset('images/logo.png') }}" alt="Komunitas Seni Ni Pollok" class="h-10 w-auto max-w-[150px] object-contain md:max-w-[180px] {{ request()->routeIs('home') ? 'brightness-0 invert' : '' }}">
+                <img src="{{ asset('images/logo.png') }}" alt="Komunitas Seni Ni Pollok" class="h-14 w-auto max-w-[190px] object-contain md:max-w-[220px] {{ request()->routeIs('home') ? 'brightness-0 invert' : '' }}">
             </a>
 
             <nav class="hidden flex-1 items-center justify-center gap-1 text-sm lg:flex">
