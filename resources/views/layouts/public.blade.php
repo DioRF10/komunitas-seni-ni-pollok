@@ -18,7 +18,6 @@
         ['Penampilan', 'events.index', 'events.*'], // halaman acara & penampilan (kegiatan internal tidak tampil ke publik)
         ['Workshop', 'workshops.index', 'workshop*'],
         ['Dokumentasi', 'galeri', 'galeri'],
-        ['Kontak', 'kontak', 'kontak'],
     ];
     $dashboard = auth()->check() ? route(auth()->user()->isPengurus() ? 'admin.dashboard' : 'member.dashboard') : null;
 @endphp
@@ -60,10 +59,10 @@
 <main>@yield('content')</main>
 
 <footer class="relative mt-12 overflow-hidden bg-ink text-white/80">
-    <div class="relative mx-auto grid max-w-7xl gap-10 px-6 py-10 lg:grid-cols-3 lg:px-12">
+    <div class="relative mx-auto grid max-w-7xl gap-10 px-6 py-10 lg:grid-cols-4 lg:px-12">
         <div>
             <a href="{{ route('home') }}" class="inline-flex" aria-label="Komunitas Seni Ni Pollok â€” Beranda">
-                <img src="{{ asset('images/logo.png') }}" alt="Komunitas Seni Ni Pollok" class="h-14 w-auto max-w-[220px] object-contain">
+                <img src="{{ asset('images/logo.png') }}" alt="Komunitas Seni Ni Pollok" class="h-14 w-auto max-w-[220px] object-contain brightness-0 invert">
             </a>
             <p class="mt-4 max-w-xs text-sm">Komunitas seni yang berkomitmen melestarikan budaya dan mengembangkan potensi seni di lingkungan kami.</p>
             <div class="mt-5 flex gap-3 text-white">
@@ -87,7 +86,24 @@
         <div class="text-sm">
             <p class="mb-3 font-semibold text-white">Navigasi</p>
             <ul class="space-y-2">
-                @foreach($nav as [$label, $route])<li><a class="hover:text-white" href="{{ route($route) }}">{{ $label }}</a></li>@endforeach
+                @foreach($nav as [$label, $route])
+                    <li><a class="hover:text-white" href="{{ route($route) }}">{{ $label }}</a></li>
+                @endforeach
+            </ul>
+        </div>
+        <div class="text-sm">
+            <p class="mb-3 font-semibold text-white">Kontak</p>
+            <ul class="space-y-2">
+                @if(config('komunitas.whatsapp'))
+                    <li><a class="hover:text-white" href="https://wa.me/{{ preg_replace('/\D+/', '', config('komunitas.whatsapp')) }}" target="_blank" rel="noopener">WhatsApp: {{ config('komunitas.whatsapp') }}</a></li>
+                @else
+                    <li>WhatsApp: Belum diatur</li>
+                @endif
+                @if(config('komunitas.email'))
+                    <li><a class="hover:text-white" href="mailto:{{ config('komunitas.email') }}">Email: {{ config('komunitas.email') }}</a></li>
+                @else
+                    <li>Email: Belum diatur</li>
+                @endif
             </ul>
         </div>
         <div class="text-sm">
