@@ -10,7 +10,10 @@ use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
-    public function showLogin() { return redirect()->route('home')->with('showLoginModal', true); }
+    public function showLogin()
+    {
+        return redirect()->route('home')->with('showLoginModal', true);
+    }
 
     public function login(Request $request)
     {
@@ -24,12 +27,17 @@ class AuthController extends Controller
         $user = Auth::user();
         if ($user->role === 'anggota' && optional($user->member)->status !== 'aktif') {
             Auth::logout();
+
             return back()->withErrors(['email' => 'Akun Anda belum diaktifkan oleh pengurus.'])->onlyInput('email');
         }
+
         return redirect()->route($user->isPengurus() ? 'admin.dashboard' : 'member.dashboard');
     }
 
-    public function showRegister() { return view('auth.register'); }
+    public function showRegister()
+    {
+        return view('auth.register');
+    }
 
     // Pendaftaran anggota baru -> status "pending" sampai disetujui pengurus
     public function register(Request $request)
@@ -41,7 +49,12 @@ class AuthController extends Controller
             'alamat' => 'required|string',
             'no_whatsapp' => ['required', 'regex:/^(\+62|62|0)8[0-9]{8,12}$/'],
             'tanggal_lahir' => 'required|date|before:today',
-            'minat_seni' => 'nullable|string|max:100',
+            'tempat_lahir' => 'required|string|max:100',
+            'jenis_kelamin' => 'required|in:laki_laki,perempuan',
+            'minat_seni' => 'required|in:tari,tabuh,tembang,seni_rupa,lainnya',
+            'alasan_bergabung' => 'required|string|max:2000',
+            'persetujuan_aturan' => 'accepted',
+            'persetujuan_data_pribadi' => 'accepted',
         ], ['no_whatsapp.regex' => 'Format nomor WhatsApp tidak valid.']);
 
         DB::transaction(function () use ($data) {
@@ -52,7 +65,10 @@ class AuthController extends Controller
             Member::create([
                 'user_id' => $user->id, 'nama_lengkap' => $data['nama_lengkap'],
                 'alamat' => $data['alamat'], 'no_whatsapp' => $data['no_whatsapp'],
-                'tanggal_lahir' => $data['tanggal_lahir'], 'minat_seni' => $data['minat_seni'] ?? null,
+                'tanggal_lahir' => $data['tanggal_lahir'], 'tempat_lahir' => $data['tempat_lahir'],
+                'jenis_kelamin' => $data['jenis_kelamin'],
+                'minat_seni' => $data['minat_seni'], 'alasan_bergabung' => $data['alasan_bergabung'],
+                'persetujuan_aturan' => true, 'persetujuan_data_pribadi' => true,
                 'status' => 'pending',
             ]);
         });
@@ -65,6 +81,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect()->route('home');
     }
 }

@@ -3,7 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\{Member, User};
+use App\Models\Member;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -24,7 +25,10 @@ class MemberController extends Controller
         return view('admin.members.index', compact('members'));
     }
 
-    public function create() { return view('admin.members.form', ['member' => new Member(['status' => 'aktif'])]); }
+    public function create()
+    {
+        return view('admin.members.form', ['member' => new Member(['status' => 'aktif'])]);
+    }
 
     public function store(Request $request)
     {
@@ -35,7 +39,10 @@ class MemberController extends Controller
             'alamat' => 'required|string',
             'no_whatsapp' => self::WA,
             'tanggal_lahir' => 'required|date|before:today',
+            'tempat_lahir' => 'nullable|string|max:100',
+            'jenis_kelamin' => 'nullable|in:laki_laki,perempuan',
             'minat_seni' => 'nullable|string|max:100',
+            'alasan_bergabung' => 'nullable|string|max:2000',
             'status' => 'required|in:pending,aktif,nonaktif',
         ]);
 
@@ -47,7 +54,10 @@ class MemberController extends Controller
         return redirect()->route('admin.members.index')->with('status', 'Anggota berhasil ditambahkan.');
     }
 
-    public function edit(Member $member) { return view('admin.members.form', compact('member')); }
+    public function edit(Member $member)
+    {
+        return view('admin.members.form', compact('member'));
+    }
 
     public function update(Request $request, Member $member)
     {
@@ -56,7 +66,10 @@ class MemberController extends Controller
             'alamat' => 'required|string',
             'no_whatsapp' => self::WA,
             'tanggal_lahir' => 'required|date|before:today',
+            'tempat_lahir' => 'nullable|string|max:100',
+            'jenis_kelamin' => 'nullable|in:laki_laki,perempuan',
             'minat_seni' => 'nullable|string|max:100',
+            'alasan_bergabung' => 'nullable|string|max:2000',
             'status' => 'required|in:pending,aktif,nonaktif',
         ]);
 
@@ -73,18 +86,21 @@ class MemberController extends Controller
             $member->delete();
             $user?->delete();
         });
+
         return back()->with('status', 'Anggota dihapus.');
     }
 
     public function approve(Member $member)
     {
         $member->update(['status' => 'aktif']);
+
         return back()->with('status', "Pendaftaran {$member->nama_lengkap} disetujui.");
     }
 
     public function reject(Member $member)
     {
         abort_unless($member->status === 'pending', 422);
+
         return $this->destroy($member)->with('status', 'Pendaftaran ditolak dan data dihapus.');
     }
 }
