@@ -14,6 +14,13 @@ class Member extends Model
         'persetujuan_data_pribadi' => 'boolean',
     ];
 
+    public static function normalizeWhatsapp(string $number): string
+    {
+        $digits = preg_replace('/\D+/', '', $number);
+
+        return str_starts_with($digits, '0') ? '62'.substr($digits, 1) : $digits;
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);

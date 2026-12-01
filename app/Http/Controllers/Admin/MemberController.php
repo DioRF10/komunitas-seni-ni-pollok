@@ -7,6 +7,7 @@ use App\Models\Member;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class MemberController extends Controller
 {
@@ -32,18 +33,20 @@ class MemberController extends Controller
 
     public function store(Request $request)
     {
+        $request->merge(['no_whatsapp' => Member::normalizeWhatsapp((string) $request->input('no_whatsapp'))]);
+
         $data = $request->validate([
             'nama_lengkap' => 'required|string|max:150',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:8',
             'alamat' => 'required|string',
-            'no_whatsapp' => self::WA,
+            'no_whatsapp' => [...self::WA, 'unique:members,no_whatsapp'],
             'tanggal_lahir' => 'required|date|before:today',
             'tempat_lahir' => 'nullable|string|max:100',
             'jenis_kelamin' => 'nullable|in:laki_laki,perempuan',
             'minat_seni' => 'nullable|string|max:100',
             'alasan_bergabung' => 'nullable|string|max:2000',
-            'status' => 'required|in:pending,aktif,nonaktif',
+            'status' => 'required|in:pending,aktif,nonaktif,ditolak',
         ]);
 
         DB::transaction(function () use ($data) {
@@ -61,16 +64,18 @@ class MemberController extends Controller
 
     public function update(Request $request, Member $member)
     {
+        $request->merge(['no_whatsapp' => Member::normalizeWhatsapp((string) $request->input('no_whatsapp'))]);
+
         $data = $request->validate([
             'nama_lengkap' => 'required|string|max:150',
             'alamat' => 'required|string',
-            'no_whatsapp' => self::WA,
+            'no_whatsapp' => [...self::WA, Rule::unique('members', 'no_whatsapp')->ignore($member->id)],
             'tanggal_lahir' => 'required|date|before:today',
             'tempat_lahir' => 'nullable|string|max:100',
             'jenis_kelamin' => 'nullable|in:laki_laki,perempuan',
             'minat_seni' => 'nullable|string|max:100',
             'alasan_bergabung' => 'nullable|string|max:2000',
-            'status' => 'required|in:pending,aktif,nonaktif',
+            'status' => 'required|in:pending,aktif,nonaktif,ditolak',
         ]);
 
         $member->update($data);
@@ -92,6 +97,8 @@ class MemberController extends Controller
 
     public function approve(Member $member)
     {
+        abort_unless($member->status === 'pending', 422);
+
         $member->update(['status' => 'aktif']);
 
         return back()->with('status', "Pendaftaran {$member->nama_lengkap} disetujui.");
@@ -101,6 +108,8 @@ class MemberController extends Controller
     {
         abort_unless($member->status === 'pending', 422);
 
-        return $this->destroy($member)->with('status', 'Pendaftaran ditolak dan data dihapus.');
+        $member->update(['status' => 'ditolak']);
+
+        return back()->with('status', "Pendaftaran {$member->nama_lengkap} ditolak.");
     }
 }

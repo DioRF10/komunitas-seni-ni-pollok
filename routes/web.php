@@ -3,8 +3,9 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Member\MemberAreaController;
-use App\Http\Controllers\Publik\{HomeController, XenditWebhookController};
+use App\Http\Controllers\Publik\HomeController;
 use App\Http\Controllers\Publik\WorkshopController as PublikWorkshop;
+use App\Http\Controllers\Publik\XenditWebhookController;
 use Illuminate\Support\Facades\Route;
 
 // ===== Publik (masyarakat) =====
@@ -20,6 +21,7 @@ Route::get('/workshop/{workshop}', [PublikWorkshop::class, 'show'])->name('works
 Route::post('/workshop/{workshop}/daftar', [PublikWorkshop::class, 'register'])->middleware('throttle:10,1')->name('workshop.register');
 
 Route::post('/webhook/xendit', [XenditWebhookController::class, 'handle'])->name('webhook.xendit');
+Route::get('/pendaftaran/status/{member}', [AuthController::class, 'registrationStatus'])->middleware('signed')->name('register.status');
 
 // ===== Autentikasi =====
 Route::middleware('guest')->group(function () {

@@ -4,7 +4,7 @@
 <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
     <form method="GET" class="flex flex-wrap items-end gap-3">
         <x-input name="q" label="Cari" :value="request('q')" placeholder="Nama / WhatsApp" />
-        <x-select name="status" label="Status" :value="request('status')" kosong="Semua" :options="['pending' => 'Pending', 'aktif' => 'Aktif', 'nonaktif' => 'Nonaktif']" />
+        <x-select name="status" label="Status" :value="request('status')" kosong="Semua" :options="['pending' => 'Menunggu', 'aktif' => 'Aktif', 'nonaktif' => 'Nonaktif', 'ditolak' => 'Ditolak']" />
         <button class="btn btn-outline">Filter</button>
     </form>
     <a href="{{ route('admin.members.create') }}" class="btn btn-primary">+ Tambah Anggota</a>
@@ -24,7 +24,7 @@
                     <div class="flex flex-wrap justify-end gap-2">
                         @if($m->status === 'pending')
                             <form method="POST" action="{{ route('admin.members.approve', $m) }}">@csrf<button class="btn btn-primary btn-sm">Setujui</button></form>
-                            <form method="POST" action="{{ route('admin.members.reject', $m) }}" onsubmit="return confirm('Tolak dan hapus pendaftaran ini?')">@csrf<button class="btn btn-danger btn-sm">Tolak</button></form>
+                            <form method="POST" action="{{ route('admin.members.reject', $m) }}" onsubmit="return confirm('Tolak pendaftaran ini?')">@csrf<button class="btn btn-danger btn-sm">Tolak</button></form>
                         @endif
                         <a href="{{ route('admin.members.edit', $m) }}" class="btn btn-outline btn-sm">Ubah</a>
                         <form method="POST" action="{{ route('admin.members.destroy', $m) }}" onsubmit="return confirm('Hapus anggota beserta riwayatnya?')">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Hapus</button></form>

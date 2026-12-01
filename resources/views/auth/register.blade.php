@@ -39,7 +39,10 @@
                 <x-input name="tanggal_lahir" label="Tanggal Lahir" type="date" required />
                 <x-select name="jenis_kelamin" label="Jenis Kelamin" :options="['laki_laki' => 'Laki-laki', 'perempuan' => 'Perempuan']" kosong="Pilih jenis kelamin" required />
                 <x-textarea name="alamat" label="Alamat Lengkap" rows="3" required />
-                <x-input name="no_whatsapp" label="Nomor WhatsApp" placeholder="08xxxxxxxxxx" required />
+                <div>
+                    <x-input name="no_whatsapp" label="Nomor WhatsApp" placeholder="08xxxxxxxxxx" required />
+                    <p class="mt-1.5 text-xs text-ink/60">Satu nomor WhatsApp hanya dapat digunakan untuk satu akun anggota.</p>
+                </div>
                 <x-input name="email" label="Email" type="email" required />
                 <div>
                     <x-input name="password" label="Kata Sandi" type="password" minlength="8" required autocomplete="new-password" />

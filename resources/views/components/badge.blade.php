@@ -4,7 +4,7 @@
         'lunas' => 'hijau', 'paid' => 'hijau', 'aktif' => 'hijau', 'hadir' => 'hijau', 'selesai' => 'hijau', 'dibuka' => 'hijau',
         'pending' => 'kuning', 'menunggu_verifikasi' => 'kuning', 'rencana' => 'kuning', 'izin' => 'kuning',
         'berlangsung' => 'biru',
-        'belum_bayar' => 'merah', 'expired' => 'merah', 'nonaktif' => 'merah', 'alpa' => 'merah', 'batal' => 'merah',
+        'belum_bayar' => 'merah', 'expired' => 'merah', 'nonaktif' => 'merah', 'ditolak' => 'merah', 'alpa' => 'merah', 'batal' => 'merah',
         'draft' => 'abu', 'ditutup' => 'abu',
     ][$status] ?? 'abu';
     $kelas = [

@@ -19,7 +19,7 @@
         <x-input name="tempat_lahir" label="Tempat lahir" :value="$member->tempat_lahir" />
         <x-select name="jenis_kelamin" label="Jenis kelamin" :value="$member->jenis_kelamin" :options="['laki_laki' => 'Laki-laki', 'perempuan' => 'Perempuan']" kosong="Belum diisi" />
         <x-input name="minat_seni" label="Bidang / minat seni" :value="$member->minat_seni" />
-        <x-select name="status" label="Status keanggotaan" :value="$member->status" :options="['pending' => 'Pending', 'aktif' => 'Aktif', 'nonaktif' => 'Nonaktif']" />
+        <x-select name="status" label="Status keanggotaan" :value="$member->status" :options="['pending' => 'Menunggu', 'aktif' => 'Aktif', 'nonaktif' => 'Nonaktif', 'ditolak' => 'Ditolak']" />
     </div>
     <x-textarea name="alasan_bergabung" label="Alasan bergabung" :value="$member->alasan_bergabung" rows="4" />
     @if ($member->exists)

@@ -21,7 +21,7 @@
 @endsection
 
 @section('content')
-@if(session('showLoginModal') || $errors->any())
+{{--
 <div class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ink/55 p-4 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
     <div class="relative my-auto max-h-[90vh] w-full max-w-sm overflow-y-auto rounded-3xl bg-cream p-5 shadow-2xl ring-1 ring-white/50 sm:p-6">
         <a href="{{ route('home') }}" aria-label="Tutup form masuk" class="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full text-ink/70 transition hover:bg-ink/5 hover:text-ink">
@@ -56,7 +56,7 @@
         </div>
     </div>
 </div>
-@endif
+--}}
 {{-- Tentang kami --}}
 <section class="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pt-14 lg:grid-cols-2 lg:px-12 lg:pt-20">
     <div class="h-56 rounded-2xl bg-peach/35 md:h-64" aria-hidden="true"></div>

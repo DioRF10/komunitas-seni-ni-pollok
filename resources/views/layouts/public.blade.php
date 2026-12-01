@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>[x-cloak]{display:none !important}</style>
+    @yield('head')
 </head>
 <body class="bg-cream font-sans text-ink antialiased">
 @php
@@ -63,6 +64,10 @@
 @yield('hero')
 
 <main>@yield('content')</main>
+
+@if(session('showLoginModal'))
+    @include('auth._login-modal')
+@endif
 
 <footer class="relative mt-12 overflow-hidden bg-ink text-white/80">
     <div class="relative mx-auto grid max-w-7xl gap-10 px-6 py-10 lg:grid-cols-4 lg:px-12">
