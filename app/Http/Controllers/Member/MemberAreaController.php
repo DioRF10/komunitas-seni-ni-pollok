@@ -3,26 +3,27 @@
 namespace App\Http\Controllers\Member;
 
 use App\Http\Controllers\Controller;
-use App\Models\{Activity, Due, Transaction};
+use App\Models\Activity;
+use App\Models\Due;
+use App\Models\Transaction;
 use Illuminate\Http\Request;
 
 class MemberAreaController extends Controller
 {
-    private function member() { return auth()->user()->member; }
+    private function member()
+    {
+        return auth()->user()->member;
+    }
 
     public function dashboard()
     {
-        $m = $this->member();
-        return view('member.dashboard', [
-            'member' => $m,
-            'iuranBelum' => $m->dues()->where('status', 'belum_bayar')->count(),
-            'kegiatan' => Activity::whereDate('tanggal', '>=', today())->orderBy('tanggal')->take(5)->get(),
-            'hadir' => $m->attendances()->where('status', 'hadir')->count(),
-            'totalAbsen' => $m->attendances()->count(),
-        ]);
+        return redirect()->route('home');
     }
 
-    public function iuran() { return view('member.iuran', ['dues' => $this->member()->dues()->orderByDesc('periode')->get()]); }
+    public function iuran()
+    {
+        return view('member.iuran', ['dues' => $this->member()->dues()->orderByDesc('periode')->get()]);
+    }
 
     // Anggota mengunggah bukti transfer
     public function bayar(Request $request, Due $due)
@@ -35,6 +36,7 @@ class MemberAreaController extends Controller
             'bukti_path' => $request->file('bukti')->store('bukti-iuran'),
             'metode' => 'transfer', 'status' => 'menunggu_verifikasi',
         ]);
+
         return back()->with('status', 'Bukti pembayaran terkirim. Menunggu verifikasi pengurus.');
     }
 

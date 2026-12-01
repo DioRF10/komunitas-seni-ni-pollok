@@ -115,6 +115,7 @@
 </section>
 
 {{-- Ajakan workshop --}}
+@guest
 <section class="mx-auto mt-12 max-w-7xl px-6 lg:px-10">
     <div class="relative overflow-hidden rounded-3xl bg-ink px-8 py-10 text-white md:px-14 md:py-12">
         <div class="relative max-w-md">
@@ -127,4 +128,5 @@
         </div>
     </div>
 </section>
+@endguest
 @endsection

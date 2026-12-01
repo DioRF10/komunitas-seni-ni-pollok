@@ -13,6 +13,7 @@
 </head>
 <body class="bg-cream font-sans text-ink antialiased">
 @php
+    $isMember = auth()->check() && auth()->user()->role === 'anggota';
     $nav = [
         ['Beranda', 'home', 'home'],
         ['Tentang', 'tentang', 'tentang'],
@@ -20,7 +21,15 @@
         ['Workshop', 'workshops.index', 'workshop*'],
         ['Dokumentasi', 'galeri', 'galeri'],
     ];
-    $dashboard = auth()->check() ? route(auth()->user()->isPengurus() ? 'admin.dashboard' : 'member.dashboard') : null;
+    $memberNav = $isMember ? [
+        ['Iuran Saya', 'member.iuran', 'member.iuran'],
+        ['Kegiatan Anggota', 'member.kegiatan', 'member.kegiatan'],
+        ['Keuangan Komunitas', 'member.keuangan', 'member.keuangan'],
+    ] : [];
+    $dashboard = auth()->check()
+        ? route(auth()->user()->isPengurus() ? 'admin.dashboard' : 'home')
+        : null;
+    $dashboardLabel = $isMember ? 'Beranda' : 'Dashboard';
 @endphp
 
 <header x-data="{ open: false }" class="absolute inset-x-0 top-0 z-30 border-b border-transparent bg-transparent">
@@ -35,13 +44,26 @@
                     <a href="{{ route($route) }}"
                        class="whitespace-nowrap rounded-full px-3.5 py-2 transition {{ request()->routeIs('home') ? (request()->routeIs($pattern) ? 'bg-white/15 font-semibold text-white' : 'text-white/85 hover:bg-white/10 hover:text-white') : (request()->routeIs($pattern) ? 'bg-ink/5 font-semibold text-ink' : 'text-ink/70 hover:bg-ink/5 hover:text-ink') }}">{{ $label }}</a>
                 @endforeach
+                @if($isMember)
+                    <div x-data="{ memberOpen: false }" class="relative">
+                        <button type="button" @click="memberOpen = !memberOpen" :aria-expanded="memberOpen.toString()" class="whitespace-nowrap rounded-full px-3.5 py-2 transition {{ request()->routeIs('home') ? 'text-white/85 hover:bg-white/10 hover:text-white' : 'text-ink/70 hover:bg-ink/5 hover:text-ink' }}">Fitur Anggota</button>
+                        <div x-show="memberOpen" x-cloak @click.outside="memberOpen = false" class="absolute right-0 top-full z-40 mt-2 w-56 rounded-2xl border border-ink/10 bg-cream p-2 shadow-lg">
+                            @foreach($memberNav as [$label, $route, $pattern])
+                                <a href="{{ route($route) }}" class="block rounded-xl px-3 py-2.5 text-sm {{ request()->routeIs($pattern) ? 'bg-ink/5 font-semibold text-ink' : 'text-ink/75 hover:bg-white' }}">{{ $label }}</a>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             </nav>
 
             <div class="hidden shrink-0 items-center gap-2 lg:flex">
-                <a href="{{ $dashboard ?? route('login') }}" class="btn {{ request()->routeIs('home') ? 'bg-white/95 text-ink shadow-lg shadow-ink/10 ring-1 ring-white/60 hover:bg-peach' : 'btn-primary' }} !px-5 !py-2.5">{{ $dashboard ? 'Dashboard' : 'Masuk' }}</a>
+                <a href="{{ $dashboard ?? route('login') }}" class="btn {{ request()->routeIs('home') ? 'bg-white/95 text-ink shadow-lg shadow-ink/10 ring-1 ring-white/60 hover:bg-peach' : 'btn-primary' }} !px-5 !py-2.5">{{ $dashboard ? $dashboardLabel : 'Masuk' }}</a>
                 @unless($dashboard)
                     <a href="{{ route('register') }}" class="btn {{ request()->routeIs('home') ? 'border border-white/70 text-white hover:bg-white/25' : 'btn-outline' }} !px-4 !py-2.5">Daftar Anggota</a>
                 @endunless
+                @if($isMember)
+                    <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn btn-outline !px-4 !py-2.5">Keluar</button></form>
+                @endif
             </div>
 
             <button @click="open = !open" :aria-expanded="open.toString()" aria-label="Buka menu navigasi" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full {{ request()->routeIs('home') ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5' }} transition lg:hidden">
@@ -53,10 +75,16 @@
             @foreach($nav as [$label, $route, $pattern])
                 <a href="{{ route($route) }}" @click="open = false" class="block rounded-xl px-3 py-2.5 text-sm transition hover:bg-white {{ request()->routeIs($pattern) ? 'font-semibold text-gold' : 'text-ink/75' }}">{{ $label }}</a>
             @endforeach
-            <a href="{{ $dashboard ?? route('login') }}" class="btn btn-primary mt-3 w-full">{{ $dashboard ? 'Dashboard' : 'Masuk' }}</a>
+            @foreach($memberNav as [$label, $route, $pattern])
+                <a href="{{ route($route) }}" @click="open = false" class="block rounded-xl px-3 py-2.5 text-sm transition hover:bg-white {{ request()->routeIs($pattern) ? 'font-semibold text-gold' : 'text-ink/75' }}">{{ $label }}</a>
+            @endforeach
+            <a href="{{ $dashboard ?? route('login') }}" class="btn btn-primary mt-3 w-full">{{ $dashboard ? $dashboardLabel : 'Masuk' }}</a>
             @unless($dashboard)
                 <a href="{{ route('register') }}" class="btn btn-outline mt-2 w-full">Daftar Anggota</a>
             @endunless
+            @if($isMember)
+                <form method="POST" action="{{ route('logout') }}" class="mt-2">@csrf<button class="btn btn-outline w-full">Keluar</button></form>
+            @endif
         </div>
     </div>
 </header>

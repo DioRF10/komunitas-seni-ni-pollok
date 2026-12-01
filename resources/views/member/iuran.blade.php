@@ -1,6 +1,9 @@
-@extends('layouts.panel')
+@extends('layouts.public')
 @section('title', 'Iuran Saya')
+@section('hero') @include('publik._banner', ['judul' => 'Iuran Saya', 'sub' => 'Lihat status iuran dan kirim bukti pembayaran.']) @endsection
 @section('content')
+<section class="mx-auto max-w-7xl px-5 pb-16 sm:px-6 lg:px-12">
+<x-alert />
 <div class="card overflow-x-auto p-0">
     <table class="tbl">
         <thead><tr><th>Periode</th><th>Nominal</th><th>Status</th><th>Metode</th><th>Bukti pembayaran</th></tr></thead>
@@ -30,4 +33,5 @@
     </table>
 </div>
 <p class="mt-4 text-sm text-ink/60">Iuran dapat dibayar tunai kepada pengurus, atau melalui transfer bank lalu unggah bukti transfer di atas. Pengurus akan memverifikasinya.</p>
+</section>
 @endsection

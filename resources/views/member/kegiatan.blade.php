@@ -1,6 +1,8 @@
-@extends('layouts.panel')
+@extends('layouts.public')
 @section('title', 'Kegiatan & Latihan')
+@section('hero') @include('publik._banner', ['judul' => 'Kegiatan Anggota', 'sub' => 'Lihat jadwal kegiatan, latihan, dan pengumuman komunitas.']) @endsection
 @section('content')
+<section class="mx-auto max-w-7xl px-5 pb-16 sm:px-6 lg:px-12">
 <div class="space-y-4">
     @forelse($activities as $a)
         <div class="card">
@@ -20,4 +22,5 @@
     @endforelse
 </div>
 <div class="mt-6">{{ $activities->links() }}</div>
+</section>
 @endsection
