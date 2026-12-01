@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\MemberRegistrationDecision;
 use App\Models\Member;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
+use Throwable;
 
 class MemberController extends Controller
 {
@@ -100,8 +103,9 @@ class MemberController extends Controller
         abort_unless($member->status === 'pending', 422);
 
         $member->update(['status' => 'aktif']);
+        $emailStatus = $this->sendRegistrationDecision($member, true);
 
-        return back()->with('status', "Pendaftaran {$member->nama_lengkap} disetujui.");
+        return back()->with('status', "Pendaftaran {$member->nama_lengkap} disetujui. {$emailStatus}");
     }
 
     public function reject(Member $member)
@@ -109,7 +113,31 @@ class MemberController extends Controller
         abort_unless($member->status === 'pending', 422);
 
         $member->update(['status' => 'ditolak']);
+        $emailStatus = $this->sendRegistrationDecision($member, false);
 
-        return back()->with('status', "Pendaftaran {$member->nama_lengkap} ditolak.");
+        return back()->with('status', "Pendaftaran {$member->nama_lengkap} ditolak. {$emailStatus}");
+    }
+
+    private function sendRegistrationDecision(Member $member, bool $accepted): string
+    {
+        $email = $member->user?->email;
+
+        if (! $email) {
+            return 'Email pendaftar tidak tersedia.';
+        }
+
+        try {
+            Mail::to($email)->send(new MemberRegistrationDecision($member, $accepted));
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return 'Email tidak terkirim. Periksa konfigurasi mail aplikasi.';
+        }
+
+        if (config('mail.default') === 'log') {
+            return 'Mailer masih menggunakan log; email belum dikirim ke pendaftar.';
+        }
+
+        return "Notifikasi email dikirim ke {$email}.";
     }
 }
