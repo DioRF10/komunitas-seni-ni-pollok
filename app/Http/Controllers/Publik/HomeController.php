@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Publik;
 
 use App\Http\Controllers\Controller;
-use App\Models\{Documentation, Event};
+use App\Models\Documentation;
+use App\Models\Event;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
@@ -15,7 +17,37 @@ class HomeController extends Controller
         ]);
     }
 
-    public function events() { return view('publik.events', ['events' => Event::orderByDesc('tanggal')->paginate(9)]); }
+    public function events()
+    {
+        return view('publik.events', ['events' => Event::orderByDesc('tanggal')->paginate(9)]);
+    }
 
-    public function galeri() { return view('publik.galeri', ['items' => Documentation::where('publik', true)->latest()->paginate(12)]); }
+    public function galeri(Request $request)
+    {
+        $rules = [
+            'dari' => 'nullable|date',
+            'sampai' => 'nullable|date',
+        ];
+
+        if ($request->filled('dari') && $request->filled('sampai')) {
+            $rules['sampai'] .= '|after_or_equal:dari';
+        }
+
+        $filters = $request->validate($rules, [
+            'sampai.after_or_equal' => 'Tanggal sampai harus sama atau setelah tanggal dari.',
+        ]);
+
+        $items = Documentation::where('publik', true)
+            ->when($filters['dari'] ?? null, fn ($query, $date) => $query->whereDate('created_at', '>=', $date))
+            ->when($filters['sampai'] ?? null, fn ($query, $date) => $query->whereDate('created_at', '<=', $date))
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
+
+        return view('publik.galeri', [
+            'items' => $items,
+            'dari' => $filters['dari'] ?? null,
+            'sampai' => $filters['sampai'] ?? null,
+        ]);
+    }
 }

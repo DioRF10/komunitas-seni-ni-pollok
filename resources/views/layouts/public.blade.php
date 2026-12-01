@@ -11,7 +11,7 @@
     <style>[x-cloak]{display:none !important}</style>
     @yield('head')
 </head>
-<body class="bg-cream font-sans text-ink antialiased">
+<body x-data="{ imageModal: null, imageAlt: '' }" @keydown.escape.window="imageModal = null" @open-image.window="imageModal = $event.detail.src; imageAlt = $event.detail.alt" class="bg-cream font-sans text-ink antialiased">
 @php
     $isMember = auth()->check() && auth()->user()->role === 'anggota';
     $nav = [
@@ -155,5 +155,9 @@
     </div>
     <div class="relative mx-auto max-w-7xl border-t border-white/20 px-6 py-5 text-center text-xs text-white/70 lg:px-12">&copy; {{ date('Y') }} Komunitas Seni Ni Pollok. Semua hak dilindungi.</div>
 </footer>
+<div x-show="imageModal" x-cloak x-transition class="fixed inset-0 z-[60] flex items-center justify-center bg-ink/90 p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Pratinjau foto" @click.self="imageModal = null">
+    <button type="button" @click="imageModal = null" aria-label="Tutup foto" class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-3xl leading-none text-white hover:bg-white/25">&times;</button>
+    <img :src="imageModal" :alt="imageAlt" @click.stop class="max-h-[90vh] max-w-[96vw] object-contain shadow-2xl">
+</div>
 </body>
 </html>
