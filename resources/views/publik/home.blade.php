@@ -74,7 +74,7 @@
     <p class="text-sm font-semibold tracking-wide text-gold">Acara &amp; Penampilan Kami</p>
     <div class="mt-2 flex flex-wrap items-end justify-between gap-3">
         <h2 class="font-serif text-3xl font-semibold md:text-4xl">Merayakan seni bersama</h2>
-        <a href="{{ route('events.index') }}" class="text-sm font-semibold text-ink underline decoration-gold/60 underline-offset-4">Lihat semua acara &amp; penampilan</a>
+        <a href="{{ route('events.index') }}" class="btn btn-outline">Lihat semua acara &amp; penampilan</a>
     </div>
 
     <div class="mt-8 grid gap-5 md:grid-cols-3">
