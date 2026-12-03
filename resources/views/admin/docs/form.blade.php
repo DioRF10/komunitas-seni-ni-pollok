@@ -1,20 +1,17 @@
 @extends('layouts.panel')
 @section('title', $doc->exists ? 'Ubah Dokumentasi' : 'Unggah Dokumentasi')
+@section('subtitle', $doc->exists ? 'Perbarui informasi dan media dokumentasi.' : 'Tambahkan momen kegiatan ke galeri dokumentasi.')
 @section('content')
 @php
     $photoPaths = $doc->file_paths !== null ? $doc->file_paths : ($doc->file_path && $doc->tipe === 'foto' ? [$doc->file_path] : []);
     $formType = old('tipe', $doc->tipe);
 @endphp
 
-<div class="mx-auto max-w-4xl" x-data="{ tipe: @js($formType), remaining: {{ max(0, 7 - count($photoPaths)) }}, removed: 0, available() { return Math.min(7, this.remaining + this.removed) } }">
-    <div class="mb-6">
-        <p class="text-sm text-ink/60">{{ $doc->exists ? 'Perbarui informasi dan media dokumentasi.' : 'Tambahkan momen kegiatan ke galeri dokumentasi.' }}</p>
-    </div>
-
+<div class="mx-auto max-w-4xl" x-data="{ tipe: @js($formType), remaining: {{ max(0, 7 - count($photoPaths)) }}, removed: 0, selected: 0, dragging: false, available() { return Math.min(7, this.remaining + this.removed) } }">
     <form method="POST" action="{{ $doc->exists ? route('admin.docs.update', $doc) : route('admin.docs.store') }}" enctype="multipart/form-data" class="space-y-5">
         @csrf @if($doc->exists) @method('PUT') @endif
 
-        <section class="rounded-2xl border border-ink/10 bg-white p-5 shadow-sm sm:p-6">
+        <section class="rounded-3xl border border-peach bg-white/55 p-5 shadow-sm sm:p-6">
             <div class="mb-5 flex items-start gap-3">
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-sm font-bold text-gold">01</span>
                 <div><h2 class="font-serif text-lg font-semibold">Informasi dokumentasi</h2><p class="mt-0.5 text-sm text-ink/55">Isi judul dan keterangan yang akan dilihat pengunjung.</p></div>
@@ -28,18 +25,23 @@
             </div>
         </section>
 
-        <section class="rounded-2xl border border-ink/10 bg-white p-5 shadow-sm sm:p-6">
+        <section class="rounded-3xl border border-peach bg-white/55 p-5 shadow-sm sm:p-6">
             <div class="mb-5 flex items-start gap-3">
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-sm font-bold text-gold">02</span>
                 <div><h2 class="font-serif text-lg font-semibold">Berkas media</h2><p class="mt-0.5 text-sm text-ink/55">Pilih foto atau video sesuai jenis media yang dipilih.</p></div>
             </div>
 
             <div x-show="tipe === 'foto'" x-cloak class="space-y-4">
-                <div class="rounded-xl border border-dashed border-ink/20 bg-cream/60 p-4 sm:p-5">
-                    <label for="files" class="block text-sm font-semibold">Tambah foto</label>
-                    <p class="mt-1 text-sm text-ink/55">JPG, PNG, atau WebP. Maksimal 7 foto untuk satu dokumentasi, masing-masing hingga 50 MB.</p>
-                    <input id="files" type="file" name="files[]" accept="image/jpeg,image/png,image/webp" multiple class="mt-4 block w-full rounded-lg text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-ink file:px-4 file:py-2.5 file:font-medium file:text-white hover:file:bg-ink/85">
-                    <p class="mt-2 text-xs text-ink/55">Kamu masih bisa menambahkan <span class="font-semibold text-ink" x-text="available()"></span> foto.</p>
+                <div @dragover.prevent="dragging = true" @dragleave.prevent="dragging = false" @drop.prevent="dragging = false; selected = $event.dataTransfer.files.length; $refs.filesInput.files = $event.dataTransfer.files" :class="dragging ? 'border-gold bg-gold/5' : 'border-peach bg-cream/55'" class="rounded-2xl border border-dashed p-5 text-center transition sm:p-7">
+                    <input id="files" x-ref="filesInput" type="file" name="files[]" accept="image/jpeg,image/png,image/webp" multiple class="peer sr-only" @change="selected = $event.target.files.length">
+                    <label for="files" class="mx-auto flex min-h-28 cursor-pointer flex-col items-center justify-center rounded-xl px-3 py-2 outline-none transition hover:bg-white/60 peer-focus-visible:ring-2 peer-focus-visible:ring-gold">
+                        <svg class="mb-2 h-8 w-8 text-ink" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L8 8m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>
+                        <span class="text-sm font-semibold text-ink">Pilih foto untuk diunggah</span>
+                        <span class="mt-1 text-xs text-ink/55">Klik untuk memilih atau seret foto ke sini</span>
+                    </label>
+                    <p class="mt-2 text-xs text-ink/55">JPG, PNG, atau WebP · Maksimal 7 foto · Hingga 50 MB per foto</p>
+                    <p x-show="selected > 0" x-cloak class="mt-2 text-sm font-semibold text-gold"><span x-text="selected"></span> foto dipilih</p>
+                    <p class="mt-1 text-xs text-ink/55">Sisa slot: <span class="font-semibold text-ink" x-text="available()"></span></p>
                     @error('files')<p class="mt-2 text-xs text-bata">{{ $message }}</p>@enderror
                     @error('files.*')<p class="mt-2 text-xs text-bata">{{ $message }}</p>@enderror
                 </div>
@@ -79,7 +81,7 @@
             </div>
         </section>
 
-        <section class="rounded-2xl border border-ink/10 bg-white p-5 shadow-sm sm:p-6">
+        <section class="rounded-3xl border border-peach bg-white/55 p-5 shadow-sm sm:p-6">
             <div class="mb-5 flex items-start gap-3">
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-sm font-bold text-gold">03</span>
                 <div><h2 class="font-serif text-lg font-semibold">Kategori dan publikasi</h2><p class="mt-0.5 text-sm text-ink/55">Hubungkan dengan kegiatan dan atur apakah dokumentasi tampil di galeri publik.</p></div>
