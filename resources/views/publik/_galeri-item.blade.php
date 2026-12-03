@@ -1,8 +1,8 @@
 <figure>
     <div class="relative overflow-hidden rounded-2xl">
-        @if($g->tipe === 'foto' && $g->url)
+        @if($g->tipe === 'foto' && $g->photos)
             <button type="button" class="block w-full cursor-zoom-in" aria-label="Perbesar foto dokumentasi" @click="$dispatch('open-image', { src: $el.querySelector('img').currentSrc, alt: $el.querySelector('img').alt })">
-                <img src="{{ $g->url }}" alt="{{ $g->judul }}" loading="lazy" class="block h-auto w-full">
+                <img src="{{ $g->photos[0] }}" alt="{{ $g->judul }}" loading="lazy" class="block h-auto w-full">
             </button>
         @elseif($g->url)
             <video src="{{ $g->url }}" controls preload="metadata" class="block h-auto w-full bg-black" aria-label="Video {{ $g->judul }}"></video>

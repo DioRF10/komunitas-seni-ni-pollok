@@ -11,7 +11,7 @@
     <style>[x-cloak]{display:none !important}</style>
     @yield('head')
 </head>
-<body x-data="{ imageModal: null, imageAlt: '' }" @keydown.escape.window="imageModal = null" @open-image.window="imageModal = $event.detail.src; imageAlt = $event.detail.alt" class="bg-cream font-sans text-ink antialiased">
+<body x-data="{ imageModal: null, imageAlt: '', descriptionModal: null }" @keydown.escape.window="imageModal = null; descriptionModal = null" @open-image.window="imageModal = $event.detail.src; imageAlt = $event.detail.alt" @open-description.window="descriptionModal = $event.detail" class="bg-cream font-sans text-ink antialiased">
 @php
     $isMember = auth()->check() && auth()->user()->role === 'anggota';
     $nav = [
@@ -158,6 +158,14 @@
 <div x-show="imageModal" x-cloak x-transition class="fixed inset-0 z-[60] flex items-center justify-center bg-ink/90 p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Pratinjau foto" @click.self="imageModal = null">
     <button type="button" @click="imageModal = null" aria-label="Tutup foto" class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-3xl leading-none text-white hover:bg-white/25">&times;</button>
     <img :src="imageModal" :alt="imageAlt" @click.stop class="max-h-[90vh] max-w-[96vw] object-contain shadow-2xl">
+</div>
+<div x-show="descriptionModal" x-cloak x-transition class="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-ink/65 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="description-modal-title" @click.self="descriptionModal = null">
+    <div class="relative max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-cream p-6 shadow-2xl sm:p-8">
+        <button type="button" @click="descriptionModal = null" aria-label="Tutup keterangan" class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-ink/5 text-2xl text-ink/70 hover:bg-ink/10">&times;</button>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-[.18em] text-gold">Keterangan dokumentasi</p>
+        <h2 id="description-modal-title" class="pr-10 font-serif text-2xl font-semibold" x-text="descriptionModal?.title"></h2>
+        <p class="mt-5 whitespace-pre-line text-sm leading-7 text-ink/75" x-text="descriptionModal?.text"></p>
+    </div>
 </div>
 </body>
 </html>

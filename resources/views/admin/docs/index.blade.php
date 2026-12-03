@@ -5,7 +5,7 @@
 <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
     @forelse($items as $d)
         <div class="card overflow-hidden !p-0">
-            @if($d->tipe === 'foto' && $d->url)<img src="{{ $d->url }}" alt="{{ $d->judul }}" class="aspect-[4/3] w-full object-cover">
+            @if($d->tipe === 'foto' && $d->photos)<img src="{{ $d->photos[0] }}" alt="{{ $d->judul }}" class="aspect-[4/3] w-full object-cover">
             @else<div class="flex aspect-[4/3] items-center justify-center bg-ink text-sm text-white">&#9654; Video</div>@endif
             <div class="p-4">
                 <p class="font-semibold">{{ $d->judul }}</p>

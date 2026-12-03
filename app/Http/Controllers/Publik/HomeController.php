@@ -27,6 +27,8 @@ class HomeController extends Controller
         $rules = [
             'dari' => 'nullable|date',
             'sampai' => 'nullable|date',
+            'q' => 'nullable|string|max:100',
+            'tipe' => 'nullable|in:foto,video',
         ];
 
         if ($request->filled('dari') && $request->filled('sampai')) {
@@ -38,6 +40,10 @@ class HomeController extends Controller
         ]);
 
         $items = Documentation::where('publik', true)
+            ->when($filters['q'] ?? null, fn ($query, $term) => $query->where(function ($query) use ($term) {
+                $query->where('judul', 'like', "%{$term}%")->orWhere('deskripsi', 'like', "%{$term}%");
+            }))
+            ->when($filters['tipe'] ?? null, fn ($query, $type) => $query->where('tipe', $type))
             ->when($filters['dari'] ?? null, fn ($query, $date) => $query->whereDate('created_at', '>=', $date))
             ->when($filters['sampai'] ?? null, fn ($query, $date) => $query->whereDate('created_at', '<=', $date))
             ->latest()
@@ -48,6 +54,8 @@ class HomeController extends Controller
             'items' => $items,
             'dari' => $filters['dari'] ?? null,
             'sampai' => $filters['sampai'] ?? null,
+            'q' => $filters['q'] ?? null,
+            'tipe' => $filters['tipe'] ?? null,
         ]);
     }
 }
