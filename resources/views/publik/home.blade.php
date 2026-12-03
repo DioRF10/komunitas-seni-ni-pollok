@@ -117,7 +117,9 @@
 {{-- Ajakan workshop --}}
 @guest
 <section class="mx-auto mt-12 max-w-7xl px-6 lg:px-10">
-    <div class="relative overflow-hidden rounded-3xl bg-ink px-8 py-10 text-white md:px-14 md:py-12">
+    <div class="relative isolate overflow-hidden rounded-3xl bg-ink px-8 py-10 text-white md:px-14 md:py-12">
+        <img src="{{ asset('images/latihan-tari-bali-studio.png') }}" alt="" aria-hidden="true" class="absolute inset-0 -z-20 h-full w-full object-cover object-[center_42%]">
+        <div class="absolute inset-0 -z-10 bg-ink/75" aria-hidden="true"></div>
         <div class="relative max-w-md">
             <h2 class="font-serif text-3xl font-medium leading-tight md:text-4xl">Ingin bergabung bersama Komunitas Seni Ni Pollok?</h2>
             <p class="mt-3 text-white/80">Daftarkan diri sebagai anggota atau ikuti workshop terbaru kami.</p>
