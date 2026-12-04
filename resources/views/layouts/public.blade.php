@@ -11,7 +11,7 @@
     <style>[x-cloak]{display:none !important}</style>
     @yield('head')
 </head>
-<body x-data="{ imageModal: null, imageAlt: '', descriptionModal: null }" @keydown.escape.window="imageModal = null; descriptionModal = null" @open-image.window="imageModal = $event.detail.src; imageAlt = $event.detail.alt" @open-description.window="descriptionModal = $event.detail" class="bg-cream font-sans text-ink antialiased">
+<body x-data="{ imageModal: null, imageAlt: '', descriptionModal: null, eventModal: null }" @keydown.escape.window="imageModal = null; descriptionModal = null; eventModal = null" @open-image.window="imageModal = $event.detail.src; imageAlt = $event.detail.alt" @open-description.window="descriptionModal = $event.detail" @open-event-detail.window="eventModal = $event.detail" class="bg-cream font-sans text-ink antialiased">
 @php
     $isMember = auth()->check() && auth()->user()->role === 'anggota';
     $nav = [
@@ -165,6 +165,20 @@
         <p class="mb-2 text-xs font-semibold uppercase tracking-[.18em] text-gold">Keterangan dokumentasi</p>
         <h2 id="description-modal-title" class="pr-10 font-serif text-2xl font-semibold" x-text="descriptionModal?.title"></h2>
         <p class="mt-5 whitespace-pre-line text-sm leading-7 text-ink/75" x-text="descriptionModal?.text"></p>
+    </div>
+</div>
+<div x-show="eventModal" x-cloak x-transition class="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-ink/65 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" @click.self="eventModal = null">
+    <div class="relative w-full max-w-lg rounded-3xl border border-peach bg-cream p-6 shadow-2xl sm:p-8">
+        <button type="button" @click="eventModal = null" aria-label="Tutup detail acara" class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-ink/5 text-2xl text-ink/70 hover:bg-ink/10">&times;</button>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-[.16em] text-gold">Detail acara &amp; penampilan</p>
+        <h2 id="event-modal-title" class="pr-10 font-serif text-2xl font-semibold text-ink" x-text="eventModal?.title"></h2>
+        <span class="mt-3 inline-flex rounded-full bg-peach px-3 py-1 text-xs font-semibold text-ink" x-text="eventModal?.status"></span>
+        <div class="mt-5 space-y-3 border-t border-peach pt-4 text-sm text-ink/75">
+            <p class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg><span x-text="eventModal?.date"></span></p>
+            <p class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span x-text="eventModal?.location"></span></p>
+            <p x-show="eventModal?.type" class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/></svg><span x-text="eventModal?.type"></span></p>
+        </div>
+        <p x-show="eventModal?.description" class="mt-4 whitespace-pre-line border-t border-peach pt-4 text-sm leading-7 text-ink/70" x-text="eventModal?.description"></p>
     </div>
 </div>
 </body>

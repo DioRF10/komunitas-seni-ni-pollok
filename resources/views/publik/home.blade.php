@@ -79,14 +79,14 @@
 
     <div class="mt-8 grid gap-5 md:grid-cols-3">
         @forelse($acara as $acaraItem)
-            <a href="{{ route('events.index') }}" class="group relative flex h-48 flex-col justify-between overflow-hidden rounded-2xl bg-peach/40 p-5 text-ink transition hover:bg-peach/65">
-                <span class="inline-flex w-fit items-center gap-2 rounded-full bg-cream px-3 py-1 text-xs font-medium text-ink">
+            <a href="{{ route('events.index') }}" class="group relative flex h-40 flex-col justify-between overflow-hidden rounded-2xl border border-peach/70 bg-peach/30 p-4 text-ink shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-peach/50 hover:shadow-md sm:h-44 sm:p-5">
+                <span class="inline-flex w-fit items-center gap-2 rounded-full bg-cream/90 px-3 py-1 text-xs font-medium text-ink shadow-sm">
                     <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
                     {{ $acaraItem->tanggal->translatedFormat('d M Y') }}
                 </span>
                 <div class="flex items-end justify-between gap-3">
-                    <h3 class="font-serif text-xl leading-snug">{{ $acaraItem->nama }}</h3>
-                    <span class="inline-flex h-9 shrink-0 items-center justify-center rounded-full border border-ink/50 px-3 text-xs font-semibold transition group-hover:bg-ink group-hover:text-white">Detail</span>
+                    <h3 class="line-clamp-2 font-serif text-lg leading-snug sm:text-xl">{{ $acaraItem->nama }}</h3>
+                    <span class="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full border border-ink/30 px-3 text-xs font-semibold transition group-hover:border-ink group-hover:bg-ink group-hover:text-white">Detail <span aria-hidden="true">→</span></span>
                 </div>
             </a>
         @empty

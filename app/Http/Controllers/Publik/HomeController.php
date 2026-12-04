@@ -17,9 +17,19 @@ class HomeController extends Controller
         ]);
     }
 
-    public function events()
+    public function events(Request $request)
     {
-        return view('publik.events', ['events' => Event::orderByDesc('tanggal')->paginate(9)]);
+        $sort = $request->validate(['urut' => 'nullable|in:terbaru,terlama'])['urut'] ?? 'terbaru';
+        $upcomingEvent = Event::whereIn('status', ['rencana', 'berlangsung'])
+            ->whereDate('tanggal', '>=', today())
+            ->orderBy('tanggal')
+            ->first();
+
+        return view('publik.events', [
+            'events' => Event::orderBy('tanggal', $sort === 'terlama' ? 'asc' : 'desc')->paginate(6)->withQueryString(),
+            'upcomingEvent' => $upcomingEvent,
+            'sort' => $sort,
+        ]);
     }
 
     public function galeri(Request $request)
