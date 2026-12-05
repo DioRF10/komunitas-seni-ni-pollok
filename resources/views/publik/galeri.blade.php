@@ -52,7 +52,7 @@
             </div>
         </div>
     </form>
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         @forelse($items as $g)
             <article class="group overflow-hidden rounded-2xl bg-white/80 shadow-sm ring-1 ring-ink/5 transition duration-200 hover:-translate-y-1 hover:shadow-lg" x-data="{ photos: @js($g->photos), current: 0, next() { this.current = (this.current + 1) % this.photos.length }, prev() { this.current = (this.current - 1 + this.photos.length) % this.photos.length } }">
                 <div class="relative aspect-[4/3] overflow-hidden bg-ink/5">

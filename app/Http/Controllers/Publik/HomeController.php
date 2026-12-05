@@ -57,7 +57,7 @@ class HomeController extends Controller
             ->when($filters['dari'] ?? null, fn ($query, $date) => $query->whereDate('created_at', '>=', $date))
             ->when($filters['sampai'] ?? null, fn ($query, $date) => $query->whereDate('created_at', '<=', $date))
             ->latest()
-            ->paginate(12)
+            ->paginate(8)
             ->withQueryString();
 
         return view('publik.galeri', [
