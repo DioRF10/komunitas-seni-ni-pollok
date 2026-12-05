@@ -14,7 +14,6 @@
         </time>
         <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-4 pb-4 pt-12 text-white sm:px-5 sm:pb-5">
             <h2 class="line-clamp-2 font-serif text-base font-semibold leading-snug sm:text-lg">{{ $g->judul }}</h2>
-            @if($g->deskripsi)<p class="mt-1 line-clamp-2 text-xs leading-relaxed text-white/85">{{ $g->deskripsi }}</p>@endif
         </div>
     </div>
 </figure>

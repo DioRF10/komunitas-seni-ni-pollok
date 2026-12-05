@@ -51,7 +51,7 @@ class HomeController extends Controller
 
         $items = Documentation::where('publik', true)
             ->when($filters['q'] ?? null, fn ($query, $term) => $query->where(function ($query) use ($term) {
-                $query->where('judul', 'like', "%{$term}%")->orWhere('deskripsi', 'like', "%{$term}%");
+                $query->where('judul', 'like', "%{$term}%");
             }))
             ->when($filters['tipe'] ?? null, fn ($query, $type) => $query->where('tipe', $type))
             ->when($filters['dari'] ?? null, fn ($query, $date) => $query->whereDate('created_at', '>=', $date))

@@ -21,7 +21,7 @@
         <div class="grid gap-4 lg:grid-cols-[minmax(220px,1.5fr)_repeat(3,minmax(145px,1fr))_auto] lg:items-end">
             <div>
                 <label for="q" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink/60">Cari dokumentasi</label>
-                <input id="q" type="search" name="q" value="{{ $q }}" placeholder="Cari judul atau keterangan" class="w-full rounded-xl border border-ink/15 bg-cream/50 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/40 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20">
+                <input id="q" type="search" name="q" value="{{ $q }}" placeholder="Cari judul dokumentasi" class="w-full rounded-xl border border-ink/15 bg-cream/50 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/40 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20">
             </div>
             <div>
                 <label for="tipe" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink/60">Jenis dokumentasi</label>
@@ -72,10 +72,6 @@
                 </div>
                 <div class="p-4 sm:p-5">
                     <h2 class="font-serif text-lg font-semibold leading-snug">{{ $g->judul }}</h2>
-                    @if($g->deskripsi)
-                        <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-ink/65">{{ $g->deskripsi }}</p>
-                        <button type="button" class="mt-3 text-sm font-semibold text-gold hover:text-ink" @click="$dispatch('open-description', { title: @js($g->judul), text: @js($g->deskripsi) })">Baca selengkapnya <span aria-hidden="true">→</span></button>
-                    @endif
                 </div>
             </article>
         @empty

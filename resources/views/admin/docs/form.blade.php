@@ -14,11 +14,10 @@
         <section class="rounded-3xl border border-peach bg-white/55 p-5 shadow-sm sm:p-6">
             <div class="mb-5 flex items-start gap-3">
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-sm font-bold text-gold">01</span>
-                <div><h2 class="font-serif text-lg font-semibold">Informasi dokumentasi</h2><p class="mt-0.5 text-sm text-ink/55">Isi judul dan keterangan yang akan dilihat pengunjung.</p></div>
+                <div><h2 class="font-serif text-lg font-semibold">Informasi dokumentasi</h2><p class="mt-0.5 text-sm text-ink/55">Isi judul dokumentasi yang akan dilihat pengunjung.</p></div>
             </div>
             <div class="space-y-4">
                 <x-input name="judul" label="Judul dokumentasi" :value="$doc->judul" placeholder="Contoh: Latihan tari menjelang pementasan" required />
-                <x-textarea name="deskripsi" label="Keterangan" :value="$doc->deskripsi" rows="4" placeholder="Ceritakan kegiatan, waktu, atau hal menarik dari dokumentasi ini." />
                 <div class="max-w-xs">
                     <x-select name="tipe" label="Jenis media" :value="$doc->tipe" :options="['foto' => 'Foto', 'video' => 'Video']" x-model="tipe" />
                 </div>

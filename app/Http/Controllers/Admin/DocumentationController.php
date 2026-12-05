@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\{Activity, Documentation, Event, Workshop};
+use App\Models\Activity;
+use App\Models\Documentation;
+use App\Models\Event;
+use App\Models\Workshop;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -13,7 +16,6 @@ class DocumentationController extends Controller
     {
         return [
             'judul' => 'required|string|max:150',
-            'deskripsi' => 'nullable|string',
             'tipe' => 'required|in:foto,video',
             'file' => 'nullable|file|mimes:mp4,webm|max:51200|prohibited_if:tipe,foto',
             'files' => 'nullable|array|max:7|prohibited_if:tipe,video',
@@ -41,23 +43,34 @@ class DocumentationController extends Controller
         return view('admin.docs.index', ['items' => Documentation::latest()->paginate(12)]);
     }
 
-    public function create() { return view('admin.docs.form', ['doc' => new Documentation(['tipe' => 'foto', 'publik' => true])] + $this->relasi()); }
+    public function create()
+    {
+        return view('admin.docs.form', ['doc' => new Documentation(['tipe' => 'foto', 'publik' => true])] + $this->relasi());
+    }
 
     public function store(Request $request)
     {
         $data = $request->validate($this->rules());
         abort_unless($request->hasFile('file') || $request->hasFile('files') || ! empty($data['video_url']), 422, 'Unggah berkas atau isi tautan video.');
 
-        if ($request->hasFile('file')) $data['file_path'] = $request->file('file')->store('dokumentasi', 'public');
-        if ($request->hasFile('files')) $data['file_paths'] = array_map(fn ($file) => $file->store('dokumentasi', 'public'), $request->file('files'));
+        if ($request->hasFile('file')) {
+            $data['file_path'] = $request->file('file')->store('dokumentasi', 'public');
+        }
+        if ($request->hasFile('files')) {
+            $data['file_paths'] = array_map(fn ($file) => $file->store('dokumentasi', 'public'), $request->file('files'));
+        }
         unset($data['file'], $data['files']);
         $data['publik'] = $request->boolean('publik');
 
         Documentation::create($data);
+
         return redirect()->route('admin.docs.index')->with('status', 'Dokumentasi ditambahkan.');
     }
 
-    public function edit(Documentation $doc) { return view('admin.docs.form', ['doc' => $doc] + $this->relasi()); }
+    public function edit(Documentation $doc)
+    {
+        return view('admin.docs.form', ['doc' => $doc] + $this->relasi());
+    }
 
     public function update(Request $request, Documentation $doc)
     {
@@ -70,11 +83,17 @@ class DocumentationController extends Controller
             return back()->withErrors(['files' => 'Maksimal 7 foto dalam satu dokumentasi. Hapus foto lama terlebih dahulu sebelum menambah foto baru.'])->withInput();
         }
 
-        foreach ($removedPhotos as $path) Storage::disk('public')->delete($path);
-        if ($removedPhotos) $data['file_paths'] = $remainingPhotos;
+        foreach ($removedPhotos as $path) {
+            Storage::disk('public')->delete($path);
+        }
+        if ($removedPhotos) {
+            $data['file_paths'] = $remainingPhotos;
+        }
 
         if ($request->hasFile('file')) {
-            if ($doc->file_path) Storage::disk('public')->delete($doc->file_path);
+            if ($doc->file_path) {
+                Storage::disk('public')->delete($doc->file_path);
+            }
             $data['file_path'] = $request->file('file')->store('dokumentasi', 'public');
         }
         if ($request->hasFile('files')) {
@@ -85,14 +104,20 @@ class DocumentationController extends Controller
         $data['publik'] = $request->boolean('publik');
 
         $doc->update($data);
+
         return redirect()->route('admin.docs.index')->with('status', 'Dokumentasi diperbarui.');
     }
 
     public function destroy(Documentation $doc)
     {
-        if ($doc->file_path) Storage::disk('public')->delete($doc->file_path);
-        foreach ($doc->file_paths ?? [] as $path) Storage::disk('public')->delete($path);
+        if ($doc->file_path) {
+            Storage::disk('public')->delete($doc->file_path);
+        }
+        foreach ($doc->file_paths ?? [] as $path) {
+            Storage::disk('public')->delete($path);
+        }
         $doc->delete();
+
         return back()->with('status', 'Dokumentasi dihapus.');
     }
 }

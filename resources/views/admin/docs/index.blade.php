@@ -10,6 +10,7 @@
             @else<div class="flex aspect-[4/3] items-center justify-center bg-peach/30 px-4 text-center text-sm text-ink/65">Foto belum ditambahkan</div>@endif
             <div class="p-4">
                 <p class="font-semibold">{{ $d->judul }}</p>
+                <p class="mt-1 text-xs text-ink/60">{{ $d->created_at?->translatedFormat('j F Y') ?? 'Tanggal tidak tersedia' }}</p>
                 <div class="mt-1 flex items-center gap-2 text-xs text-ink/60"><span class="capitalize">{{ $d->tipe }}</span> &middot; <span>{{ $d->publik ? 'Publik' : 'Internal' }}</span></div>
                 <div class="mt-3 flex gap-2">
                     <a href="{{ route('admin.docs.edit', $d) }}" class="btn btn-outline btn-sm">Ubah</a>

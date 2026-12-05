@@ -10,28 +10,27 @@ class DummyDocumentationsSeeder extends Seeder
     public function run(): void
     {
         $documentations = [
-            ['Latihan Tari Rutin', 'Suasana anggota berlatih gerak tari bersama di balai banjar.'],
-            ['Persiapan Sebelum Pentas', 'Momen persiapan kostum, rias, dan perlengkapan sebelum tampil.'],
-            ['Penampilan Tari Pendet', 'Dokumentasi penampilan Tari Pendet dalam acara budaya.'],
-            ['Pementasan Tari Legong', 'Momen pementasan Tari Legong oleh anggota Ni Pollok.'],
-            ['Latihan Tabuh dan Gamelan', 'Anggota berlatih memainkan gamelan untuk mengiringi pertunjukan.'],
-            ['Kebersamaan di Balik Panggung', 'Potret kebersamaan anggota sebelum dan sesudah pementasan.'],
-            ['Pentas Seni Komunitas', 'Dokumentasi penampilan seni komunitas di hadapan masyarakat.'],
-            ['Workshop Seni untuk Pemula', 'Suasana peserta mengikuti kegiatan pengenalan seni tradisional Bali.'],
-            ['Penampilan Tari Baris', 'Momen penampilan Tari Baris dalam kegiatan seni dan budaya.'],
-            ['Persiapan Kostum Penari', 'Detail persiapan busana dan aksesoris untuk penampilan tari.'],
-            ['Festival Budaya Desa', 'Partisipasi Ni Pollok dalam kegiatan festival budaya masyarakat.'],
-            ['Penampilan Tari Rejang', 'Dokumentasi Tari Rejang dalam kegiatan adat dan budaya.'],
-            ['Latihan Tari Bersama Anak-anak', 'Anggota berbagi gerak dasar tari Bali dengan generasi muda.'],
-            ['Pentas Musik Tradisional Bali', 'Penampilan tabuh dan gamelan oleh anggota komunitas.'],
-            ['Momen Penutupan Acara', 'Dokumentasi kebersamaan anggota setelah acara selesai.'],
+            'Latihan Tari Rutin',
+            'Persiapan Sebelum Pentas',
+            'Penampilan Tari Pendet',
+            'Pementasan Tari Legong',
+            'Latihan Tabuh dan Gamelan',
+            'Kebersamaan di Balik Panggung',
+            'Pentas Seni Komunitas',
+            'Workshop Seni untuk Pemula',
+            'Penampilan Tari Baris',
+            'Persiapan Kostum Penari',
+            'Festival Budaya Desa',
+            'Penampilan Tari Rejang',
+            'Latihan Tari Bersama Anak-anak',
+            'Pentas Musik Tradisional Bali',
+            'Momen Penutupan Acara',
         ];
 
-        foreach ($documentations as [$title, $description]) {
+        foreach ($documentations as $title) {
             Documentation::firstOrCreate(
                 ['judul' => $title],
                 [
-                    'deskripsi' => $description,
                     'tipe' => 'foto',
                     'file_path' => null,
                     'file_paths' => null,
