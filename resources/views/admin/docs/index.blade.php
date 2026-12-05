@@ -6,7 +6,8 @@
     @forelse($items as $d)
         <div class="card overflow-hidden !p-0">
             @if($d->tipe === 'foto' && $d->photos)<img src="{{ $d->photos[0] }}" alt="{{ $d->judul }}" class="aspect-[4/3] w-full object-cover">
-            @else<div class="flex aspect-[4/3] items-center justify-center bg-ink text-sm text-white">&#9654; Video</div>@endif
+            @elseif($d->tipe === 'video')<div class="flex aspect-[4/3] items-center justify-center bg-ink text-sm text-white">&#9654; Video</div>
+            @else<div class="flex aspect-[4/3] items-center justify-center bg-peach/30 px-4 text-center text-sm text-ink/65">Foto belum ditambahkan</div>@endif
             <div class="p-4">
                 <p class="font-semibold">{{ $d->judul }}</p>
                 <div class="mt-1 flex items-center gap-2 text-xs text-ink/60"><span class="capitalize">{{ $d->tipe }}</span> &middot; <span>{{ $d->publik ? 'Publik' : 'Internal' }}</span></div>

@@ -3,7 +3,6 @@
 
 @section('hero')
 <section class="relative overflow-hidden bg-cream pb-7 pt-28 md:pt-32">
-    <div class="pointer-events-none absolute -right-12 bottom-0 h-52 w-72 rounded-tl-[100%] bg-gradient-to-tl from-peach/50 to-transparent" aria-hidden="true"></div>
     <div class="relative mx-auto max-w-7xl px-6 lg:px-12">
         <span class="garis-emas"></span>
         <h1 class="font-serif text-4xl font-semibold md:text-5xl">Acara &amp; Penampilan</h1>
@@ -55,7 +54,7 @@
                     $statusClass = ['rencana' => 'bg-amber-200/70 text-amber-950', 'berlangsung' => 'bg-emerald-200/70 text-emerald-950', 'selesai' => 'bg-stone-200 text-stone-700', 'batal' => 'bg-red-200/70 text-red-900'][$e->status] ?? 'bg-stone-100 text-stone-700';
                     $eventDate = $e->tanggal->translatedFormat('j F Y');
                 @endphp
-                <article class="flex min-h-48 flex-col rounded-2xl border border-peach/80 bg-white/55 p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-md sm:p-5">
+                <article class="flex min-h-48 flex-col rounded-2xl bg-white/55 p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-5">
                     <span class="inline-flex w-fit rounded-full px-3 py-1 text-xs font-semibold {{ $statusClass }}">{{ $statusLabel }}</span>
                     <p class="mt-4 inline-flex items-center gap-2 text-sm text-ink/75">
                         <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>
@@ -66,7 +65,7 @@
                         <svg class="mt-0.5 h-4 w-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
                         <span>{{ $e->lokasi }}</span>
                     </p>
-                    <div class="mt-auto border-t border-peach/70 pt-3">
+                    <div class="mt-auto pt-3">
                         <button type="button" class="group/link inline-flex items-center gap-2 rounded-full bg-peach/45 px-3 py-1.5 text-xs font-semibold text-ink/80 transition hover:bg-ink hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2" @click="$dispatch('open-event-detail', { title: @js($e->nama), status: @js($statusLabel), date: @js($eventDate), location: @js($e->lokasi), type: @js($e->jenis_penampilan), description: @js($e->deskripsi) })">Baca selengkapnya <span aria-hidden="true" class="transition-transform group-hover/link:translate-x-0.5">→</span></button>
                     </div>
                 </article>

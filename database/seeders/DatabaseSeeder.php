@@ -2,7 +2,15 @@
 
 namespace Database\Seeders;
 
-use App\Models\{Activity, Attendance, Documentation, Due, Event, Member, Transaction, User, Workshop};
+use App\Models\Activity;
+use App\Models\Attendance;
+use App\Models\Documentation;
+use App\Models\Due;
+use App\Models\Event;
+use App\Models\Member;
+use App\Models\Transaction;
+use App\Models\User;
+use App\Models\Workshop;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -56,5 +64,7 @@ class DatabaseSeeder extends Seeder
         $pkb->members()->sync($aktif->pluck('id'));
 
         Documentation::create(['judul' => 'Latihan bersama', 'tipe' => 'foto', 'video_url' => 'https://example.com', 'publik' => false]);
+
+        $this->call(DummyDocumentationsSeeder::class);
     }
 }
