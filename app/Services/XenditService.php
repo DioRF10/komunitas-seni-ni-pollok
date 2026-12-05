@@ -16,7 +16,7 @@ class XenditService
         $response = Http::withBasicAuth(config('services.xendit.secret_key'), '')
             ->post('https://api.xendit.co/v2/invoices', [
                 'external_id' => $reg->external_id,
-                'amount' => (int) $reg->workshop->biaya,
+                'amount' => (int) $reg->workshop->biaya * $reg->jumlah_peserta,
                 'payer_email' => $reg->email,
                 'description' => 'Pendaftaran workshop: ' . $reg->workshop->judul,
                 'success_redirect_url' => route('workshop.sukses', $reg->external_id),

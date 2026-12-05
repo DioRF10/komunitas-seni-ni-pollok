@@ -14,7 +14,7 @@ class Workshop extends Model
     public function sisaKuota(): ?int
     {
         if ($this->kuota === null) return null;
-        $terpakai = $this->registrations()->whereIn('status_pembayaran', ['pending', 'paid'])->count();
+        $terpakai = $this->registrations()->whereIn('status_pembayaran', ['pending', 'paid'])->sum('jumlah_peserta');
         return max(0, $this->kuota - $terpakai);
     }
 }

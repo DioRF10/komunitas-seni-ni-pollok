@@ -66,13 +66,16 @@ class WorkshopController extends Controller
             'nama' => 'required|string|max:150',
             'email' => 'required|email',
             'no_whatsapp' => ['required', 'regex:/^(\+62|62|0)8[0-9]{8,12}$/'],
+            'jumlah_peserta' => 'required|integer|min:1'.($workshop->kuota !== null ? '|max:'.$workshop->sisaKuota() : ''),
         ], ['no_whatsapp.regex' => 'Format nomor WhatsApp tidak valid.']);
 
         $reg = WorkshopRegistration::create($data + [
             'workshop_id' => $workshop->id,
+            'jumlah_peserta' => $data['jumlah_peserta'],
             'member_id' => optional(optional($request->user())->member)->id,
             'external_id' => 'WS-'.$workshop->id.'-'.Str::upper(Str::random(8)),
         ]);
+        unset($data['jumlah_peserta']);
 
         // Workshop gratis: langsung lunas, tanpa Xendit
         if ($workshop->biaya <= 0) {

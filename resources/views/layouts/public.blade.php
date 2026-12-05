@@ -32,7 +32,7 @@
     $dashboardLabel = $isMember ? 'Beranda' : 'Dashboard';
 @endphp
 
-<header x-data="{ open: false }" class="absolute inset-x-0 top-0 z-30 border-b {{ request()->routeIs('home') ? 'border-white/25' : 'border-peach/80' }} {{ request()->routeIs('workshops.index', 'events.index', 'galeri') ? 'bg-cream/95 backdrop-blur-sm' : 'bg-transparent' }} transition-colors">
+<header x-data="{ open: false }" class="absolute inset-x-0 top-0 z-30 border-b {{ request()->routeIs('home') ? 'border-white/25' : 'border-peach/80' }} {{ request()->routeIs('home') ? 'bg-transparent' : 'bg-cream/95 backdrop-blur-sm' }} transition-colors">
     <div class="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-12">
         <div class="flex min-h-[76px] items-center justify-between gap-5">
             <a href="{{ route('home') }}" class="inline-flex shrink-0 items-center" aria-label="Komunitas Seni Ni Pollok — Beranda">
@@ -91,7 +91,7 @@
 
 @yield('hero')
 
-<main>@yield('content')</main>
+<main class="bg-cream">@yield('content')</main>
 
 @if(session('showLoginModal'))
     @include('auth._login-modal')

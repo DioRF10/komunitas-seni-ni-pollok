@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\{Workshop, WorkshopRegistration};
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class WorkshopController extends Controller
 {
@@ -15,6 +16,8 @@ class WorkshopController extends Controller
             'deskripsi' => 'required|string',
             'tanggal' => 'required|date',
             'waktu_mulai' => 'nullable|date_format:H:i',
+            'waktu_selesai' => 'nullable|date_format:H:i|after:waktu_mulai',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             'lokasi' => 'required|string|max:150',
             'biaya' => 'required|integer|min:0',
             'kuota' => 'nullable|integer|min:1',
@@ -37,7 +40,10 @@ class WorkshopController extends Controller
 
     public function store(Request $request)
     {
-        Workshop::create($request->validate($this->rules()));
+        $data = $request->validate($this->rules());
+        if ($request->hasFile('foto')) $data['foto_path'] = $request->file('foto')->store('workshops', 'public');
+        unset($data['foto']);
+        Workshop::create($data);
         return redirect()->route('admin.workshops.index')->with('status', 'Workshop ditambahkan.');
     }
 
@@ -50,7 +56,13 @@ class WorkshopController extends Controller
 
     public function update(Request $request, Workshop $workshop)
     {
-        $workshop->update($request->validate($this->rules()));
+        $data = $request->validate($this->rules());
+        if ($request->hasFile('foto')) {
+            if ($workshop->foto_path) Storage::disk('public')->delete($workshop->foto_path);
+            $data['foto_path'] = $request->file('foto')->store('workshops', 'public');
+        }
+        unset($data['foto']);
+        $workshop->update($data);
         return redirect()->route('admin.workshops.index')->with('status', 'Workshop diperbarui.');
     }
 

@@ -25,7 +25,7 @@ class XenditWebhookController extends Controller
             // Catat otomatis sebagai kas masuk (idempoten)
             Transaction::firstOrCreate(
                 ['workshop_registration_id' => $reg->id],
-                ['tipe' => 'masuk', 'kategori' => 'workshop', 'jumlah' => $reg->workshop->biaya,
+                ['tipe' => 'masuk', 'kategori' => 'workshop', 'jumlah' => $reg->workshop->biaya * $reg->jumlah_peserta,
                  'tanggal' => today(), 'keterangan' => 'Pendaftaran workshop: ' . $reg->workshop->judul . ' - ' . $reg->nama]
             );
         } elseif ($status === 'EXPIRED' && $reg->status_pembayaran === 'pending') {

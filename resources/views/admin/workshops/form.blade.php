@@ -1,13 +1,21 @@
 @extends('layouts.panel')
 @section('title', $workshop->exists ? 'Ubah Workshop' : 'Tambah Workshop')
 @section('content')
-<form method="POST" action="{{ $workshop->exists ? route('admin.workshops.update', $workshop) : route('admin.workshops.store') }}" class="card max-w-2xl space-y-4">
+<form method="POST" enctype="multipart/form-data" action="{{ $workshop->exists ? route('admin.workshops.update', $workshop) : route('admin.workshops.store') }}" class="card max-w-2xl space-y-4">
     @csrf @if($workshop->exists) @method('PUT') @endif
     <x-input name="judul" label="Judul workshop" :value="$workshop->judul" required />
     <x-textarea name="deskripsi" label="Deskripsi" rows="4" :value="$workshop->deskripsi" required />
     <div class="grid gap-4 sm:grid-cols-2">
         <x-input name="tanggal" label="Tanggal" type="date" :value="$workshop->tanggal?->format('Y-m-d')" required />
         <x-input name="waktu_mulai" label="Waktu mulai" type="time" :value="substr($workshop->waktu_mulai ?? '', 0, 5)" />
+        <x-input name="waktu_selesai" label="Waktu selesai" type="time" :value="substr($workshop->waktu_selesai ?? '', 0, 5)" />
+    </div>
+    <div>
+        <label for="foto" class="mb-1 block text-sm font-medium">Foto workshop</label>
+        <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" class="block w-full rounded-xl border border-ink/15 bg-white px-3 py-2 text-sm">
+        <p class="mt-1 text-xs text-ink/60">Format JPG, PNG, atau WebP. Maksimal 5 MB.</p>
+        @if($workshop->foto_path)<img src="{{ asset('storage/'.$workshop->foto_path) }}" alt="Foto workshop saat ini" class="mt-3 h-36 w-56 rounded-xl object-cover">@endif
+        @error('foto')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
     </div>
     <x-input name="lokasi" label="Lokasi" :value="$workshop->lokasi" required />
     <div class="grid gap-4 sm:grid-cols-3">

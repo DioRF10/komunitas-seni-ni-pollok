@@ -42,18 +42,18 @@
             @forelse($workshops as $w)
                 @php
                     $judulWorkshop = mb_strtolower($w->judul);
-                    $image = match (true) {
+                    $image = $w->foto_path ? asset('storage/'.$w->foto_path) : asset(match (true) {
                         str_contains($judulWorkshop, 'wayang') => 'images/wayang-puppets.jpg',
                         str_contains($judulWorkshop, 'rupa'), str_contains($judulWorkshop, 'lukis'), str_contains($judulWorkshop, 'kerajinan') => 'images/pottery-wheel.jpg',
                         str_contains($judulWorkshop, 'gamelan'), str_contains($judulWorkshop, 'tabuh'), str_contains($judulWorkshop, 'karawitan') => 'images/balinese-painting.jpg',
                         default => 'images/hero-dancer.jpg',
-                    };
+                    });
                     $statusLabel = ['dibuka' => 'Pendaftaran Dibuka', 'ditutup' => 'Pendaftaran Ditutup', 'selesai' => 'Selesai'][$w->status] ?? ucfirst($w->status);
                     $statusClass = ['dibuka' => 'bg-emerald-100 text-emerald-900', 'ditutup' => 'bg-amber-100 text-amber-950', 'selesai' => 'bg-stone-200 text-stone-700'][$w->status] ?? 'bg-stone-100 text-stone-700';
                 @endphp
                 <a href="{{ route('workshop.show', $w) }}" class="group flex h-full flex-col overflow-hidden rounded-2xl border border-peach/70 bg-white/55 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
                     <div class="relative aspect-[16/9] overflow-hidden bg-peach/40">
-                        <img src="{{ asset($image) }}" alt="Ilustrasi {{ $w->judul }}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]">
+                        <img src="{{ $image }}" alt="Foto {{ $w->judul }}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]">
                         <time datetime="{{ $w->tanggal->toDateString() }}" class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-cream/95 px-3 py-1.5 text-xs font-semibold text-ink shadow-sm">
                             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>
                             {{ $w->tanggal->translatedFormat('d M Y') }}
@@ -66,6 +66,9 @@
                             <svg class="mt-0.5 h-4 w-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
                             <span>{{ $w->lokasi }}</span>
                         </p>
+                        @if($w->waktu_mulai || $w->waktu_selesai)
+                            <p class="mt-2 text-sm text-ink/70">{{ $w->waktu_mulai ? substr($w->waktu_mulai, 0, 5) : '' }}{{ $w->waktu_mulai && $w->waktu_selesai ? '–' : '' }}{{ $w->waktu_selesai ? substr($w->waktu_selesai, 0, 5) : '' }} WITA</p>
+                        @endif
                         <p class="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/75">{{ $w->deskripsi }}</p>
                         <span class="mt-4 inline-flex w-fit items-center rounded-full bg-peach/50 px-3 py-1.5 text-sm font-bold text-ink">{{ $w->biaya > 0 ? 'Rp '.number_format($w->biaya, 0, ',', '.') : 'Gratis' }}</span>
                     </div>
