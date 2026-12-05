@@ -3,16 +3,57 @@
 namespace App\Http\Controllers\Publik;
 
 use App\Http\Controllers\Controller;
-use App\Models\{Workshop, WorkshopRegistration};
+use App\Models\Workshop;
+use App\Models\WorkshopRegistration;
 use App\Services\XenditService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class WorkshopController extends Controller
 {
-    public function index() { return view('publik.workshops', ['workshops' => Workshop::where('status', '!=', 'draft')->orderByDesc('tanggal')->paginate(9)]); }
+    public function index(Request $request)
+    {
+        $filters = $request->validate([
+            'kategori' => 'nullable|in:Tari,Seni Rupa,Karawitan',
+            'q' => 'nullable|string|max:100',
+        ]);
 
-    public function show(Workshop $workshop) { abort_if($workshop->status === 'draft', 404); return view('publik.workshop-show', compact('workshop')); }
+        $workshops = Workshop::where('status', '!=', 'draft')
+            ->when($filters['q'] ?? null, fn ($query, $term) => $query->where(function ($query) use ($term) {
+                $query->where('judul', 'like', "%{$term}%")
+                    ->orWhere('deskripsi', 'like', "%{$term}%");
+            }))
+            ->when($filters['kategori'] ?? null, function ($query, $category) {
+                $keywords = match ($category) {
+                    'Tari' => ['tari'],
+                    'Seni Rupa' => ['rupa', 'lukis', 'ukir', 'kerajinan', 'wayang'],
+                    'Karawitan' => ['karawitan', 'gamelan', 'tabuh'],
+                };
+
+                $query->where(function ($query) use ($keywords) {
+                    foreach ($keywords as $keyword) {
+                        $query->orWhere('judul', 'like', "%{$keyword}%")
+                            ->orWhere('deskripsi', 'like', "%{$keyword}%");
+                    }
+                });
+            })
+            ->orderByDesc('tanggal')
+            ->paginate(6)
+            ->withQueryString();
+
+        return view('publik.workshops', [
+            'workshops' => $workshops,
+            'kategori' => $filters['kategori'] ?? null,
+            'q' => $filters['q'] ?? '',
+        ]);
+    }
+
+    public function show(Workshop $workshop)
+    {
+        abort_if($workshop->status === 'draft', 404);
+
+        return view('publik.workshop-show', compact('workshop'));
+    }
 
     public function register(Request $request, Workshop $workshop, XenditService $xendit)
     {
@@ -30,12 +71,13 @@ class WorkshopController extends Controller
         $reg = WorkshopRegistration::create($data + [
             'workshop_id' => $workshop->id,
             'member_id' => optional(optional($request->user())->member)->id,
-            'external_id' => 'WS-' . $workshop->id . '-' . Str::upper(Str::random(8)),
+            'external_id' => 'WS-'.$workshop->id.'-'.Str::upper(Str::random(8)),
         ]);
 
         // Workshop gratis: langsung lunas, tanpa Xendit
         if ($workshop->biaya <= 0) {
             $reg->update(['status_pembayaran' => 'paid', 'paid_at' => now()]);
+
             return redirect()->route('workshop.sukses', $reg->external_id);
         }
 
@@ -44,16 +86,19 @@ class WorkshopController extends Controller
         } catch (\Throwable $e) {
             report($e);
             $reg->delete();
+
             return back()->withErrors(['nama' => 'Gagal membuat tagihan pembayaran. Silakan coba lagi.']);
         }
 
         $reg->update(['xendit_invoice_id' => $invoice['id'], 'payment_url' => $invoice['invoice_url']]);
+
         return redirect()->away($invoice['invoice_url']);
     }
 
     public function sukses(string $externalId)
     {
         $reg = WorkshopRegistration::with('workshop')->where('external_id', $externalId)->firstOrFail();
+
         return view('publik.workshop-sukses', compact('reg'));
     }
 }
