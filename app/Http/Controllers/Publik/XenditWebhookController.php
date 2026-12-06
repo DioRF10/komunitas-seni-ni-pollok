@@ -11,7 +11,10 @@ class XenditWebhookController extends Controller
     // Endpoint: POST /webhook/xendit  (kecualikan dari CSRF di bootstrap/app.php)
     public function handle(Request $request)
     {
-        if ($request->header('x-callback-token') !== config('services.xendit.callback_token')) {
+        $callbackToken = config('services.xendit.callback_token');
+        $providedToken = (string) $request->header('x-callback-token', '');
+
+        if (! $callbackToken || ! hash_equals($callbackToken, $providedToken)) {
             return response()->json(['message' => 'Token tidak valid'], 401);
         }
 

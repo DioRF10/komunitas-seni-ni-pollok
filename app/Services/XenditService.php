@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\WorkshopRegistration;
 use Illuminate\Support\Facades\Http;
+use RuntimeException;
 
 /**
  * Integrasi Xendit Payment Link (Invoice API) - MODE TEST.
@@ -13,10 +14,16 @@ class XenditService
 {
     public function createInvoice(WorkshopRegistration $reg): array
     {
-        $response = Http::withBasicAuth(config('services.xendit.secret_key'), '')
+        $secretKey = config('services.xendit.secret_key');
+        if (! $secretKey) {
+            throw new RuntimeException('XENDIT_SECRET_KEY belum dikonfigurasi.');
+        }
+
+        $response = Http::timeout(20)->withBasicAuth($secretKey, '')
             ->post('https://api.xendit.co/v2/invoices', [
                 'external_id' => $reg->external_id,
                 'amount' => (int) $reg->workshop->biaya * $reg->jumlah_peserta,
+                'currency' => 'IDR',
                 'payer_email' => $reg->email,
                 'description' => 'Pendaftaran workshop: ' . $reg->workshop->judul,
                 'success_redirect_url' => route('workshop.sukses', $reg->external_id),

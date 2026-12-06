@@ -90,12 +90,13 @@ class WorkshopController extends Controller
             report($e);
             $reg->delete();
 
-            return back()->withErrors(['nama' => 'Gagal membuat tagihan pembayaran. Silakan coba lagi.']);
+            return back()->withErrors(['nama' => 'Gagal membuat tagihan pembayaran. Periksa konfigurasi Xendit lalu coba lagi.']);
         }
 
         $reg->update(['xendit_invoice_id' => $invoice['id'], 'payment_url' => $invoice['invoice_url']]);
 
-        return redirect()->away($invoice['invoice_url']);
+        // Simpan invoice, tampilkan status pendaftaran, dan biarkan peserta melanjutkan ke checkout dari sana.
+        return redirect()->route('workshop.sukses', $reg->external_id);
     }
 
     public function sukses(string $externalId)

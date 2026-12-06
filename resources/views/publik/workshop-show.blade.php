@@ -65,11 +65,11 @@
             @elseif($penuh)
                 <p class="rounded-xl bg-ink/5 p-3 text-sm">Kuota sudah penuh.</p>
             @else
-                <form method="POST" action="{{ route('workshop.register', $workshop) }}" class="space-y-4" x-data="{ jumlah: 1, maksimum: {{ $sisa ?? 99 }} }">
+                <form method="POST" action="{{ route('workshop.register', $workshop) }}" class="space-y-4" x-data="{ jumlah: {{ (int) old('jumlah_peserta', 1) }}, maksimum: {{ $sisa ?? 99 }}, modalKonfirmasi: false, terkonfirmasi: false, nama: @js(old('nama', optional($user?->member)->nama_lengkap)), email: @js(old('email', $user?->email)), whatsapp: @js(old('no_whatsapp', optional($user?->member)->no_whatsapp)), biaya: {{ (int) $workshop->biaya }} }" @submit="if (!terkonfirmasi) { $event.preventDefault(); modalKonfirmasi = true }" @keydown.escape.window="modalKonfirmasi = false">
                     @csrf
-                    <x-input name="nama" label="Nama lengkap" :value="optional($user?->member)->nama_lengkap" placeholder="Masukkan nama lengkap" required />
-                    <x-input name="email" label="Email" type="email" :value="$user?->email" placeholder="nama@email.com" required />
-                    <x-input name="no_whatsapp" label="Nomor WhatsApp" :value="optional($user?->member)->no_whatsapp" placeholder="08xxxxxxxxxx" required />
+                    <x-input name="nama" label="Nama lengkap" x-model="nama" placeholder="Masukkan nama lengkap" required />
+                    <x-input name="email" label="Email" type="email" x-model="email" placeholder="nama@email.com" required />
+                    <x-input name="no_whatsapp" label="Nomor WhatsApp" x-model="whatsapp" placeholder="08xxxxxxxxxx" required />
                     <div>
                         <label class="mb-1 block text-sm font-medium text-ink">Jumlah Peserta <span class="text-bata">*</span></label>
                         <div class="flex items-center justify-between rounded-xl border border-peach bg-cream/40 p-1.5">
@@ -81,8 +81,37 @@
                         @error('jumlah_peserta')<p class="mt-1 text-xs text-bata">{{ $message }}</p>@enderror
                     </div>
                     <p class="text-sm text-ink/70">Biaya per peserta <strong>{{ $workshop->biaya > 0 ? 'Rp '.number_format($workshop->biaya, 0, ',', '.') : 'Gratis' }}</strong></p>
-                    <button class="btn btn-primary w-full">{{ $workshop->biaya > 0 ? 'Daftar & Bayar' : 'Daftar Sekarang' }}</button>
+                    <button type="submit" class="btn btn-primary w-full">{{ $workshop->biaya > 0 ? 'Daftar dan Bayar' : 'Daftar Sekarang' }}</button>
                     @if($workshop->biaya > 0)<p class="text-xs text-ink/50">Pembayaran melalui Xendit. Pada tahap pengembangan ini, pembayaran berjalan dalam mode uji coba (simulasi).</p>@endif
+
+                    <div x-cloak x-show="modalKonfirmasi" x-transition.opacity class="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-ink/60 p-4" role="dialog" aria-modal="true" aria-labelledby="judul-konfirmasi-workshop" @click.self="modalKonfirmasi = false">
+                        <div x-show="modalKonfirmasi" x-transition class="my-auto w-full max-w-lg rounded-2xl bg-white shadow-2xl" @click.stop>
+                            <div class="rounded-t-2xl bg-ink px-6 py-5 text-white">
+                                <h2 id="judul-konfirmasi-workshop" class="font-serif text-xl font-semibold">Konfirmasi Pendaftaran</h2>
+                                <p class="mt-1 text-sm text-white/75">Periksa kembali rincian data dan biaya workshop.</p>
+                            </div>
+                            <div class="space-y-4 p-6">
+                                <div class="rounded-xl bg-cream p-4">
+                                    <p class="font-semibold">{{ $workshop->judul }}</p>
+                                    <p class="mt-1 text-sm text-ink/70">{{ $workshop->tanggal->translatedFormat('d M Y') }} · {{ $workshop->lokasi }}</p>
+                                </div>
+                                <dl class="space-y-3 text-sm">
+                                    <div class="flex justify-between gap-4"><dt class="text-ink/60">Nama</dt><dd class="text-right font-medium" x-text="nama || '-'" ></dd></div>
+                                    <div class="flex justify-between gap-4"><dt class="text-ink/60">Email</dt><dd class="break-all text-right font-medium" x-text="email || '-'" ></dd></div>
+                                    <div class="flex justify-between gap-4"><dt class="text-ink/60">WhatsApp</dt><dd class="text-right font-medium" x-text="whatsapp || '-'" ></dd></div>
+                                    <div class="flex justify-between gap-4"><dt class="text-ink/60">Jumlah peserta</dt><dd class="text-right font-medium"><span x-text="jumlah"></span> orang</dd></div>
+                                </dl>
+                                <div class="border-t border-ink/10 pt-4">
+                                    <div class="flex justify-between gap-4 text-sm text-ink/70"><span>Biaya per peserta</span><span x-text="biaya > 0 ? 'Rp ' + new Intl.NumberFormat('id-ID').format(biaya) : 'Gratis'"></span></div>
+                                    <div class="mt-2 flex justify-between gap-4 text-base font-bold"><span>Total biaya</span><span class="text-bata" x-text="biaya > 0 ? 'Rp ' + new Intl.NumberFormat('id-ID').format(biaya * jumlah) : 'Gratis'"></span></div>
+                                </div>
+                                <div class="flex flex-col-reverse gap-3 pt-2 sm:flex-row">
+                                    <button type="button" @click="modalKonfirmasi = false" class="w-full rounded-xl border border-ink/20 px-4 py-3 text-sm font-semibold transition hover:bg-cream sm:flex-1">Periksa Kembali</button>
+                                    <button type="button" @click="terkonfirmasi = true; $el.closest('form').requestSubmit()" class="btn btn-primary w-full sm:flex-1">{{ $workshop->biaya > 0 ? 'Konfirmasi, Daftar dan Bayar' : 'Konfirmasi Pendaftaran' }}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </form>
             @endif
         </div>
