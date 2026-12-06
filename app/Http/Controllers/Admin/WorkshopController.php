@@ -22,6 +22,7 @@ class WorkshopController extends Controller
             'biaya' => 'required|integer|min:0',
             'kuota' => 'nullable|integer|min:1',
             'pengumuman' => 'nullable|string',
+            'yang_didapat' => 'nullable|string|max:5000',
             'status' => 'required|in:draft,dibuka,ditutup,selesai',
         ];
     }

@@ -42,8 +42,15 @@
             <p class="mt-3 whitespace-pre-line leading-relaxed text-ink/80">{{ $workshop->deskripsi }}</p>
         </div>
         <p class="flex items-center gap-4 font-semibold">Kategori <span class="rounded-full bg-peach px-5 py-2 text-sm">{{ $kategori }}</span></p>
-        @if($workshop->pengumuman)
-            <div><h3 class="font-semibold">Deskripsi</h3><p class="mt-2 whitespace-pre-line pl-8 text-sm leading-relaxed text-ink/80">{{ $workshop->pengumuman }}</p></div>
+        @if($workshop->yang_didapat)
+            <div>
+                <h3 class="font-semibold">Apa yang Didapat</h3>
+                <ul class="mt-3 space-y-2 pl-1 text-sm text-ink/80">
+                    @foreach(preg_split('/\r\n|\r|\n/', $workshop->yang_didapat) as $item)
+                        @if(trim($item) !== '')<li class="flex items-start gap-3"><span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold"></span><span>{{ trim($item) }}</span></li>@endif
+                    @endforeach
+                </ul>
+            </div>
         @endif
     </div>
 
