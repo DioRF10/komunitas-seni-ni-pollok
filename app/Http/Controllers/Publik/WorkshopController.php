@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Workshop;
 use App\Models\WorkshopRegistration;
 use App\Services\XenditService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -104,5 +105,16 @@ class WorkshopController extends Controller
         $reg = WorkshopRegistration::with('workshop')->where('external_id', $externalId)->firstOrFail();
 
         return view('publik.workshop-sukses', compact('reg'));
+    }
+
+    public function kwitansi(string $externalId)
+    {
+        $reg = WorkshopRegistration::with('workshop')->where('external_id', $externalId)->firstOrFail();
+        abort_unless($reg->status_pembayaran === 'paid', 404);
+
+        $pdf = Pdf::loadView('publik.workshop-kwitansi-pdf', compact('reg'))
+            ->setPaper('a5', 'portrait');
+
+        return $pdf->stream('kwitansi-'.$reg->external_id.'.pdf');
     }
 }

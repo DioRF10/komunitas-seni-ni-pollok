@@ -16,6 +16,7 @@ Route::get('/acara', [HomeController::class, 'events'])->name('events.index');
 Route::get('/dokumentasi', [HomeController::class, 'galeri'])->name('galeri');
 
 Route::get('/workshop', [PublikWorkshop::class, 'index'])->name('workshops.index');
+Route::get('/workshop/pendaftaran/{externalId}/kwitansi', [PublikWorkshop::class, 'kwitansi'])->name('workshop.kwitansi');
 Route::get('/workshop/pendaftaran/{externalId}', [PublikWorkshop::class, 'sukses'])->name('workshop.sukses');
 Route::get('/workshop/{workshop}', [PublikWorkshop::class, 'show'])->name('workshop.show');
 Route::post('/workshop/{workshop}/daftar', [PublikWorkshop::class, 'register'])->middleware('throttle:10,1')->name('workshop.register');

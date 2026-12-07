@@ -70,8 +70,8 @@
 
             <div class="mt-6 flex flex-col items-center gap-3">
                 @if($dibayar)
-                    <button type="button" @click="kuitansiTerbuka = true" class="btn btn-primary inline-flex min-w-64 items-center justify-center gap-3"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke-linecap="round"/></svg>Lihat Kwitansi <span aria-hidden="true">→</span></button>
-                    <p class="text-sm text-ink/60">Anda dapat melihat, mencetak, atau menyimpan kuitansi pembayaran.</p>
+                    <button type="button" @click="kuitansiTerbuka = true" class="btn btn-primary inline-flex min-w-64 items-center justify-center gap-3"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke-linecap="round"/></svg>Lihat Kwitansi</button>
+                    <p class="text-sm text-ink/60">Unduh kuitansi sebagai PDF, lalu cetak dari file PDF tersebut.</p>
                 @elseif($reg->status_pembayaran === 'pending')
                     @if($reg->payment_url)<a href="{{ $reg->payment_url }}" class="btn btn-primary inline-flex min-w-64 justify-center">Lanjutkan Pembayaran <span class="ml-2" aria-hidden="true">→</span></a>@endif
                     <a href="{{ route('workshop.show', $workshop) }}" class="text-sm font-semibold text-ink/70 underline">Kembali ke detail workshop</a>
@@ -89,7 +89,7 @@
 
     @if($dibayar)
         <div x-cloak x-show="kuitansiTerbuka" x-transition.opacity class="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-ink/60 p-4" role="dialog" aria-modal="true" aria-labelledby="judul-kuitansi" @click.self="kuitansiTerbuka = false" @keydown.escape.window="kuitansiTerbuka = false">
-            <div id="receipt-card" x-show="kuitansiTerbuka" x-transition class="my-auto w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl sm:p-8" @click.stop>
+            <div x-show="kuitansiTerbuka" x-transition class="my-auto w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl sm:p-8" @click.stop>
                 <div class="text-center">
                     <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white"><span class="text-2xl">✓</span></div>
                     <h2 id="judul-kuitansi" class="mt-3 font-serif text-2xl font-semibold">Kuitansi Pembayaran</h2>
@@ -106,20 +106,13 @@
                 </div>
                 <div class="flex justify-between text-lg font-bold"><span>Total dibayar</span><span>Rp {{ number_format($workshop->biaya * $reg->jumlah_peserta, 0, ',', '.') }}</span></div>
                 <p class="mt-2 text-center text-xs text-emerald-700">Status pembayaran: LUNAS</p>
-                <div class="receipt-no-print mt-6 flex flex-col-reverse gap-3 sm:flex-row">
+                <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
                     <button type="button" @click="kuitansiTerbuka = false" class="w-full rounded-xl border border-ink/20 px-4 py-3 text-sm font-semibold hover:bg-cream sm:flex-1">Tutup</button>
-                    <button type="button" @click="window.print()" class="btn btn-primary w-full sm:flex-1">Cetak / Simpan PDF</button>
+                    <a href="{{ route('workshop.kwitansi', $reg->external_id) }}" target="_blank" rel="noopener" class="btn btn-primary inline-flex w-full items-center justify-center sm:flex-1">Lihat PDF</a>
                 </div>
             </div>
         </div>
-        <style>
-            @media print {
-                body * { visibility: hidden !important; }
-                #receipt-card, #receipt-card * { visibility: visible !important; }
-                #receipt-card { position: fixed !important; inset: 0 !important; width: 100% !important; max-width: none !important; box-shadow: none !important; }
-                .receipt-no-print { display: none !important; }
-            }
-        </style>
     @endif
+
 </section>
 @endsection
