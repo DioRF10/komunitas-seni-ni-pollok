@@ -1,7 +1,7 @@
 <figure class="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-peach/70 bg-peach/30 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
     <div class="relative h-full w-full overflow-hidden">
         @if($g->tipe === 'foto' && $g->photos)
-            <button type="button" class="block h-full w-full cursor-zoom-in" aria-label="Perbesar foto dokumentasi" @click="$dispatch('open-image', { src: $el.querySelector('img').currentSrc, alt: $el.querySelector('img').alt })">
+            <button type="button" class="block h-full w-full cursor-zoom-in" aria-label="Perbesar foto dokumentasi" @click="$dispatch('open-image', { src: @js($g->photos[0]), photos: @js($g->photos), alt: $el.querySelector('img').alt })">
                 <img src="{{ $g->photos[0] }}" alt="{{ $g->judul }}" loading="lazy" class="block h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]">
             </button>
         @elseif($g->url)

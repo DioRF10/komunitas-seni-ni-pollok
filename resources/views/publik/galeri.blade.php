@@ -57,7 +57,7 @@
             <article class="group overflow-hidden rounded-2xl bg-white/80 shadow-sm ring-1 ring-ink/5 transition duration-200 hover:-translate-y-1 hover:shadow-lg" x-data="{ photos: @js($g->photos), current: 0, next() { this.current = (this.current + 1) % this.photos.length }, prev() { this.current = (this.current - 1 + this.photos.length) % this.photos.length } }">
                 <div class="relative aspect-[4/3] overflow-hidden bg-ink/5">
                     @if($g->tipe === 'foto' && $g->photos)
-                        <button type="button" class="block h-full w-full cursor-zoom-in" aria-label="Perbesar foto dokumentasi" @click="$dispatch('open-image', { src: photos[current], alt: @js($g->judul) })">
+                        <button type="button" class="block h-full w-full cursor-zoom-in" aria-label="Perbesar foto dokumentasi" @click="$dispatch('open-image', { src: photos[current], photos: photos, alt: @js($g->judul) })">
                             <img :src="photos[current]" alt="{{ $g->judul }}" loading="lazy" class="h-full w-full object-cover transition duration-500">
                         </button>
                         @if(count($g->photos) > 1)

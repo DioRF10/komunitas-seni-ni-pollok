@@ -11,7 +11,19 @@
     <style>[x-cloak]{display:none !important}</style>
     @yield('head')
 </head>
-<body x-data="{ imageModal: null, imageAlt: '', eventModal: null }" @keydown.escape.window="imageModal = null; eventModal = null" @open-image.window="imageModal = $event.detail.src; imageAlt = $event.detail.alt" @open-event-detail.window="eventModal = $event.detail" class="bg-cream font-sans text-ink antialiased">
+<body x-data="{
+    imageModal: null, imageAlt: '', imagePhotos: [], imageIndex: 0, imageScale: 1, imageX: 0, imageY: 0, imageDragging: false, imageFullscreen: false, dragX: 0, dragY: 0, eventModal: null,
+    openImage(detail) { this.imagePhotos = detail.photos?.length ? detail.photos : [detail.src]; this.imageIndex = Math.max(0, this.imagePhotos.indexOf(detail.src)); this.imageModal = this.imagePhotos[this.imageIndex]; this.imageAlt = detail.alt; this.imageScale = 1; this.imageX = 0; this.imageY = 0; },
+    changeImage(direction) { if (this.imagePhotos.length < 2) return; this.imageIndex = (this.imageIndex + direction + this.imagePhotos.length) % this.imagePhotos.length; this.imageModal = this.imagePhotos[this.imageIndex]; this.imageScale = 1; this.imageX = 0; this.imageY = 0; },
+    closeImage() { if (document.fullscreenElement === this.$refs.imageViewer) document.exitFullscreen?.(); this.imageModal = null; this.imageScale = 1; this.imageX = 0; this.imageY = 0; },
+    zoomImage(amount) { this.imageScale = Math.max(1, Math.min(4, this.imageScale + amount)); if (this.imageScale === 1) { this.imageX = 0; this.imageY = 0; } this.constrainImage(); },
+    constrainImage() { const image = this.$refs.zoomedImage; if (!image) return; const maxX = Math.max(0, (image.clientWidth * this.imageScale - window.innerWidth) / 2); const maxY = Math.max(0, (image.clientHeight * this.imageScale - window.innerHeight) / 2); this.imageX = Math.max(-maxX, Math.min(maxX, this.imageX)); this.imageY = Math.max(-maxY, Math.min(maxY, this.imageY)); },
+    startImageDrag(event) { this.imageDragging = true; this.dragX = event.clientX; this.dragY = event.clientY; event.currentTarget.setPointerCapture(event.pointerId); },
+    moveImageDrag(event) { if (!this.imageDragging || this.imageScale <= 1) return; this.imageX += event.clientX - this.dragX; this.imageY += event.clientY - this.dragY; this.dragX = event.clientX; this.dragY = event.clientY; this.constrainImage(); },
+    stopImageDrag(event) { if (!this.imageDragging) return; const swipe = event ? event.clientX - this.dragX : 0; if (this.imageScale <= 1 && Math.abs(swipe) > 60) this.changeImage(swipe < 0 ? 1 : -1); this.imageDragging = false; },
+    toggleImageFullscreen() { const viewer = this.$refs.imageViewer; if (document.fullscreenElement === viewer) document.exitFullscreen?.(); else viewer.requestFullscreen?.(); },
+    toggleImageZoom() { this.zoomImage(this.imageScale > 1 ? 1 - this.imageScale : 1); }
+}" @keydown.escape.window="if (imageModal) closeImage(); eventModal = null" @keydown.left.window="if (imageModal) changeImage(-1)" @keydown.right.window="if (imageModal) changeImage(1)" @open-image.window="openImage($event.detail)" @open-event-detail.window="eventModal = $event.detail" class="bg-cream font-sans text-ink antialiased">
 @php
     $isMember = auth()->check() && auth()->user()->role === 'anggota';
     $nav = [
@@ -155,9 +167,20 @@
     </div>
     <div class="relative mx-auto max-w-7xl border-t border-white/20 px-6 py-5 text-center text-xs text-white/70 lg:px-12">&copy; {{ date('Y') }} Komunitas Seni Ni Pollok. Semua hak dilindungi.</div>
 </footer>
-<div x-show="imageModal" x-cloak x-transition class="fixed inset-0 z-[60] flex items-center justify-center bg-ink/90 p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Pratinjau foto" @click.self="imageModal = null">
-    <button type="button" @click="imageModal = null" aria-label="Tutup foto" class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-3xl leading-none text-white hover:bg-white/25">&times;</button>
-    <img :src="imageModal" :alt="imageAlt" @click.stop class="max-h-[90vh] max-w-[96vw] object-contain shadow-2xl">
+<div x-ref="imageViewer" x-show="imageModal" x-cloak x-transition class="fixed inset-0 z-[60] flex flex-col items-center justify-center overflow-hidden bg-ink/95 p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Pratinjau foto" @click.self="closeImage()" @wheel.prevent="zoomImage($event.deltaY < 0 ? 0.2 : -0.2)" @fullscreenchange.window="imageFullscreen = document.fullscreenElement === $refs.imageViewer">
+    <div class="absolute right-3 top-3 z-10 flex items-center gap-1.5 rounded-full border border-white/15 bg-ink/80 p-1.5 text-white shadow-lg backdrop-blur sm:right-5 sm:top-5">
+        <button type="button" @click="zoomImage(-0.25)" :disabled="imageScale <= 1" aria-label="Perkecil foto" class="flex h-9 w-9 items-center justify-center rounded-full text-xl hover:bg-white/15 disabled:opacity-40">−</button>
+        <span class="min-w-12 text-center text-xs font-semibold tabular-nums" x-text="Math.round(imageScale * 100) + '%'">100%</span>
+        <button type="button" @click="zoomImage(0.25)" :disabled="imageScale >= 4" aria-label="Perbesar foto" class="flex h-9 w-9 items-center justify-center rounded-full text-xl hover:bg-white/15 disabled:opacity-40">+</button>
+        <span class="mx-1 h-5 w-px bg-white/20" aria-hidden="true"></span>
+        <button type="button" @click="toggleImageFullscreen()" x-text="imageFullscreen ? 'Keluar layar penuh' : 'Layar penuh'" class="rounded-full px-3 py-2 text-xs font-semibold hover:bg-white/15">Layar penuh</button>
+        <button type="button" @click="closeImage()" aria-label="Tutup foto" class="ml-1 flex h-9 w-9 items-center justify-center rounded-full text-2xl leading-none hover:bg-white/15">&times;</button>
+    </div>
+    <button x-show="imagePhotos.length > 1" type="button" @click.stop="changeImage(-1)" aria-label="Foto sebelumnya" class="absolute left-3 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-ink/75 text-3xl text-white shadow-lg hover:bg-ink sm:left-6">&#8249;</button>
+    <img x-ref="zoomedImage" :src="imageModal" :alt="imageAlt" @click.stop @dblclick.prevent.stop="toggleImageZoom()" @pointerdown="startImageDrag($event)" @pointermove="moveImageDrag($event)" @pointerup="stopImageDrag($event)" @pointercancel="stopImageDrag()" @lostpointercapture="stopImageDrag()" @dragstart.prevent :class="imageFullscreen ? 'h-screen w-screen max-h-screen max-w-screen' : 'h-[88vh] w-[96vw] max-h-[88vh] max-w-[96vw]'" :style="`transform: translate(${imageX}px, ${imageY}px) scale(${imageScale}); transform-origin: center; touch-action: none; user-select: none; cursor: ${imageScale > 1 ? (imageDragging ? 'grabbing' : 'grab') : 'zoom-in'}`" class="object-contain shadow-2xl">
+    <button x-show="imagePhotos.length > 1" type="button" @click.stop="changeImage(1)" aria-label="Foto berikutnya" class="absolute right-3 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-ink/75 text-3xl text-white shadow-lg hover:bg-ink sm:right-6">&#8250;</button>
+    <div x-show="imagePhotos.length > 1" class="absolute bottom-12 left-1/2 -translate-x-1/2 rounded-full bg-ink/75 px-3 py-1.5 text-xs font-medium text-white" x-text="`${imageIndex + 1} / ${imagePhotos.length}`"></div>
+    <p class="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-ink/70 px-3 py-1.5 text-center text-[11px] text-white/75 backdrop-blur sm:bottom-5">Gunakan +/− atau roda mouse untuk zoom, lalu geser foto</p>
 </div>
 <div x-show="eventModal" x-cloak x-transition class="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-ink/65 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" @click.self="eventModal = null">
     <div class="relative w-full max-w-lg rounded-3xl border border-peach bg-cream p-6 shadow-2xl sm:p-8">
