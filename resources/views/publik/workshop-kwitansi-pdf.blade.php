@@ -44,7 +44,7 @@
         <tr><td>Tanggal pembayaran</td><td>{{ $reg->paid_at?->translatedFormat('d F Y, H.i') }} WITA</td></tr>
         <tr><td>Metode pembayaran</td><td>{{ $reg->payment_method ? \Illuminate\Support\Str::headline(str_replace('_', ' ', $reg->payment_method)) : 'Tidak tercatat' }}</td></tr>
         @if($reg->payment_channel)<tr><td>Kanal pembayaran</td><td>{{ $reg->payment_channel }}</td></tr>@endif
-        <tr><td>External ID</td><td>{{ $reg->external_id }}</td></tr>
+        <tr><td>ID Pendaftaran</td><td>{{ $reg->external_id }}</td></tr>
         @if($reg->xendit_invoice_id)<tr><td>ID invoice Xendit</td><td>{{ $reg->xendit_invoice_id }}</td></tr>@endif
     </table>
 

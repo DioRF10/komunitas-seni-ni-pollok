@@ -148,6 +148,6 @@ class WorkshopController extends Controller
         $pdf = Pdf::loadView('publik.workshop-kwitansi-pdf', compact('reg'))
             ->setPaper('a5', 'portrait');
 
-        return $pdf->stream('kwitansi-'.$reg->external_id.'.pdf');
+        return $pdf->stream('bukti-pembayaran-'.$reg->external_id.'.pdf');
     }
 }
