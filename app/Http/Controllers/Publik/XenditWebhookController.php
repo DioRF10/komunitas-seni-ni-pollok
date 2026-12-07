@@ -25,8 +25,14 @@ class XenditWebhookController extends Controller
 
         $status = strtoupper((string) $request->input('status'));
 
-        if (in_array($status, ['PAID', 'SETTLED']) && $reg->status_pembayaran !== 'paid') {
-            $reg->update(['status_pembayaran' => 'paid', 'paid_at' => now()]);
+        if (in_array($status, ['PAID', 'SETTLED'])) {
+            $reg->update(array_filter([
+                'status_pembayaran' => 'paid',
+                'paid_at' => $reg->paid_at ?? now(),
+                'payment_method' => $request->input('payment_method'),
+                'payment_channel' => $request->input('payment_channel') ?: $request->input('bank_code'),
+            ], fn ($value) => filled($value)));
+
             // Catat otomatis sebagai kas masuk (idempoten)
             Transaction::firstOrCreate(
                 ['workshop_registration_id' => $reg->id],

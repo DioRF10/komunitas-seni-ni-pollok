@@ -15,7 +15,8 @@
 @php
     $workshop = $reg->workshop;
     $dibayar = $reg->status_pembayaran === 'paid';
-    $tanggalStatus = $reg->paid_at ?? $reg->created_at;
+    $dibatalkan = $reg->status_pembayaran === 'batal';
+    $totalBiaya = (int) $workshop->biaya * (int) $reg->jumlah_peserta;
     $waktuWorkshop = $workshop->waktu_mulai ? substr($workshop->waktu_mulai, 0, 5) : null;
     if ($workshop->waktu_selesai) $waktuWorkshop .= ($waktuWorkshop ? '–' : '').substr($workshop->waktu_selesai, 0, 5);
 @endphp
@@ -51,19 +52,27 @@
                 @else
                     <p class="mx-auto mt-2 max-w-2xl leading-relaxed text-ink/70">Pendaftaran Anda sudah tersimpan. Integrasi pembayaran belum diaktifkan, sehingga status saat ini menunggu pembayaran.</p>
                 @endif
+            @elseif($dibatalkan)
+                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-red-600 text-white" aria-hidden="true"><span class="text-3xl">!</span></div>
+                <h1 class="mt-3 font-serif text-2xl font-semibold sm:text-3xl">Pendaftaran Dibatalkan</h1>
+                <p class="mx-auto mt-2 max-w-2xl leading-relaxed text-ink/70">Pendaftaran dan tagihan ini sudah dibatalkan. Kuota telah tersedia kembali.</p>
             @else
                 <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-red-600 text-white" aria-hidden="true"><span class="text-3xl">!</span></div>
                 <h1 class="mt-3 font-serif text-2xl font-semibold sm:text-3xl">Tagihan Kedaluwarsa</h1>
                 <p class="mx-auto mt-2 max-w-2xl leading-relaxed text-ink/70">Tagihan ini sudah kedaluwarsa. Silakan mendaftar kembali untuk mengikuti workshop.</p>
             @endif
 
-            <div class="mt-6 grid gap-4 rounded-xl border border-peach/80 bg-white/70 p-4 text-left sm:grid-cols-2 sm:p-5 lg:grid-cols-4">
-                <div class="sm:border-r sm:border-peach/70 sm:pr-4"><p class="text-sm text-ink/60">Nama Peserta</p><p class="mt-1 font-semibold">{{ $reg->nama }}</p></div>
-                <div class="sm:border-r sm:border-peach/70 sm:px-4"><p class="text-sm text-ink/60">{{ $dibayar ? 'Tanggal Pembayaran' : 'Tanggal Daftar' }}</p><p class="mt-1 font-semibold">{{ $tanggalStatus?->translatedFormat('d F Y, H.i') }} WITA</p></div>
-                <div><p class="text-sm text-ink/60">Kode Pendaftaran</p><p class="mt-1 break-all font-semibold">{{ $reg->external_id }}</p></div>
-                <div class="sm:border-l sm:border-peach/70 sm:pl-4"><p class="text-sm text-ink/60">Status Pembayaran</p>
+            <div class="mt-6 grid gap-4 rounded-xl border border-peach/80 bg-white/70 p-4 text-left sm:grid-cols-2 sm:p-5 lg:grid-cols-3">
+                <div><p class="text-sm text-ink/60">Nama Peserta</p><p class="mt-1 font-semibold">{{ \Illuminate\Support\Str::title($reg->nama) }}</p></div>
+                <div><p class="text-sm text-ink/60">Email</p><p class="mt-1 break-all font-semibold">{{ $reg->email }}</p></div>
+                <div><p class="text-sm text-ink/60">Nomor WhatsApp</p><p class="mt-1 font-semibold">{{ $reg->no_whatsapp }}</p></div>
+                <div><p class="text-sm text-ink/60">Jumlah Peserta</p><p class="mt-1 font-semibold">{{ $reg->jumlah_peserta }} orang</p></div>
+                <div><p class="text-sm text-ink/60">Biaya per Peserta</p><p class="mt-1 font-semibold">{{ $workshop->biaya > 0 ? 'Rp '.number_format($workshop->biaya, 0, ',', '.') : 'Gratis' }}</p></div>
+                <div><p class="text-sm text-ink/60">Total Biaya</p><p class="mt-1 font-semibold">{{ $totalBiaya > 0 ? 'Rp '.number_format($totalBiaya, 0, ',', '.') : 'Gratis' }}</p></div>
+                <div><p class="text-sm text-ink/60">Status Pembayaran</p>
                     @if($dibayar)<span class="mt-1 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-sm font-semibold text-emerald-800"><span aria-hidden="true">✓</span> Lunas</span>
                     @elseif($reg->status_pembayaran === 'pending')<x-badge :status="$reg->status_pembayaran" />
+                    @elseif($dibatalkan)<x-badge status="batal" />
                     @else<x-badge :status="$reg->status_pembayaran" />@endif
                 </div>
             </div>
@@ -74,10 +83,15 @@
                     <p class="text-sm text-ink/60">Unduh kuitansi sebagai PDF, lalu cetak dari file PDF tersebut.</p>
                 @elseif($reg->status_pembayaran === 'pending')
                     @if($reg->payment_url)<a href="{{ $reg->payment_url }}" class="btn btn-primary inline-flex min-w-64 justify-center">Lanjutkan Pembayaran <span class="ml-2" aria-hidden="true">→</span></a>@endif
+                    <form method="POST" action="{{ route('workshop.cancel', $reg->external_id) }}" class="w-full max-w-xs">
+                        @csrf
+                        <button type="submit" class="w-full rounded-xl border border-red-200 px-4 py-3 text-sm font-semibold text-red-700 transition hover:bg-red-50">Batalkan Pendaftaran</button>
+                    </form>
                     <a href="{{ route('workshop.show', $workshop) }}" class="text-sm font-semibold text-ink/70 underline">Kembali ke detail workshop</a>
                 @else
                     <a href="{{ route('workshop.show', $workshop) }}" class="btn btn-primary inline-flex min-w-64 justify-center">Daftar Ulang <span class="ml-2" aria-hidden="true">→</span></a>
                 @endif
+                @error('cancel')<p class="max-w-md rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">{{ $message }}</p>@enderror
             </div>
         </div>
     </div>

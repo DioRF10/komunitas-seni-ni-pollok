@@ -56,6 +56,16 @@ class WorkshopController extends Controller
         return view('publik.workshop-show', compact('workshop'));
     }
 
+    public function kuota(Workshop $workshop)
+    {
+        abort_if($workshop->status === 'draft', 404);
+
+        return response()->json([
+            'sisa' => $workshop->sisaKuota(),
+            'status' => $workshop->status,
+        ]);
+    }
+
     public function register(Request $request, Workshop $workshop, XenditService $xendit)
     {
         abort_unless($workshop->status === 'dibuka', 403, 'Pendaftaran workshop ini sudah ditutup.');
@@ -105,6 +115,29 @@ class WorkshopController extends Controller
         $reg = WorkshopRegistration::with('workshop')->where('external_id', $externalId)->firstOrFail();
 
         return view('publik.workshop-sukses', compact('reg'));
+    }
+
+    public function cancel(string $externalId, XenditService $xendit)
+    {
+        $reg = WorkshopRegistration::where('external_id', $externalId)->firstOrFail();
+
+        if ($reg->status_pembayaran !== 'pending') {
+            return back()->withErrors(['cancel' => 'Pendaftaran ini tidak lagi menunggu pembayaran.']);
+        }
+
+        try {
+            if ($reg->xendit_invoice_id) {
+                $xendit->expireInvoice($reg->xendit_invoice_id);
+            }
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()->withErrors(['cancel' => 'Tagihan belum dapat dibatalkan. Coba lagi atau hubungi pengurus.']);
+        }
+
+        $reg->update(['status_pembayaran' => 'batal', 'payment_url' => null]);
+
+        return redirect()->route('workshop.sukses', $reg->external_id);
     }
 
     public function kwitansi(string $externalId)

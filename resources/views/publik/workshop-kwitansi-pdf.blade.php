@@ -2,40 +2,64 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <title>Kwitansi {{ $reg->external_id }}</title>
+    <title>Bukti Pembayaran {{ $reg->external_id }}</title>
     <style>
-        @page { size: A5 portrait; margin: 18mm 15mm; }
-        body { color: #202522; font: 12px DejaVu Sans, sans-serif; }
-        .brand { color: #9b6846; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
-        h1 { margin: 8px 0 4px; font-size: 23px; }
-        .muted { color: #68706b; }
-        .rule { margin: 18px 0; border-top: 1px dashed #a9aaa4; }
+        @page { size: A5 portrait; margin: 15mm 14mm; }
+        body { color: #202522; font: 10px DejaVu Sans, sans-serif; }
+        .brand { color: #9b6846; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; }
+        h1 { margin: 8px 0 4px; font-size: 22px; }
+        .muted, .label { color: #68706b; }
+        .rule { margin: 15px 0; border-top: 1px dashed #a9aaa4; }
         table { width: 100%; border-collapse: collapse; }
-        td { padding: 7px 0; vertical-align: top; }
-        td:first-child { width: 42%; color: #68706b; }
-        td:last-child { text-align: right; font-weight: bold; }
-        .total { margin-top: 20px; padding-top: 14px; border-top: 1px solid #d7d7d1; font-size: 16px; font-weight: bold; }
-        .paid { margin-top: 10px; color: #16804a; font-size: 11px; font-weight: bold; text-align: right; }
-        footer { margin-top: 38px; color: #68706b; font-size: 10px; text-align: center; }
+        .details td { padding: 5px 0; vertical-align: top; }
+        .details td:first-child { width: 38%; color: #68706b; }
+        .details td:last-child { text-align: right; font-weight: bold; }
+        .items { margin-top: 15px; }
+        .items th, .items td { padding: 8px 6px; border-bottom: 1px solid #e1e2dd; text-align: left; }
+        .items th { background: #f5f1eb; color: #68706b; font-size: 9px; }
+        .items td:last-child, .items th:last-child { text-align: right; }
+        .total { margin-top: 14px; padding-top: 10px; border-top: 1px solid #c7c9c3; font-size: 14px; font-weight: bold; }
+        .total span { float: right; }
+        .paid { margin-top: 8px; color: #16804a; font-size: 10px; font-weight: bold; text-align: right; }
     </style>
 </head>
 <body>
-    @php($workshop = $reg->workshop)
+    @php
+        $workshop = $reg->workshop;
+        $hargaSatuan = (int) $workshop->biaya;
+        $totalBayar = $hargaSatuan * $reg->jumlah_peserta;
+    @endphp
+
     <div class="brand">Ni Pollok · Komunitas Seni</div>
-    <h1>Kwitansi Pembayaran</h1>
-    <div class="muted">Bukti pembayaran pendaftaran workshop</div>
+    <h1>Bukti Pembayaran</h1>
+    <div class="muted">Pendaftaran workshop Ni Pollok</div>
     <div class="rule"></div>
 
-    <table>
-        <tr><td>Nomor kwitansi</td><td>{{ $reg->external_id }}</td></tr>
+    <table class="details">
+        <tr><td>Diterima oleh</td><td>Komunitas Seni Ni Pollok</td></tr>
+        <tr><td>Nama peserta</td><td>{{ \Illuminate\Support\Str::title($reg->nama) }}</td></tr>
         <tr><td>Workshop</td><td>{{ $workshop->judul }}</td></tr>
-        <tr><td>Nama peserta</td><td>{{ $reg->nama }}</td></tr>
-        <tr><td>Jumlah peserta</td><td>{{ $reg->jumlah_peserta }} orang</td></tr>
+        <tr><td>Tanggal pelaksanaan</td><td>{{ $workshop->tanggal->translatedFormat('d F Y') }}</td></tr>
+        <tr><td>Lokasi</td><td>{{ $workshop->lokasi }}</td></tr>
         <tr><td>Tanggal pembayaran</td><td>{{ $reg->paid_at?->translatedFormat('d F Y, H.i') }} WITA</td></tr>
+        <tr><td>Metode pembayaran</td><td>{{ $reg->payment_method ? \Illuminate\Support\Str::headline(str_replace('_', ' ', $reg->payment_method)) : 'Tidak tercatat' }}</td></tr>
+        @if($reg->payment_channel)<tr><td>Kanal pembayaran</td><td>{{ $reg->payment_channel }}</td></tr>@endif
+        <tr><td>External ID</td><td>{{ $reg->external_id }}</td></tr>
+        @if($reg->xendit_invoice_id)<tr><td>ID invoice Xendit</td><td>{{ $reg->xendit_invoice_id }}</td></tr>@endif
     </table>
 
-    <div class="total">Total dibayar <span style="float:right">Rp {{ number_format($workshop->biaya * $reg->jumlah_peserta, 0, ',', '.') }}</span></div>
+    <table class="items">
+        <thead><tr><th>Rincian</th><th>Perhitungan</th><th>Jumlah</th></tr></thead>
+        <tbody>
+            <tr>
+                <td>Biaya workshop</td>
+                <td>Rp {{ number_format($hargaSatuan, 0, ',', '.') }} × {{ $reg->jumlah_peserta }} peserta</td>
+                <td>Rp {{ number_format($totalBayar, 0, ',', '.') }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="total">Total dibayar <span>Rp {{ number_format($totalBayar, 0, ',', '.') }}</span></div>
     <div class="paid">STATUS PEMBAYARAN: LUNAS</div>
-    <footer>Simpan dokumen ini sebagai bukti pembayaran.</footer>
 </body>
 </html>
