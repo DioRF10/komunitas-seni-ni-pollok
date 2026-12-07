@@ -15,6 +15,9 @@ class WorkshopController extends Controller
             'judul' => 'required|string|max:150',
             'deskripsi' => 'required|string',
             'tanggal' => 'required|date',
+            'tanggal_buka_pendaftaran' => 'nullable|date',
+            'tanggal_tutup_pendaftaran' => 'nullable|date',
+            'tanggal_selesai' => 'nullable|date|after_or_equal:tanggal',
             'waktu_mulai' => 'nullable|date_format:H:i',
             'waktu_selesai' => 'nullable|date_format:H:i|after:waktu_mulai',
             'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
@@ -23,7 +26,7 @@ class WorkshopController extends Controller
             'kuota' => 'nullable|integer|min:1',
             'pengumuman' => 'nullable|string',
             'yang_didapat' => 'nullable|string|max:5000',
-            'status' => 'required|in:draft,dibuka,ditutup,selesai',
+            'status' => 'required|in:draft,dibuka,ditutup,selesai,dibatalkan',
         ];
     }
 

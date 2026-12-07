@@ -15,6 +15,7 @@
 @php
     $sisa = $workshop->sisaKuota();
     $penuh = $sisa !== null && $sisa <= 0;
+    $statusWorkshop = $workshop->statusPendaftaran();
     $user = auth()->user();
     $judulWorkshop = mb_strtolower($workshop->judul);
     $kategori = str_contains($judulWorkshop, 'tari') ? 'Tari' : (str_contains($judulWorkshop, 'wayang') || str_contains($judulWorkshop, 'rupa') || str_contains($judulWorkshop, 'lukis') || str_contains($judulWorkshop, 'kerajinan') ? 'Seni Rupa' : (str_contains($judulWorkshop, 'karawitan') || str_contains($judulWorkshop, 'gamelan') || str_contains($judulWorkshop, 'tabuh') ? 'Karawitan' : 'Seni'));
@@ -25,7 +26,7 @@
         <div class="relative aspect-[16/9] overflow-hidden rounded-2xl bg-peach/50 shadow-sm">
             <img src="{{ $workshop->foto_path ? asset('storage/'.$workshop->foto_path) : asset('images/hero-dancer.jpg') }}" alt="Foto {{ $workshop->judul }}" class="h-full w-full object-cover">
             <span class="absolute bottom-3 left-3 rounded-full bg-ink/80 px-4 py-2 text-sm font-semibold text-white">{{ $workshop->tanggal->translatedFormat('d M Y') }}</span>
-            <span class="absolute bottom-3 left-36 rounded-full bg-amber-200 px-4 py-2 text-sm font-semibold text-ink">{{ ['dibuka' => 'Berlangsung', 'ditutup' => 'Pendaftaran Ditutup', 'selesai' => 'Selesai'][$workshop->status] ?? ucfirst($workshop->status) }}</span>
+            <span class="absolute bottom-3 left-36 rounded-full bg-amber-200 px-4 py-2 text-sm font-semibold text-ink">{{ $workshop->labelStatusPendaftaran() }}</span>
         </div>
         <div>
             <h2 class="font-serif text-3xl font-semibold">{{ $workshop->judul }}</h2>
@@ -71,8 +72,8 @@
             @else
                 <div class="rounded-xl border border-peach/70 bg-cream/60 px-4 py-3 text-sm font-medium">Kuota tidak dibatasi</div>
             @endif
-            @if($workshop->status !== 'dibuka')
-                <p class="rounded-xl bg-ink/5 p-3 text-sm">Pendaftaran workshop ini sedang <strong>{{ $workshop->status }}</strong>.</p>
+            @if($statusWorkshop !== 'pendaftaran_dibuka' && $statusWorkshop !== 'kuota_penuh')
+                <p class="rounded-xl bg-ink/5 p-3 text-sm">{{ $workshop->labelStatusPendaftaran() }}.</p>
             @elseif($penuh)
                 <p class="rounded-xl bg-ink/5 p-3 text-sm">Kuota sudah penuh.</p>
             @else

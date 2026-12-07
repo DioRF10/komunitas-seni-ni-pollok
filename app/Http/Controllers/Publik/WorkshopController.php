@@ -62,13 +62,13 @@ class WorkshopController extends Controller
 
         return response()->json([
             'sisa' => $workshop->sisaKuota(),
-            'status' => $workshop->status,
+            'status' => $workshop->statusPendaftaran(),
         ]);
     }
 
     public function register(Request $request, Workshop $workshop, XenditService $xendit)
     {
-        abort_unless($workshop->status === 'dibuka', 403, 'Pendaftaran workshop ini sudah ditutup.');
+        abort_unless($workshop->statusPendaftaran() === 'pendaftaran_dibuka', 403, 'Pendaftaran workshop ini tidak sedang dibuka.');
         if ($workshop->kuota !== null && $workshop->sisaKuota() <= 0) {
             return back()->withErrors(['nama' => 'Kuota workshop sudah penuh.']);
         }

@@ -6,7 +6,10 @@
     <x-input name="judul" label="Judul workshop" :value="$workshop->judul" required />
     <x-textarea name="deskripsi" label="Deskripsi" rows="4" :value="$workshop->deskripsi" required />
     <div class="grid gap-4 sm:grid-cols-2">
-        <x-input name="tanggal" label="Tanggal" type="date" :value="$workshop->tanggal?->format('Y-m-d')" required />
+        <x-input name="tanggal" label="Tanggal mulai workshop" type="date" :value="$workshop->tanggal?->format('Y-m-d')" required />
+        <x-input name="tanggal_selesai" label="Tanggal selesai workshop (opsional)" type="date" :value="$workshop->tanggal_selesai?->format('Y-m-d')" />
+        <x-input name="tanggal_buka_pendaftaran" label="Tanggal buka pendaftaran (opsional)" type="date" :value="$workshop->tanggal_buka_pendaftaran?->format('Y-m-d')" />
+        <x-input name="tanggal_tutup_pendaftaran" label="Tanggal tutup pendaftaran (opsional)" type="date" :value="$workshop->tanggal_tutup_pendaftaran?->format('Y-m-d')" />
         <x-input name="waktu_mulai" label="Waktu mulai" type="time" :value="substr($workshop->waktu_mulai ?? '', 0, 5)" />
         <x-input name="waktu_selesai" label="Waktu selesai" type="time" :value="substr($workshop->waktu_selesai ?? '', 0, 5)" />
     </div>
@@ -21,7 +24,7 @@
     <div class="grid gap-4 sm:grid-cols-3">
         <x-input name="biaya" label="Biaya (Rp, 0 = gratis)" type="number" min="0" :value="$workshop->biaya" required />
         <x-input name="kuota" label="Kuota (kosongkan = tanpa batas)" type="number" min="1" :value="$workshop->kuota" />
-        <x-select name="status" label="Status" :value="$workshop->status" :options="['draft' => 'Draft (tersembunyi)', 'dibuka' => 'Dibuka', 'ditutup' => 'Ditutup', 'selesai' => 'Selesai']" />
+        <x-select name="status" label="Status" :value="$workshop->status" :options="['dibuka' => 'Aktif', 'ditutup' => 'Aktif (status otomatis)', 'selesai' => 'Aktif (status otomatis)', 'draft' => 'Draft (tersembunyi)', 'dibatalkan' => 'Dibatalkan']" />
     </div>
     <x-textarea name="pengumuman" label="Pengumuman untuk peserta" :value="$workshop->pengumuman" />
     <x-textarea name="yang_didapat" label="Apa yang didapat peserta (satu poin per baris)" rows="5" :value="$workshop->yang_didapat" placeholder="Teknik dasar tari Legong&#10;Sertifikat peserta&#10;Materi latihan" />

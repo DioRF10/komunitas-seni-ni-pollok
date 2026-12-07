@@ -12,7 +12,7 @@
                 <td><p class="font-semibold">{{ $w->judul }}</p><p class="text-xs text-ink/50">{{ $w->lokasi }}</p></td>
                 <td>{{ $w->biaya > 0 ? 'Rp '.number_format($w->biaya, 0, ',', '.') : 'Gratis' }}</td>
                 <td>{{ $w->lunas_count }} / {{ $w->total_count }}{{ $w->kuota ? ' (kuota '.$w->kuota.')' : '' }}</td>
-                <td><x-badge :status="$w->status" /></td>
+                <td><x-badge :status="$w->statusPendaftaran()" /></td>
                 <td>
                     <div class="flex flex-wrap justify-end gap-2">
                         <a href="{{ route('admin.workshops.show', $w) }}" class="btn btn-primary btn-sm">Peserta</a>

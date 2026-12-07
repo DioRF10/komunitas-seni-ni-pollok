@@ -48,8 +48,9 @@
                         str_contains($judulWorkshop, 'gamelan'), str_contains($judulWorkshop, 'tabuh'), str_contains($judulWorkshop, 'karawitan') => 'images/balinese-painting.jpg',
                         default => 'images/hero-dancer.jpg',
                     });
-                    $statusLabel = ['dibuka' => 'Pendaftaran Dibuka', 'ditutup' => 'Pendaftaran Ditutup', 'selesai' => 'Selesai'][$w->status] ?? ucfirst($w->status);
-                    $statusClass = ['dibuka' => 'bg-emerald-100 text-emerald-900', 'ditutup' => 'bg-amber-100 text-amber-950', 'selesai' => 'bg-stone-200 text-stone-700'][$w->status] ?? 'bg-stone-100 text-stone-700';
+                    $statusKey = $w->statusPendaftaran();
+                    $statusLabel = $w->labelStatusPendaftaran();
+                    $statusClass = ['pendaftaran_dibuka' => 'bg-emerald-100 text-emerald-900', 'segera_dibuka' => 'bg-sky-100 text-sky-900', 'berlangsung' => 'bg-sky-100 text-sky-900', 'kuota_penuh' => 'bg-amber-100 text-amber-950', 'pendaftaran_ditutup' => 'bg-amber-100 text-amber-950', 'selesai' => 'bg-stone-200 text-stone-700', 'dibatalkan' => 'bg-red-100 text-red-900'][$statusKey] ?? 'bg-stone-100 text-stone-700';
                 @endphp
                 <article class="group relative h-[340px] overflow-hidden rounded-2xl bg-ink shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
                     <img src="{{ $image }}" alt="Foto {{ $w->judul }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]">
