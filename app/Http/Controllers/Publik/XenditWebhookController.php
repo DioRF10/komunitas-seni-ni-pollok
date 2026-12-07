@@ -19,7 +19,9 @@ class XenditWebhookController extends Controller
         }
 
         $reg = WorkshopRegistration::with('workshop')->where('external_id', $request->input('external_id'))->first();
-        if (! $reg) return response()->json(['message' => 'Tidak ditemukan'], 404);
+        // Xendit may send a sample payload while validating the webhook URL.
+        // Unknown invoices are safe to ignore after authenticating the callback.
+        if (! $reg) return response()->json(['message' => 'Diabaikan'], 200);
 
         $status = strtoupper((string) $request->input('status'));
 
