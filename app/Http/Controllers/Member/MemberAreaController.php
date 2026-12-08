@@ -22,22 +22,40 @@ class MemberAreaController extends Controller
 
     public function iuran()
     {
-        return view('member.iuran', ['dues' => $this->member()->dues()->orderByDesc('periode')->get()]);
+        $dues = $this->member()->dues()->orderByDesc('periode')->get();
+        $belumLunas = $dues->whereIn('status', ['belum_bayar', 'menunggu_verifikasi']);
+
+        return view('member.iuran', [
+            'dues' => $dues,
+            'totalBelumLunas' => $belumLunas->sum('nominal'),
+            'jumlahBulanBelumLunas' => $belumLunas->count(),
+        ]);
     }
 
-    // Anggota mengunggah bukti transfer
+    // Anggota mengajukan pembayaran tunai atau transfer
     public function bayar(Request $request, Due $due)
     {
         abort_unless($due->member_id === $this->member()->id, 403);
-        abort_if($due->status === 'lunas', 422, 'Iuran ini sudah lunas.');
-        $request->validate(['bukti' => 'required|image|max:2048']);
-
-        $due->update([
-            'bukti_path' => $request->file('bukti')->store('bukti-iuran'),
-            'metode' => 'transfer', 'status' => 'menunggu_verifikasi',
+        abort_unless($due->status === 'belum_bayar', 422, 'Tagihan ini tidak lagi menunggu pembayaran.');
+        $data = $request->validate([
+            'metode' => 'required|in:tunai,transfer',
+            'bukti' => 'required_if:metode,transfer|nullable|image|max:2048',
         ]);
 
-        return back()->with('status', 'Bukti pembayaran terkirim. Menunggu verifikasi pengurus.');
+        $buktiPath = $data['metode'] === 'transfer'
+            ? $request->file('bukti')->store('bukti-iuran')
+            : null;
+
+        $due->update([
+            'bukti_path' => $buktiPath,
+            'metode' => $data['metode'], 'status' => 'menunggu_verifikasi',
+        ]);
+
+        $pesan = $data['metode'] === 'transfer'
+            ? 'Bukti transfer terkirim. Menunggu verifikasi pengurus.'
+            : 'Pengajuan pembayaran tunai terkirim. Silakan serahkan uang kepada pengurus untuk dikonfirmasi.';
+
+        return back()->with('status', $pesan);
     }
 
     public function kegiatan()

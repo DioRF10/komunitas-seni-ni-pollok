@@ -12,16 +12,20 @@ class DueController extends Controller
     public function index(Request $request)
     {
         $periode = $request->input('periode', now()->format('Y-m'));
+        $metode = $request->validate(['metode' => 'nullable|in:tunai,transfer'])['metode'] ?? null;
         $base = Due::where('dues.periode', $periode);
 
         return view('admin.dues.index', [
             'periode' => $periode,
             'dues' => (clone $base)->with('member')
                 ->when($request->status, fn ($q, $s) => $q->where('dues.status', $s))
+                ->when($metode, fn ($q, $value) => $q->where('dues.metode', $value))
                 ->join('members', 'members.id', '=', 'dues.member_id')
                 ->orderBy('members.nama_lengkap')->select('dues.*')
                 ->paginate(20)->withQueryString(),
             'rekap' => (clone $base)->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status'),
+            'rekapPengajuan' => (clone $base)->where('status', 'menunggu_verifikasi')->selectRaw('metode, COUNT(*) as total')->groupBy('metode')->pluck('total', 'metode'),
+            'metode' => $metode,
         ]);
     }
 
@@ -52,13 +56,24 @@ class DueController extends Controller
 
     public function verifikasi(Due $due)
     {
-        abort_unless($due->status === 'menunggu_verifikasi', 422);
-        return $this->lunaskan($due, 'Pembayaran diverifikasi.');
+        if ($due->status === 'lunas') {
+            return back()->with('status', 'Iuran ini sudah lunas dan tidak perlu diverifikasi ulang.');
+        }
+
+        if ($due->status !== 'menunggu_verifikasi') {
+            return back()->withErrors(['iuran' => 'Iuran ini tidak sedang menunggu verifikasi. Muat ulang halaman untuk melihat status terbaru.']);
+        }
+
+        $pesan = $due->metode === 'tunai' ? 'Pembayaran tunai dikonfirmasi.' : 'Bukti transfer diverifikasi.';
+        return $this->lunaskan($due, $pesan);
     }
 
     public function tolak(Due $due)
     {
-        abort_unless($due->status === 'menunggu_verifikasi', 422);
+        if ($due->status !== 'menunggu_verifikasi') {
+            return back()->withErrors(['iuran' => 'Iuran ini tidak sedang menunggu verifikasi. Muat ulang halaman untuk melihat status terbaru.']);
+        }
+
         if ($due->bukti_path) Storage::delete($due->bukti_path);
         $due->update(['status' => 'belum_bayar', 'metode' => null, 'bukti_path' => null]);
         return back()->with('status', 'Bukti pembayaran ditolak. Anggota dapat mengunggah ulang.');
