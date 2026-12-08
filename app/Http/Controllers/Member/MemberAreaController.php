@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Member;
 
 use App\Http\Controllers\Controller;
 use App\Models\Activity;
+use App\Models\Attendance;
 use App\Models\Due;
+use App\Models\TrainingAvailability;
 use App\Models\Transaction;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
 class MemberAreaController extends Controller
@@ -60,10 +63,104 @@ class MemberAreaController extends Controller
 
     public function kegiatan()
     {
+        $member = $this->member();
+        $hariMingguan = $this->hariMingguan();
+        $ketersediaan = $member->trainingAvailabilities()->whereBetween('hari', [1, 7])->get()->keyBy('hari');
+        $sudahMengisiKetersediaan = $ketersediaan->count() === count($hariMingguan);
+
         return view('member.kegiatan', [
-            'activities' => Activity::orderByDesc('tanggal')->paginate(10),
-            'kehadiran' => $this->member()->attendances()->pluck('status', 'activity_id'),
+            'activities' => $sudahMengisiKetersediaan ? Activity::orderByDesc('tanggal')->paginate(10) : null,
+            'kehadiran' => $member->attendances()->get()->keyBy('activity_id'),
+            'hariMingguan' => $hariMingguan,
+            'ketersediaan' => $ketersediaan,
+            'sudahMengisiKetersediaan' => $sudahMengisiKetersediaan,
         ]);
+    }
+
+    private function hariMingguan(): array
+    {
+        return [1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu', 7 => 'Minggu'];
+    }
+
+    public function ketersediaan()
+    {
+        return redirect()->route('member.kegiatan');
+    }
+
+    public function simpanKetersediaan(Request $request)
+    {
+        $data = $request->validate([
+            'bisa' => 'nullable|array',
+            'bisa.*' => 'in:1',
+            'catatan' => 'required|array',
+            'catatan.*' => 'nullable|string|max:150',
+        ]);
+
+        $member = $this->member();
+
+        DB::transaction(function () use ($data, $member) {
+            foreach ($this->hariMingguan() as $nomorHari => $namaHari) {
+                $catatan = trim((string) ($data['catatan'][$nomorHari] ?? ''));
+
+                TrainingAvailability::updateOrCreate(
+                    ['member_id' => $member->id, 'hari' => $nomorHari],
+                    ['bisa' => isset($data['bisa'][$nomorHari]), 'catatan' => $catatan !== '' ? $catatan : null]
+                );
+            }
+        });
+
+        return redirect()->route('member.kegiatan')->with('status', 'Ketersediaan latihan berhasil disimpan.');
+    }
+
+    public function beriIzin(Request $request, Activity $activity)
+    {
+        $member = $this->member();
+
+        if ($activity->tanggal->lt(today())) {
+            return back()->withErrors(['izin' => 'Kegiatan yang sudah lewat tidak dapat diberi pemberitahuan izin.']);
+        }
+
+        $data = $request->validate(['alasan' => 'required|string|max:500']);
+        $existing = Attendance::where('activity_id', $activity->id)->where('member_id', $member->id)->first();
+
+        if ($existing) {
+            $pesan = $existing->izin_dari_anggota && ! $existing->dicatat_pengurus
+                ? 'Pemberitahuan izin sudah dikirim. Batalkan dulu jika ingin mengubah alasan.'
+                : 'Pengurus sudah mencatat kehadiran Anda untuk kegiatan ini.';
+
+            return back()->withErrors(['izin' => $pesan]);
+        }
+
+        Attendance::create([
+            'activity_id' => $activity->id,
+            'member_id' => $member->id,
+            'status' => 'izin',
+            'izin_dari_anggota' => true,
+            'alasan_izin' => $data['alasan'],
+        ]);
+
+        return back()->with('status', 'Pemberitahuan izin berhasil dikirim kepada pengurus.');
+    }
+
+    public function batalkanIzin(Activity $activity)
+    {
+        if ($activity->tanggal->lt(today())) {
+            return back()->withErrors(['izin' => 'Pemberitahuan izin tidak dapat dibatalkan setelah kegiatan lewat.']);
+        }
+
+        $attendance = Attendance::where('activity_id', $activity->id)
+            ->where('member_id', $this->member()->id)
+            ->where('izin_dari_anggota', true)
+            ->where('dicatat_pengurus', false)
+            ->first();
+
+        if (! $attendance) {
+            return back()->withErrors(['izin' => 'Pemberitahuan izin ini tidak ditemukan atau sudah dicatat pengurus.']);
+        }
+
+        $attendance->delete();
+
+        return back()->with('status', 'Pemberitahuan izin berhasil dibatalkan.');
     }
 
     // Ringkasan keuangan (transparansi) - tanpa detail transaksi

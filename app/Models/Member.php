@@ -36,6 +36,11 @@ class Member extends Model
         return $this->hasMany(Attendance::class);
     }
 
+    public function trainingAvailabilities()
+    {
+        return $this->hasMany(TrainingAvailability::class);
+    }
+
     public function events()
     {
         return $this->belongsToMany(Event::class);

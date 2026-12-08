@@ -41,6 +41,10 @@ Route::middleware(['auth', 'role:anggota'])->prefix('anggota')->name('member.')-
     Route::get('/iuran', [MemberAreaController::class, 'iuran'])->name('iuran');
     Route::post('/iuran/{due}/bayar', [MemberAreaController::class, 'bayar'])->name('iuran.bayar');
     Route::get('/kegiatan', [MemberAreaController::class, 'kegiatan'])->name('kegiatan');
+    Route::get('/ketersediaan-latihan', [MemberAreaController::class, 'ketersediaan'])->name('ketersediaan');
+    Route::post('/ketersediaan-latihan', [MemberAreaController::class, 'simpanKetersediaan'])->name('ketersediaan.save');
+    Route::post('/kegiatan/{activity}/izin', [MemberAreaController::class, 'beriIzin'])->name('kegiatan.izin');
+    Route::delete('/kegiatan/{activity}/izin', [MemberAreaController::class, 'batalkanIzin'])->name('kegiatan.izin.cancel');
     Route::get('/keuangan', [MemberAreaController::class, 'keuangan'])->name('keuangan');
 });
 
@@ -66,6 +70,7 @@ Route::middleware(['auth', 'role:pengurus'])->prefix('pengurus')->name('admin.')
     Route::resource('kegiatan', Admin\ActivityController::class)->parameters(['kegiatan' => 'activity'])->names('activities')->except('show');
     Route::get('kegiatan/{activity}/kehadiran', [Admin\ActivityController::class, 'attendance'])->name('activities.attendance');
     Route::post('kegiatan/{activity}/kehadiran', [Admin\ActivityController::class, 'saveAttendance'])->name('activities.attendance.save');
+    Route::get('kegiatan/ketersediaan-latihan', [Admin\ActivityController::class, 'availability'])->name('activities.availability');
 
     Route::resource('workshop', Admin\WorkshopController::class)->parameters(['workshop' => 'workshop'])->names('workshops');
     Route::post('peserta/{registration}/verifikasi', [Admin\WorkshopController::class, 'verifikasi'])->name('registrations.verifikasi');

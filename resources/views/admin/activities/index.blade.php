@@ -1,10 +1,10 @@
 @extends('layouts.panel')
 @section('title', 'Kegiatan & Latihan')
 @section('content')
-<div class="mb-5 text-right"><a href="{{ route('admin.activities.create') }}" class="btn btn-primary">+ Tambah Kegiatan</a></div>
+<div class="mb-5 flex flex-wrap justify-end gap-2"><a href="{{ route('admin.activities.availability') }}" class="btn btn-outline">Rekap Ketersediaan Latihan</a><a href="{{ route('admin.activities.create') }}" class="btn btn-primary">+ Tambah Kegiatan</a></div>
 <div class="card overflow-x-auto p-0">
     <table class="tbl">
-        <thead><tr><th>Tanggal</th><th>Kegiatan</th><th>Jenis</th><th>Hadir</th><th class="text-right">Aksi</th></tr></thead>
+        <thead><tr><th>Tanggal</th><th>Kegiatan</th><th>Jenis</th><th>Hadir</th><th>Izin</th><th class="text-right">Aksi</th></tr></thead>
         <tbody>
         @forelse($activities as $a)
             <tr>
@@ -12,6 +12,7 @@
                 <td><p class="font-semibold">{{ $a->judul }}</p><p class="text-xs text-ink/50">{{ $a->lokasi }}</p></td>
                 <td class="capitalize">{{ $a->jenis }}</td>
                 <td>{{ $a->hadir_count }}</td>
+                <td>{{ $a->izin_anggota_count }}</td>
                 <td>
                     <div class="flex flex-wrap justify-end gap-2">
                         <a href="{{ route('admin.activities.attendance', $a) }}" class="btn btn-primary btn-sm">Kehadiran</a>
@@ -21,7 +22,7 @@
                 </td>
             </tr>
         @empty
-            <tr><td colspan="5" class="py-8 text-center text-ink/60">Belum ada kegiatan.</td></tr>
+            <tr><td colspan="6" class="py-8 text-center text-ink/60">Belum ada kegiatan.</td></tr>
         @endforelse
         </tbody>
     </table>
