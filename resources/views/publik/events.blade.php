@@ -22,7 +22,7 @@
                 $upcomingDate = $upcomingEvent->tanggal->translatedFormat('j F Y');
             @endphp
             <article class="relative mb-10 flex flex-col gap-4 overflow-hidden rounded-3xl bg-peach/45 p-5 shadow-sm sm:flex-row sm:items-center sm:gap-5 sm:px-6 sm:py-5">
-                <div class="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cream/80 text-ink shadow-sm">
+                <div class="relative flex h-14 w-14 shrink-0 items-center justify-center text-ink">
                     <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path stroke-linecap="round" d="M8 3v4m8-4v4M4 10h16m-8 3v4m-2-2h4"/></svg>
                 </div>
                 <div class="relative min-w-0 flex-1">
@@ -80,7 +80,7 @@
                 </article>
             @empty
                 <div class="rounded-3xl bg-white/65 px-5 py-14 text-center shadow-sm sm:col-span-2 lg:col-span-3">
-                    <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-peach/50 text-gold" aria-hidden="true">
+                    <span class="mx-auto flex h-12 w-12 items-center justify-center text-gold" aria-hidden="true">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>
                     </span>
                     <p class="mt-4 font-serif text-xl font-semibold text-ink">Belum ada acara yang tercatat</p>

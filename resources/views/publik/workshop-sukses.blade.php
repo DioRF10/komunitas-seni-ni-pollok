@@ -54,17 +54,17 @@
                 <div class="my-4 border-t border-peach/70"></div>
                 <ol class="grid grid-cols-3 gap-2 text-[11px] leading-4 sm:text-xs">
                     <li class="flex items-center gap-2">
-                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-800"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6"/></svg></span>
+                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-emerald-800"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6"/></svg></span>
                         <span><strong class="block">1. Pendaftaran Diterima</strong><span class="text-ink/60">Data tersimpan</span></span>
                     </li>
                     <li class="flex items-center gap-2">
-                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full {{ $dibayar ? 'bg-emerald-100 text-emerald-800' : 'border border-amber-300 bg-amber-100 text-amber-900' }}">
+                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full {{ $dibayar ? 'text-emerald-800' : 'border border-amber-300 text-amber-900' }}">
                             @if($dibayar)<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6"/></svg>@else<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>@endif
                         </span>
                         <span><strong class="block {{ $dibayar ? 'text-emerald-900' : 'text-amber-900' }}">2. Pembayaran</strong><span class="text-ink/60">{{ $dibayar ? 'Lunas · '.$reg->paid_at?->translatedFormat('d M Y') : 'Menunggu pelunasan' }}</span></span>
                     </li>
                     <li class="flex items-center gap-2">
-                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full {{ $dibayar ? 'bg-emerald-100 text-emerald-800' : 'bg-ink/5 text-ink/55' }}">
+                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full {{ $dibayar ? 'text-emerald-800' : 'text-ink/55' }}">
                             @if($dibayar)<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6"/></svg>@else<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg>@endif
                         </span>
                         <span><strong class="block">3. Terkonfirmasi</strong><span class="text-ink/60">{{ $dibayar ? 'Kursi Anda diamankan' : 'Siap mengikuti sesi' }}</span></span>
@@ -163,11 +163,11 @@
 
         <div class="mt-6 rounded-2xl bg-gradient-to-br from-peach/35 to-cream p-5 text-center sm:p-8">
             @if($dibayar)
-                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white" aria-hidden="true"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full text-emerald-700" aria-hidden="true"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
                 <h1 class="mt-3 font-serif text-2xl font-semibold sm:text-3xl">Pendaftaran Anda Berhasil!</h1>
                 <p class="mx-auto mt-2 max-w-2xl leading-relaxed text-ink/70">Terima kasih telah mendaftar pada workshop ini. Berikut informasi status pendaftaran Anda.</p>
             @elseif($reg->status_pembayaran === 'pending')
-                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-500 text-white" aria-hidden="true"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full text-amber-700" aria-hidden="true"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
                 <h1 class="mt-3 font-serif text-2xl font-semibold sm:text-3xl">Menunggu Pembayaran</h1>
                 @if($reg->payment_url)
                     <p class="mx-auto mt-2 max-w-2xl leading-relaxed text-ink/70">Selesaikan pembayaran agar pendaftaran workshop Anda berhasil. Jika baru saja membayar, status akan diperbarui setelah pembayaran kami terima.</p>
@@ -175,11 +175,11 @@
                     <p class="mx-auto mt-2 max-w-2xl leading-relaxed text-ink/70">Pendaftaran Anda sudah tersimpan. Integrasi pembayaran belum diaktifkan, sehingga status saat ini menunggu pembayaran.</p>
                 @endif
             @elseif($dibatalkan)
-                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-red-600 text-white" aria-hidden="true"><span class="text-3xl">!</span></div>
+                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full text-3xl text-red-700" aria-hidden="true"><span>!</span></div>
                 <h1 class="mt-3 font-serif text-2xl font-semibold sm:text-3xl">Pendaftaran Dibatalkan</h1>
                 <p class="mx-auto mt-2 max-w-2xl leading-relaxed text-ink/70">Pendaftaran dan tagihan ini sudah dibatalkan. Kuota telah tersedia kembali.</p>
             @else
-                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-red-600 text-white" aria-hidden="true"><span class="text-3xl">!</span></div>
+                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full text-3xl text-red-700" aria-hidden="true"><span>!</span></div>
                 <h1 class="mt-3 font-serif text-2xl font-semibold sm:text-3xl">Tagihan Kedaluwarsa</h1>
                 <p class="mx-auto mt-2 max-w-2xl leading-relaxed text-ink/70">Tagihan ini sudah kedaluwarsa. Silakan mendaftar kembali untuk mengikuti workshop.</p>
             @endif
@@ -219,7 +219,7 @@
     </div>
 
     <aside class="mt-6 flex gap-4 rounded-2xl bg-peach/45 p-5 sm:items-center sm:px-6">
-        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-xl font-bold text-white" aria-hidden="true">i</span>
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl font-bold text-ink" aria-hidden="true">i</span>
         <div><h2 class="font-semibold">Informasi Penting</h2><p class="mt-1 text-sm leading-relaxed text-ink/70">Jika terdapat kendala, silakan hubungi kami melalui kontak yang tersedia di halaman <a href="{{ route('kontak') }}" class="font-medium text-ink underline">Kontak</a>.</p></div>
     </aside>
 
@@ -227,7 +227,7 @@
         <div x-cloak x-show="kuitansiTerbuka" x-transition.opacity class="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-ink/60 p-4" role="dialog" aria-modal="true" aria-labelledby="judul-kuitansi" @click.self="kuitansiTerbuka = false" @keydown.escape.window="kuitansiTerbuka = false">
             <div x-show="kuitansiTerbuka" x-transition class="my-auto w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl sm:p-8" @click.stop>
                 <div class="text-center">
-                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white"><span class="text-2xl">✓</span></div>
+                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full text-emerald-700"><span class="text-2xl">✓</span></div>
                     <h2 id="judul-kuitansi" class="mt-3 font-serif text-2xl font-semibold">Bukti Pembayaran</h2>
                     <p class="mt-1 text-sm text-ink/60">Ni Pollok · Komunitas Seni</p>
                 </div>

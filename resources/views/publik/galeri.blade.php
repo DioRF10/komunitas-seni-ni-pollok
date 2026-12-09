@@ -71,7 +71,7 @@
                     @elseif($g->url)
                         <video src="{{ $g->url }}" controls preload="metadata" class="h-full w-full bg-ink object-contain" aria-label="Video {{ $g->judul }}"></video>
                     @else
-                        <a href="{{ $g->video_url }}" target="_blank" rel="noopener" class="flex h-full items-center justify-center bg-ink text-sm font-semibold text-white" aria-label="Tonton video dokumentasi"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-white/15 text-2xl" aria-hidden="true">&#9654;</span></a>
+                        <a href="{{ $g->video_url }}" target="_blank" rel="noopener" class="flex h-full items-center justify-center bg-ink text-sm font-semibold text-white" aria-label="Tonton video dokumentasi"><span class="flex h-14 w-14 items-center justify-center text-2xl" aria-hidden="true">&#9654;</span></a>
                     @endif
                     <time datetime="{{ $g->created_at?->toDateString() }}" class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-cream/95 px-3 py-1.5 text-xs font-semibold text-ink shadow-sm backdrop-blur-sm">
                         <svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>
@@ -85,7 +85,7 @@
             </article>
         @empty
             <div class="col-span-full rounded-3xl bg-white/65 px-5 py-14 text-center shadow-sm">
-                <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-peach/50 text-gold" aria-hidden="true">
+                <span class="mx-auto flex h-12 w-12 items-center justify-center text-gold" aria-hidden="true">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 15-5-5L5 20"/></svg>
                 </span>
                 <p class="mt-4 font-serif text-xl font-semibold text-ink">{{ $q || $tipe || $dari || $sampai ? 'Dokumentasi tidak ditemukan' : 'Belum ada dokumentasi' }}</p>

@@ -14,13 +14,13 @@
 <section class="mx-auto max-w-2xl px-5 pb-16 sm:px-6">
     <div class="rounded-2xl border border-ink/10 bg-white/80 p-6 shadow-sm sm:p-9">
         @if($member->status === 'pending')
-            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 text-amber-800" aria-hidden="true">…</div>
+            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-full text-amber-800" aria-hidden="true">…</div>
             <h2 class="font-serif text-2xl font-semibold text-ink">Menunggu verifikasi pengurus</h2>
             <p class="mt-3 leading-relaxed text-ink/70">Pendaftaran Anda sudah kami terima. Pengurus akan memeriksa data dan memberikan keputusan paling lama 1x24 jam. Halaman ini diperbarui otomatis setiap 30 detik.</p>
             <p class="mt-5 text-sm text-ink/70">Email akun: <strong class="text-ink">{{ $member->user?->email }}</strong></p>
             <p class="mt-2 text-sm text-ink/70">Simpan kata sandi yang Anda buat saat mendaftar. Kata sandi tidak akan ditampilkan atau dikirim kembali.</p>
         @elseif($member->status === 'aktif')
-            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-800" aria-hidden="true">✓</div>
+            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-full text-emerald-800" aria-hidden="true">✓</div>
             <h2 class="font-serif text-2xl font-semibold text-ink">Pendaftaran Anda diterima</h2>
             <p class="mt-3 leading-relaxed text-ink/70">Selamat bergabung dengan Komunitas Seni Ni Pollok. Berikut informasi akun untuk masuk:</p>
             <dl class="mt-5 space-y-3 rounded-xl bg-peach/35 p-4 text-sm">
@@ -29,7 +29,7 @@
             </dl>
             <a href="{{ route('login') }}" class="btn btn-primary mt-6">Masuk ke akun</a>
         @else
-            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-bata/10 text-bata" aria-hidden="true">!</div>
+            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-full text-bata" aria-hidden="true">!</div>
             <h2 class="font-serif text-2xl font-semibold text-ink">Pendaftaran belum dapat diterima</h2>
             <p class="mt-3 leading-relaxed text-ink/70">Mohon maaf, pengurus belum dapat menerima pendaftaran Anda saat ini. Silakan hubungi pengurus jika Anda memerlukan informasi lebih lanjut.</p>
         @endif

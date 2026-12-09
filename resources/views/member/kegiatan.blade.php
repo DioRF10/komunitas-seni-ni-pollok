@@ -29,7 +29,7 @@
                         @forelse($jadwalHari as $jadwal)
                             <div class="mt-2 border-l-2 border-gold pl-2">
                                 <p class="text-sm font-semibold">{{ $jadwal->judul }}</p>
-                                <p class="text-xs text-ink/65">{{ ucfirst($jadwal->jenis) }}{{ $jadwal->waktu_mulai ? ' &middot; '.substr($jadwal->waktu_mulai, 0, 5).' WITA' : '' }}</p>
+                                <p class="text-xs text-ink/65">{{ ucfirst($jadwal->jenis) }}{{ $jadwal->waktu_mulai ? ' · '.substr($jadwal->waktu_mulai, 0, 5).' WITA' : '' }}</p>
                                 <p class="text-xs text-ink/60">{{ $jadwal->lokasi }}</p>
                             </div>
                         @empty
@@ -44,7 +44,7 @@
             @csrf
             <div class="flex flex-col gap-4 xl:flex-row xl:items-center">
                 <div class="flex min-w-0 items-center gap-4 xl:w-[42%]">
-                    <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-peach/60 text-ink">
+                    <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-ink">
                         <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
                     </span>
                     <span>
@@ -89,11 +89,8 @@
         </form>
 
             <section id="kegiatan-mendatang">
-                <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="mb-4 flex flex-wrap items-center gap-3">
                     <h2 class="border-l-4 border-gold pl-3 font-serif text-2xl font-semibold">{{ $semuaKegiatan ? 'Semua Kegiatan dan Latihan' : 'Kegiatan dan Latihan Mendatang' }}</h2>
-                    <a href="{{ route('member.kegiatan', $semuaKegiatan ? [] : ['semua' => 1]) }}#kegiatan-mendatang" class="inline-flex items-center gap-2 text-sm font-semibold text-ink underline underline-offset-4">
-                        {{ $semuaKegiatan ? 'Lihat Mendatang' : 'Lihat Semua' }} <span aria-hidden="true">&#8594;</span>
-                    </a>
                 </div>
 
                 <div class="space-y-3">
