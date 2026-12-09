@@ -8,17 +8,86 @@
 </section>
 @endsection
 @section('content')
-<section class="mx-auto max-w-7xl px-5 pb-16 sm:px-6 lg:px-12" x-data="{ step: {{ $errors->has('persetujuan_aturan') || $errors->has('persetujuan_data_pribadi') ? 3 : ($errors->has('minat_seni') || $errors->has('alasan_bergabung') ? 2 : 1) }} }">
+<section class="mx-auto max-w-7xl px-5 pb-16 sm:px-6 lg:px-12" x-data="{
+    step: {{ $errors->has('persetujuan_aturan') || $errors->has('persetujuan_data_pribadi') ? 3 : ($errors->has('minat_seni') || $errors->has('alasan_bergabung') ? 2 : 1) }},
+    availabilityUrl: @js(route('register.availability', [], false)),
+    availability: { email: null, no_whatsapp: null },
+    availabilityMessages: { email: '', no_whatsapp: '' },
+    resetAvailability(field, input) {
+        this.availability[field] = null;
+        this.availabilityMessages[field] = '';
+        input.setCustomValidity('');
+    },
+    async checkAvailability(field) {
+        const input = this.$refs.registrationForm.querySelector('[name=' + field + ']');
+        const value = input.value.trim();
+        input.setCustomValidity('');
+        this.availability[field] = null;
+        this.availabilityMessages[field] = '';
+        if (!value) return false;
+
+        if (field === 'email' && !input.checkValidity()) {
+            this.availabilityMessages.email = 'Format email tidak valid.';
+            return false;
+        }
+
+        if (field === 'no_whatsapp') {
+            const digits = value.replace(/\D/g, '');
+            const normalized = digits.startsWith('0') ? '62' + digits.slice(1) : digits;
+            if (!/^628\d{8,12}$/.test(normalized)) {
+                input.setCustomValidity('Format nomor WhatsApp tidak valid. Gunakan nomor Indonesia, misalnya 081234567890.');
+                this.availabilityMessages.no_whatsapp = 'Format nomor WhatsApp tidak valid.';
+                return false;
+            }
+        }
+
+        this.availabilityMessages[field] = 'Memeriksa ketersediaan…';
+        try {
+            const url = new URL(this.availabilityUrl, window.location.origin);
+            url.searchParams.set('field', field);
+            url.searchParams.set('value', value);
+            const response = await fetch(url, { headers: { Accept: 'application/json' } });
+            if (!response.ok) throw new Error('Pemeriksaan gagal');
+            const result = await response.json();
+            if (input.value.trim() !== value) return false;
+            this.availability[field] = result.available;
+            this.availabilityMessages[field] = result.available ? 'Belum digunakan.' : (field === 'email' ? 'Email sudah digunakan.' : 'Nomor WhatsApp sudah digunakan.');
+            input.setCustomValidity(result.available ? '' : this.availabilityMessages[field]);
+            return result.available;
+        } catch {
+            this.availabilityMessages[field] = 'Belum bisa memeriksa. Coba lagi sebentar.';
+            return false;
+        }
+    },
+    validatePersonalData() {
+        const form = this.$refs.registrationForm;
+        const password = form.querySelector('[name=password]');
+        const confirmation = form.querySelector('[name=password_confirmation]');
+        const whatsapp = form.querySelector('[name=no_whatsapp]');
+        const digits = whatsapp.value.replace(/\D/g, '');
+        const normalized = digits.startsWith('0') ? '62' + digits.slice(1) : digits;
+
+        confirmation.setCustomValidity(password.value === confirmation.value ? '' : 'Kata sandi dan ulangi kata sandi harus sama.');
+        whatsapp.setCustomValidity(/^628\d{8,12}$/.test(normalized) ? '' : 'Format nomor WhatsApp tidak valid. Gunakan nomor Indonesia, misalnya 081234567890.');
+
+        const invalid = [...form.querySelector('[data-step=1]').querySelectorAll('input, select, textarea')].find(field => !field.checkValidity());
+        if (invalid) {
+            invalid.reportValidity();
+            return false;
+        }
+        return true;
+    }
+}">
     @if ($errors->any())
         <div class="mb-5 rounded-xl border border-bata/20 bg-bata/5 px-5 py-4 text-sm text-bata" role="alert">
             <p class="font-semibold">Periksa kembali data pendaftaran Anda.</p>
             <ul class="mt-1 list-inside list-disc">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
         </div>
     @endif
-    <form method="POST" action="{{ route('register') }}" class="rounded-2xl border border-ink/10 bg-white/70 p-5 shadow-sm sm:p-8 lg:p-9" novalidate @submit.prevent="if (step !== 3) return; const invalid = [...$el.querySelectorAll('input, select, textarea')].find(field => !field.checkValidity()); if (invalid) { step = invalid.name.startsWith('persetujuan') ? 3 : (['minat_seni', 'alasan_bergabung'].includes(invalid.name) ? 2 : 1); $nextTick(() => invalid.reportValidity()); return; } $el.submit()">
+    <form x-ref="registrationForm" method="POST" action="{{ route('register') }}" class="rounded-2xl border border-ink/10 bg-white/70 p-5 shadow-sm sm:p-8 lg:p-9" novalidate @submit.prevent="if (step !== 3) return; if (!validatePersonalData()) { step = 1; return; } const invalid = [...$el.querySelectorAll('input, select, textarea')].find(field => !field.checkValidity()); if (invalid) { step = invalid.name.startsWith('persetujuan') ? 3 : (['minat_seni', 'alasan_bergabung'].includes(invalid.name) ? 2 : 1); $nextTick(() => invalid.reportValidity()); return; } $el.submit()">
         @csrf
         <ol class="mb-10 grid gap-5 sm:grid-cols-3" aria-label="Tahapan pendaftaran">
-            @foreach ([1 => ['Data Pribadi', '5 data'], 2 => ['Data Keanggotaan', '2 data'], 3 => ['Persetujuan', '2 persetujuan']] as $number => [$label, $detail])
+            @foreach ([1 => ['Data Pribadi', '9 data'], 2 => ['Data Keanggotaan', '2 data'], 3 => ['Persetujuan', '2 persetujuan']] as $number => [$label, $detail])
                 <li class="flex items-center gap-3">
                     <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-bold" :class="step >= {{ $number }} ? 'bg-ink text-white' : 'bg-peach/60 text-ink'">
                         <template x-if="step > {{ $number }}"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></template>
@@ -40,10 +109,14 @@
                 <x-select name="jenis_kelamin" label="Jenis Kelamin" :options="['laki_laki' => 'Laki-laki', 'perempuan' => 'Perempuan']" kosong="Pilih jenis kelamin" required />
                 <x-textarea name="alamat" label="Alamat Lengkap" rows="3" required />
                 <div>
-                    <x-input name="no_whatsapp" label="Nomor WhatsApp" placeholder="08xxxxxxxxxx" required />
+                    <x-input name="no_whatsapp" label="Nomor WhatsApp" placeholder="08xxxxxxxxxx" x-on:blur="checkAvailability('no_whatsapp')" x-on:input="resetAvailability('no_whatsapp', $el)" required />
                     <p class="mt-1.5 text-xs text-ink/60">Satu nomor WhatsApp hanya dapat digunakan untuk satu akun anggota.</p>
+                    <p class="mt-1 text-xs" :class="availability.no_whatsapp === true ? 'text-green-700' : 'text-bata'" x-show="availabilityMessages.no_whatsapp" x-text="availabilityMessages.no_whatsapp" aria-live="polite"></p>
                 </div>
-                <x-input name="email" label="Email" type="email" required />
+                <div>
+                    <x-input name="email" label="Email" type="email" x-on:blur="checkAvailability('email')" x-on:input="resetAvailability('email', $el)" required />
+                    <p class="mt-1 text-xs" :class="availability.email === true ? 'text-green-700' : 'text-bata'" x-show="availabilityMessages.email" x-text="availabilityMessages.email" aria-live="polite"></p>
+                </div>
                 <div>
                     <x-input name="password" label="Kata Sandi" type="password" minlength="8" required autocomplete="new-password" />
                     <p class="mt-1.5 text-xs text-ink/60">Gunakan minimal 8 karakter. Pilih kata sandi yang sulit ditebak.</p>
@@ -81,7 +154,7 @@
         <div class="mt-8 flex items-center justify-between gap-4">
             <button type="button" x-show="step > 1" @click="step--" class="btn btn-outline min-w-32">Kembali</button>
             <a x-show="step === 1" href="{{ route('home') }}" class="btn btn-outline min-w-32">Batal</a>
-            <button type="button" x-show="step < 3" @click="const panel = $el.closest('form').querySelector('[data-step=\'' + step + '\']'); const invalid = [...panel.querySelectorAll('input, select, textarea')].find(field => !field.checkValidity()); if (invalid) { invalid.reportValidity(); } else { step++; window.scrollTo({ top: 0, behavior: 'smooth' }); }" class="btn btn-primary min-w-40">Selanjutnya</button>
+            <button type="button" x-show="step < 3" @click="if (step === 1) { if (!validatePersonalData()) return; const results = await Promise.all([checkAvailability('email'), checkAvailability('no_whatsapp')]); if (results.some(result => !result)) { const invalid = ['email', 'no_whatsapp'].map(name => $refs.registrationForm.querySelector('[name=' + name + ']')).find(field => !field.checkValidity()); invalid?.reportValidity(); return; } } const panel = $el.closest('form').querySelector('[data-step=\'' + step + '\']'); const invalid = [...panel.querySelectorAll('input, select, textarea')].find(field => !field.checkValidity()); if (invalid) { invalid.reportValidity(); } else { step++; window.scrollTo({ top: 0, behavior: 'smooth' }); }" class="btn btn-primary min-w-40">Selanjutnya</button>
             <button type="submit" x-show="step === 3" class="btn btn-primary min-w-52">Kirim Pendaftaran</button>
         </div>
     </form>

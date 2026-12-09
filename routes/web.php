@@ -31,6 +31,7 @@ Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/masuk', [AuthController::class, 'login'])->middleware('throttle:6,1');
     Route::get('/daftar', [AuthController::class, 'showRegister'])->name('register');
+    Route::get('/daftar/cek-ketersediaan', [AuthController::class, 'checkRegistrationAvailability'])->middleware('throttle:30,1')->name('register.availability');
     Route::post('/daftar', [AuthController::class, 'register'])->middleware('throttle:6,1');
 });
 Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('logout');

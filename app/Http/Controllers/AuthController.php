@@ -47,6 +47,25 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
+    public function checkRegistrationAvailability(Request $request)
+    {
+        $data = $request->validate([
+            'field' => 'required|in:email,no_whatsapp',
+            'value' => 'required|string|max:254',
+        ]);
+
+        if ($data['field'] === 'email') {
+            validator(['email' => $data['value']], ['email' => 'required|email'])->validate();
+            $available = ! User::where('email', $data['value'])->exists();
+        } else {
+            $number = Member::normalizeWhatsapp($data['value']);
+            abort_unless(preg_match('/^628[0-9]{8,12}$/', $number), 422, 'Format nomor WhatsApp tidak valid.');
+            $available = ! Member::where('no_whatsapp', $number)->exists();
+        }
+
+        return response()->json(['available' => $available]);
+    }
+
     public function registrationStatus(Member $member)
     {
         return view('auth.registration-status', compact('member'));
