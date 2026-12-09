@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\{Workshop, WorkshopRegistration};
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 
 class WorkshopController extends Controller
@@ -37,6 +38,58 @@ class WorkshopController extends Controller
                 'registrations as lunas_count' => fn ($q) => $q->where('status_pembayaran', 'paid'),
                 'registrations as total_count',
             ])->orderByDesc('tanggal')->paginate(12),
+        ]);
+    }
+
+    public function verifyPayment(Request $request)
+    {
+        $data = $request->validate([
+            'external_id' => 'nullable|string|max:100',
+        ]);
+        $externalId = trim((string) ($data['external_id'] ?? ''));
+        $registration = $externalId !== ''
+            ? WorkshopRegistration::with('workshop')->where('external_id', $externalId)->first()
+            : null;
+        $statusLabel = null;
+        $statusClass = null;
+
+        if ($registration) {
+            $status = Str::lower((string) $registration->status_pembayaran);
+            $gratis = (int) $registration->workshop->biaya <= 0;
+            $xenditConfirmed = $status === 'paid'
+                && $registration->paid_at !== null
+                && ($gratis || filled($registration->xendit_invoice_id));
+
+            $statusLabel = match (true) {
+                $status === 'paid' && $gratis => 'Gratis — tidak memerlukan pembayaran',
+                $xenditConfirmed => 'Pembayaran Terverifikasi',
+                $status === 'paid' => 'Lunas, konfirmasi pembayaran belum lengkap',
+                in_array($status, ['pending', 'unpaid', 'belum_bayar'], true) => 'Belum Dibayar',
+                in_array($status, ['failed', 'failure', 'gagal'], true) => 'Gagal',
+                in_array($status, ['expired', 'kedaluwarsa'], true) => 'Kedaluwarsa',
+                in_array($status, ['batal', 'cancelled', 'canceled', 'dibatalkan'], true) => 'Dibatalkan',
+                in_array($status, ['refund_pending', 'refund_pending_confirmation'], true) => 'Refund Diproses',
+                in_array($status, ['refund', 'refunded', 'direfund'], true) => 'Direfund',
+                default => Str::headline(str_replace('_', ' ', $status)),
+            };
+            $statusClass = $xenditConfirmed
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                : (in_array($status, ['pending', 'unpaid', 'belum_bayar'], true)
+                    ? 'border-amber-200 bg-amber-50 text-amber-900'
+                    : (in_array($status, ['failed', 'failure', 'gagal', 'expired', 'kedaluwarsa', 'batal', 'cancelled', 'canceled', 'dibatalkan', 'refund', 'refunded', 'direfund'], true)
+                        ? 'border-red-200 bg-red-50 text-red-900'
+                        : 'border-ink/10 bg-cream text-ink/75'));
+
+            if ($status === 'paid' && $gratis) {
+                $statusClass = 'border-sky-200 bg-sky-50 text-sky-900';
+            }
+        }
+
+        return view('admin.workshops.verify-payment', [
+            'externalId' => $externalId,
+            'registration' => $registration,
+            'statusLabel' => $statusLabel,
+            'statusClass' => $statusClass,
         ]);
     }
 
