@@ -19,7 +19,7 @@ class MemberController extends Controller
     public function index(Request $request)
     {
         $members = Member::with('user')
-            ->withCount(['attendances as hadir_count' => fn ($q) => $q->where('status', 'hadir')])
+            ->withCount(['attendances as hadir_count' => fn ($q) => $q->where('status', 'hadir')->where('dicatat_pengurus', true)])
             ->when($request->q, fn ($q, $s) => $q->where(fn ($w) => $w->where('nama_lengkap', 'like', "%$s%")->orWhere('no_whatsapp', 'like', "%$s%")))
             ->when($request->status, fn ($q, $s) => $q->where('status', $s))
             ->orderByRaw("CASE status WHEN 'pending' THEN 0 ELSE 1 END")

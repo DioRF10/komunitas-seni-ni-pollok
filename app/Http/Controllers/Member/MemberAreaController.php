@@ -61,19 +61,32 @@ class MemberAreaController extends Controller
         return back()->with('status', $pesan);
     }
 
-    public function kegiatan()
+    public function kegiatan(Request $request)
     {
         $member = $this->member();
         $hariMingguan = $this->hariMingguan();
         $ketersediaan = $member->trainingAvailabilities()->whereBetween('hari', [1, 7])->get()->keyBy('hari');
         $sudahMengisiKetersediaan = $ketersediaan->count() === count($hariMingguan);
+        $awalMinggu = today()->startOfWeek();
+        $tanggalMingguan = collect($hariMingguan)->mapWithKeys(fn ($nama, $nomor) => [$nomor => $awalMinggu->copy()->addDays($nomor - 1)]);
+        $jadwalMingguan = Activity::query()
+            ->whereBetween('tanggal', [$awalMinggu, $awalMinggu->copy()->endOfWeek()])
+            ->orderBy('tanggal')->orderBy('waktu_mulai')->get();
+        $semuaKegiatan = $request->boolean('semua');
+        $activities = Activity::query()
+            ->when(! $semuaKegiatan, fn ($query) => $query->whereDate('tanggal', '>=', today()))
+            ->orderBy('tanggal')->orderBy('waktu_mulai')->paginate(10)->withQueryString();
 
         return view('member.kegiatan', [
-            'activities' => $sudahMengisiKetersediaan ? Activity::orderByDesc('tanggal')->paginate(10) : null,
+            'activities' => $activities,
+            'jadwalMingguan' => $jadwalMingguan,
+            'awalMinggu' => $awalMinggu,
             'kehadiran' => $member->attendances()->get()->keyBy('activity_id'),
             'hariMingguan' => $hariMingguan,
+            'tanggalMingguan' => $tanggalMingguan,
             'ketersediaan' => $ketersediaan,
             'sudahMengisiKetersediaan' => $sudahMengisiKetersediaan,
+            'semuaKegiatan' => $semuaKegiatan,
         ]);
     }
 
@@ -124,20 +137,23 @@ class MemberAreaController extends Controller
         $existing = Attendance::where('activity_id', $activity->id)->where('member_id', $member->id)->first();
 
         if ($existing) {
-            $pesan = $existing->izin_dari_anggota && ! $existing->dicatat_pengurus
-                ? 'Pemberitahuan izin sudah dikirim. Batalkan dulu jika ingin mengubah alasan.'
-                : 'Pengurus sudah mencatat kehadiran Anda untuk kegiatan ini.';
+            if ($existing->dicatat_pengurus) return back()->withErrors(['izin' => 'Pengurus sudah mencatat kehadiran Anda untuk kegiatan ini.']);
+            if ($existing->izin_dari_anggota) return back()->withErrors(['izin' => 'Pemberitahuan izin sudah dikirim. Batalkan dulu jika ingin mengubah alasan.']);
+            if (! $existing->hadir_dari_anggota) return back()->withErrors(['izin' => 'Pengurus sudah mencatat kehadiran Anda untuk kegiatan ini.']);
 
-            return back()->withErrors(['izin' => $pesan]);
+            $existing->update([
+                'status' => 'izin', 'izin_dari_anggota' => true,
+                'alasan_izin' => $data['alasan'], 'hadir_dari_anggota' => false,
+            ]);
+        } else {
+            Attendance::create([
+                'activity_id' => $activity->id,
+                'member_id' => $member->id,
+                'status' => 'izin',
+                'izin_dari_anggota' => true,
+                'alasan_izin' => $data['alasan'],
+            ]);
         }
-
-        Attendance::create([
-            'activity_id' => $activity->id,
-            'member_id' => $member->id,
-            'status' => 'izin',
-            'izin_dari_anggota' => true,
-            'alasan_izin' => $data['alasan'],
-        ]);
 
         return back()->with('status', 'Pemberitahuan izin berhasil dikirim kepada pengurus.');
     }

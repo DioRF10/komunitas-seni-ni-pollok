@@ -35,7 +35,7 @@
     ];
     $memberNav = $isMember ? [
         ['Iuran Saya', 'member.iuran', 'member.iuran'],
-        ['Kegiatan Anggota', 'member.kegiatan', 'member.kegiatan'],
+        ['Kegiatan dan Latihan Anggota', 'member.kegiatan', 'member.kegiatan'],
         ['Keuangan Komunitas', 'member.keuangan', 'member.keuangan'],
     ] : [];
     $dashboard = auth()->check()

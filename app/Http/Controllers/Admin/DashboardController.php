@@ -10,7 +10,7 @@ class DashboardController extends Controller
     public function index()
     {
         $periode = now()->format('Y-m');
-        $totalAbsen = Attendance::count();
+        $totalAbsen = Attendance::where('dicatat_pengurus', true)->orWhere('izin_dari_anggota', true)->count();
 
         return view('admin.dashboard', [
             'periode' => $periode,
@@ -25,7 +25,7 @@ class DashboardController extends Controller
             'saldo' => Transaction::saldo(),
             'workshopLunas' => WorkshopRegistration::where('status_pembayaran', 'paid')->count(),
             'workshopPending' => WorkshopRegistration::where('status_pembayaran', 'pending')->count(),
-            'persenHadir' => $totalAbsen ? round(Attendance::where('status', 'hadir')->count() / $totalAbsen * 100) : null,
+            'persenHadir' => $totalAbsen ? round(Attendance::where('status', 'hadir')->where('dicatat_pengurus', true)->count() / $totalAbsen * 100) : null,
             'kegiatan' => Activity::whereDate('tanggal', '>=', today())->orderBy('tanggal')->take(5)->get(),
         ]);
     }

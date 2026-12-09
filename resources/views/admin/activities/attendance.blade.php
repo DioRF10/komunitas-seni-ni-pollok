@@ -14,7 +14,7 @@
             @forelse($members as $m)
                 @php $catatan = $current->get($m->id); $now = $catatan?->status ?? 'hadir'; @endphp
                 <tr>
-                    <td class="font-semibold">{{ $m->nama_lengkap }}@if($catatan?->izin_dari_anggota)<span class="mt-1 block text-xs font-medium text-amber-800">Izin dari anggota</span>@endif</td>
+                    <td class="font-semibold">{{ $m->nama_lengkap }}@if($catatan?->izin_dari_anggota)<span class="mt-1 block text-xs font-medium text-amber-800">Izin dari anggota</span>@elseif($catatan?->hadir_dari_anggota)<span class="mt-1 block text-xs font-medium text-emerald-800">Konfirmasi hadir dari anggota</span>@endif</td>
                     <td class="max-w-xs text-sm text-ink/70">{{ $catatan?->izin_dari_anggota ? $catatan->alasan_izin : '—' }}</td>
                     @foreach(['hadir', 'izin', 'alpa'] as $s)
                         <td><input type="radio" name="status[{{ $m->id }}]" value="{{ $s }}" @checked($now === $s) class="h-4 w-4 accent-ink"></td>

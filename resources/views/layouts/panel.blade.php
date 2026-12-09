@@ -26,7 +26,7 @@
     ] : [
         ['Beranda', 'member.dashboard', 'member.dashboard'],
         ['Iuran Saya', 'member.iuran', 'member.iuran*'],
-        ['Kegiatan', 'member.kegiatan', 'member.kegiatan'],
+        ['Kegiatan dan Latihan Anggota', 'member.kegiatan', 'member.kegiatan'],
         ['Keuangan Komunitas', 'member.keuangan', 'member.keuangan'],
     ];
 @endphp

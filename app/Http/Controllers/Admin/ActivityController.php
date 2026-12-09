@@ -25,7 +25,7 @@ class ActivityController extends Controller
     {
         return view('admin.activities.index', [
             'activities' => Activity::withCount([
-                'attendances as hadir_count' => fn ($q) => $q->where('status', 'hadir'),
+                'attendances as hadir_count' => fn ($q) => $q->where('status', 'hadir')->where('dicatat_pengurus', true),
                 'attendances as izin_anggota_count' => fn ($q) => $q->where('izin_dari_anggota', true),
             ])
                 ->orderByDesc('tanggal')->paginate(12),
@@ -114,6 +114,7 @@ class ActivityController extends Controller
                     'izin_dari_anggota' => (bool) $tetapIzinAnggota,
                     'alasan_izin' => $tetapIzinAnggota ? $existing->alasan_izin : null,
                     'dicatat_pengurus' => true,
+                    'hadir_dari_anggota' => false,
                 ]
             );
         }
