@@ -24,6 +24,11 @@
     $waktuWorkshop = $workshop->waktu_mulai ? substr($workshop->waktu_mulai, 0, 5) : null;
     if ($workshop->waktu_selesai) $waktuWorkshop .= ($waktuWorkshop ? '–' : '').substr($workshop->waktu_selesai, 0, 5);
 @endphp
+@if(session('email_notice'))
+    <div class="mx-auto mt-4 max-w-6xl px-5 sm:px-6 lg:px-8">
+        <div class="rounded-xl border border-peach/80 bg-white px-4 py-3 text-sm text-ink/75" role="status">{{ session('email_notice') }}</div>
+    </div>
+@endif
 @if(in_array($reg->status_pembayaran, ['pending', 'paid'], true))
 <section class="mx-auto max-w-6xl px-5 pb-12 pt-5 sm:px-6 lg:px-8" x-data="{ copied: false, copyCode() { navigator.clipboard.writeText(@js($reg->external_id)).then(() => { this.copied = true; setTimeout(() => this.copied = false, 1800) }) } }">
     <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_264px]">

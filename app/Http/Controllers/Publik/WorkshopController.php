@@ -3,12 +3,15 @@
 namespace App\Http\Controllers\Publik;
 
 use App\Http\Controllers\Controller;
+use App\Mail\WorkshopRegistrationNotice;
 use App\Models\Workshop;
 use App\Models\WorkshopRegistration;
 use App\Services\XenditService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Throwable;
 
 class WorkshopController extends Controller
 {
@@ -91,8 +94,9 @@ class WorkshopController extends Controller
         // Workshop gratis: langsung lunas, tanpa Xendit
         if ($workshop->biaya <= 0) {
             $reg->update(['status_pembayaran' => 'paid', 'paid_at' => now()]);
+            $emailNotice = $this->sendRegistrationEmail($reg->fresh()->load('workshop'));
 
-            return redirect()->route('workshop.sukses', $reg->external_id);
+            return redirect()->route('workshop.sukses', $reg->external_id)->with('email_notice', $emailNotice);
         }
 
         try {
@@ -108,6 +112,23 @@ class WorkshopController extends Controller
 
         // Simpan invoice, tampilkan status pendaftaran, dan biarkan peserta melanjutkan ke checkout dari sana.
         return redirect()->route('workshop.sukses', $reg->external_id);
+    }
+
+    private function sendRegistrationEmail(WorkshopRegistration $registration): string
+    {
+        try {
+            Mail::to($registration->email)->send(new WorkshopRegistrationNotice($registration));
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return 'Pendaftaran berhasil, tetapi email konfirmasi belum dapat dikirim. Silakan hubungi pengurus.';
+        }
+
+        if (config('mail.default') === 'log') {
+            return 'Email konfirmasi dibuat, tetapi mailer aplikasi masih mencatat email ke log.';
+        }
+
+        return 'Email konfirmasi dan PDF dikirim ke '.$registration->email.'.';
     }
 
     public function sukses(string $externalId)

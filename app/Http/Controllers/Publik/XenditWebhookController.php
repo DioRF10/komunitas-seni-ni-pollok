@@ -3,8 +3,11 @@
 namespace App\Http\Controllers\Publik;
 
 use App\Http\Controllers\Controller;
+use App\Mail\WorkshopRegistrationNotice;
 use App\Models\{Transaction, WorkshopRegistration};
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class XenditWebhookController extends Controller
 {
@@ -26,6 +29,7 @@ class XenditWebhookController extends Controller
         $status = strtoupper((string) $request->input('status'));
 
         if (in_array($status, ['PAID', 'SETTLED'])) {
+            $newlyPaid = $reg->status_pembayaran !== 'paid';
             $reg->update(array_filter([
                 'status_pembayaran' => 'paid',
                 'paid_at' => $reg->paid_at ?? now(),
@@ -39,6 +43,14 @@ class XenditWebhookController extends Controller
                 ['tipe' => 'masuk', 'kategori' => 'workshop', 'jumlah' => $reg->workshop->biaya * $reg->jumlah_peserta,
                  'tanggal' => today(), 'keterangan' => 'Pendaftaran workshop: ' . $reg->workshop->judul . ' - ' . $reg->nama]
             );
+
+            if ($newlyPaid) {
+                try {
+                    Mail::to($reg->email)->send(new WorkshopRegistrationNotice($reg->fresh()->load('workshop')));
+                } catch (Throwable $exception) {
+                    report($exception);
+                }
+            }
         } elseif ($status === 'EXPIRED' && $reg->status_pembayaran === 'pending') {
             $reg->update(['status_pembayaran' => 'expired']);
         }
