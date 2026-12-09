@@ -1,6 +1,6 @@
-<div x-data="{ open: true }" x-show="open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ink/55 p-4 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+<div x-show="loginModalOpen" x-cloak @click.self="loginModalOpen = false" @keydown.escape.window="loginModalOpen = false" class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ink/55 p-4 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
     <div class="relative my-auto max-h-[90vh] w-full max-w-sm overflow-y-auto rounded-3xl bg-cream p-5 shadow-2xl ring-1 ring-white/50 sm:p-6">
-        <button type="button" @click="open = false" aria-label="Tutup form masuk" class="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full text-ink/70 transition hover:bg-ink/5 hover:text-ink">
+        <button type="button" @click="loginModalOpen = false" aria-label="Tutup form masuk" class="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full text-ink/70 transition hover:bg-ink/5 hover:text-ink">
             <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18"/></svg>
         </button>
         <div class="mb-4 text-center">

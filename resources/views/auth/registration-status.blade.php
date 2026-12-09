@@ -16,8 +16,7 @@
         @if($member->status === 'pending')
             <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-full text-amber-800" aria-hidden="true">…</div>
             <h2 class="font-serif text-2xl font-semibold text-ink">Menunggu verifikasi pengurus</h2>
-            <p class="mt-3 leading-relaxed text-ink/70">Pendaftaran Anda sudah kami terima. Pengurus akan memeriksa data dan memberikan keputusan paling lama 1x24 jam. Halaman ini diperbarui otomatis setiap 30 detik.</p>
-            <p class="mt-5 text-sm text-ink/70">Email akun: <strong class="text-ink">{{ $member->user?->email }}</strong></p>
+            <p class="mt-3 leading-relaxed text-ink/70">Pendaftaran Anda sudah kami terima. Pengurus akan memeriksa data dan memberikan keputusan paling lama 1x24 jam. Setelah ada keputusan, pemberitahuan akan dikirim ke email Anda: <strong class="text-ink">{{ $member->user?->email }}</strong>. Halaman ini diperbarui otomatis setiap 30 detik.</p>
             <p class="mt-2 text-sm text-ink/70">Simpan kata sandi yang Anda buat saat mendaftar. Kata sandi tidak akan ditampilkan atau dikirim kembali.</p>
         @elseif($member->status === 'aktif')
             <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-full text-emerald-800" aria-hidden="true">✓</div>

@@ -49,6 +49,10 @@ class AuthController extends Controller
 
     public function checkRegistrationAvailability(Request $request)
     {
+        if (! $request->expectsJson()) {
+            return redirect()->route('register');
+        }
+
         $data = $request->validate([
             'field' => 'required|in:email,no_whatsapp',
             'value' => 'required|string|max:254',

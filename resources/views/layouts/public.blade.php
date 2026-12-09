@@ -12,6 +12,7 @@
     @yield('head')
 </head>
 <body x-data="{
+    loginModalOpen: @js((bool) session('showLoginModal')),
     imageModal: null, imageAlt: '', imagePhotos: [], imageIndex: 0, imageScale: 1, imageX: 0, imageY: 0, imageDragging: false, imageFullscreen: false, dragX: 0, dragY: 0, eventModal: null,
     openImage(detail) { this.imagePhotos = detail.photos?.length ? detail.photos : [detail.src]; this.imageIndex = Math.max(0, this.imagePhotos.indexOf(detail.src)); this.imageModal = this.imagePhotos[this.imageIndex]; this.imageAlt = detail.alt; this.imageScale = 1; this.imageX = 0; this.imageY = 0; },
     changeImage(direction) { if (this.imagePhotos.length < 2) return; this.imageIndex = (this.imageIndex + direction + this.imagePhotos.length) % this.imagePhotos.length; this.imageModal = this.imagePhotos[this.imageIndex]; this.imageScale = 1; this.imageX = 0; this.imageY = 0; },
@@ -69,7 +70,11 @@
             </nav>
 
             <div class="hidden shrink-0 items-center gap-2 lg:flex">
-                <a href="{{ $dashboard ?? route('login') }}" class="btn {{ request()->routeIs('home') ? 'bg-white/95 text-ink shadow-lg shadow-ink/10 ring-1 ring-white/60 hover:bg-peach' : 'btn-primary' }} !px-5 !py-2.5">{{ $dashboard ? $dashboardLabel : 'Masuk' }}</a>
+                @if($dashboard)
+                    <a href="{{ $dashboard }}" class="btn {{ request()->routeIs('home') ? 'bg-white/95 text-ink shadow-lg shadow-ink/10 ring-1 ring-white/60 hover:bg-peach' : 'btn-primary' }} !px-5 !py-2.5">{{ $dashboardLabel }}</a>
+                @else
+                    <button type="button" @click="loginModalOpen = true" class="btn {{ request()->routeIs('home') ? 'bg-white/95 text-ink shadow-lg shadow-ink/10 ring-1 ring-white/60 hover:bg-peach' : 'btn-primary' }} !px-5 !py-2.5">Masuk</button>
+                @endif
                 @unless($dashboard)
                     <a href="{{ route('register') }}" class="btn {{ request()->routeIs('home') ? 'border border-white/70 text-white hover:bg-white/25' : 'btn-outline' }} !px-4 !py-2.5">Daftar Anggota</a>
                 @endunless
@@ -90,7 +95,11 @@
             @foreach($memberNav as [$label, $route, $pattern])
                 <a href="{{ route($route) }}" @click="open = false" class="block rounded-xl px-3 py-2.5 text-sm transition hover:bg-white {{ request()->routeIs($pattern) ? 'font-semibold text-gold' : 'text-ink/75' }}">{{ $label }}</a>
             @endforeach
-            <a href="{{ $dashboard ?? route('login') }}" class="btn btn-primary mt-3 w-full">{{ $dashboard ? $dashboardLabel : 'Masuk' }}</a>
+            @if($dashboard)
+                <a href="{{ $dashboard }}" class="btn btn-primary mt-3 w-full">{{ $dashboardLabel }}</a>
+            @else
+                <button type="button" @click="open = false; loginModalOpen = true" class="btn btn-primary mt-3 w-full">Masuk</button>
+            @endif
             @unless($dashboard)
                 <a href="{{ route('register') }}" class="btn btn-outline mt-2 w-full">Daftar Anggota</a>
             @endunless
@@ -105,9 +114,7 @@
 
 <main class="bg-cream">@yield('content')</main>
 
-@if(session('showLoginModal'))
-    @include('auth._login-modal')
-@endif
+@include('auth._login-modal')
 
 <footer class="relative mt-12 overflow-hidden bg-ink text-white/80">
     <div class="relative mx-auto grid max-w-7xl gap-10 px-6 py-10 lg:grid-cols-4 lg:px-12">
