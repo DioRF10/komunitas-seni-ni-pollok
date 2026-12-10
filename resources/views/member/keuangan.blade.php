@@ -12,6 +12,17 @@
 @section('content')
 <section class="bg-cream pb-16">
     <div class="mx-auto max-w-7xl space-y-5 px-5 sm:px-6 lg:px-12">
+        <form method="GET" action="{{ route('member.keuangan') }}" class="flex flex-col gap-3 border-b border-peach/70 pb-5 sm:flex-row sm:items-end">
+            <div class="w-full sm:max-w-xs">
+                <label for="periode" class="mb-1 block text-sm font-medium text-ink">Periode</label>
+                <input id="periode" name="periode" type="month" value="{{ $periode === 'all' ? now()->format('Y-m') : $periode }}" class="w-full rounded-xl border border-peach bg-white/70 px-4 py-2.5 text-sm text-ink outline-none focus:border-gold focus:ring-2 focus:ring-gold/20">
+            </div>
+            <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+                <button class="btn btn-primary w-full sm:w-auto">Terapkan</button>
+                <a href="{{ route('member.keuangan', ['periode' => 'all']) }}" class="btn btn-outline w-full sm:w-auto">Semua Periode</a>
+            </div>
+        </form>
+
         <div class="grid gap-3 md:grid-cols-3">
             <article class="flex min-h-24 items-center gap-4 rounded-2xl border border-peach/80 border-l-4 border-l-emerald-600 bg-white/80 px-4 py-4 shadow-sm sm:px-5">
                 <svg class="h-7 w-7 shrink-0 text-emerald-700" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18m-5 5h2m-9-12 8-1"/></svg>

@@ -8,6 +8,7 @@ use App\Models\Attendance;
 use App\Models\Due;
 use App\Models\TrainingAvailability;
 use App\Models\Transaction;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
@@ -180,13 +181,35 @@ class MemberAreaController extends Controller
     }
 
     // Ringkasan keuangan (transparansi) - tanpa detail transaksi
-    public function keuangan()
+    public function keuangan(Request $request)
     {
+        $request->validate([
+            'periode' => ['nullable', 'regex:/^(all|\d{4}-(0[1-9]|1[0-2]))$/'],
+        ]);
+
+        $periode = $request->query('periode', now()->format('Y-m')) ?: now()->format('Y-m');
+        $transaksi = Transaction::query();
+        $saldoQuery = Transaction::query();
+
+        if ($periode !== 'all') {
+            $awalPeriode = Carbon::createFromFormat('!Y-m', $periode)->startOfMonth();
+            $akhirPeriode = $awalPeriode->copy()->endOfMonth();
+            $transaksi->whereBetween('tanggal', [$awalPeriode->toDateString(), $akhirPeriode->toDateString()]);
+            $saldoQuery->whereDate('tanggal', '<=', $akhirPeriode->toDateString());
+            $periodeLabel = $awalPeriode->translatedFormat('F Y');
+        } else {
+            $periodeLabel = 'Semua Periode';
+        }
+
         return view('member.keuangan', [
-            'masuk' => Transaction::where('tipe', 'masuk')->sum('jumlah'),
-            'keluar' => Transaction::where('tipe', 'keluar')->sum('jumlah'),
-            'saldo' => Transaction::saldo(),
-            'penggunaan' => Transaction::where('tipe', 'keluar')->selectRaw('kategori, SUM(jumlah) as total')->groupBy('kategori')->get(),
+            'masuk' => (clone $transaksi)->where('tipe', 'masuk')->sum('jumlah'),
+            'keluar' => (clone $transaksi)->where('tipe', 'keluar')->sum('jumlah'),
+            'saldo' => $periode === 'all'
+                ? Transaction::saldo()
+                : (clone $saldoQuery)->where('tipe', 'masuk')->sum('jumlah') - (clone $saldoQuery)->where('tipe', 'keluar')->sum('jumlah'),
+            'penggunaan' => (clone $transaksi)->where('tipe', 'keluar')->selectRaw('kategori, SUM(jumlah) as total')->groupBy('kategori')->get(),
+            'periode' => $periode,
+            'periodeLabel' => $periodeLabel,
         ]);
     }
 }
