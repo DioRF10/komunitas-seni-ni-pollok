@@ -35,6 +35,7 @@ class HomeController extends Controller
     public function galeri(Request $request)
     {
         $rules = [
+            'tanggal' => 'nullable|date',
             'dari' => 'nullable|date',
             'sampai' => 'nullable|date',
             'q' => 'nullable|string|max:100',
@@ -54,6 +55,7 @@ class HomeController extends Controller
                 $query->where('judul', 'like', "%{$term}%");
             }))
             ->when($filters['tipe'] ?? null, fn ($query, $type) => $query->where('tipe', $type))
+            ->when($filters['tanggal'] ?? null, fn ($query, $date) => $query->whereDate('created_at', $date))
             ->when($filters['dari'] ?? null, fn ($query, $date) => $query->whereDate('created_at', '>=', $date))
             ->when($filters['sampai'] ?? null, fn ($query, $date) => $query->whereDate('created_at', '<=', $date))
             ->latest()
@@ -62,6 +64,7 @@ class HomeController extends Controller
 
         return view('publik.galeri', [
             'items' => $items,
+            'tanggal' => $filters['tanggal'] ?? null,
             'dari' => $filters['dari'] ?? null,
             'sampai' => $filters['sampai'] ?? null,
             'q' => $filters['q'] ?? null,

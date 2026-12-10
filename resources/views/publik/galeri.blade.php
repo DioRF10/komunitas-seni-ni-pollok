@@ -19,37 +19,33 @@
             @foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach
         </div>
     @endif
-    <form method="GET" action="{{ route('galeri') }}" class="mb-8 rounded-3xl bg-white/75 p-5 shadow-sm sm:p-6">
-        <div class="mb-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-                <p class="text-sm font-semibold tracking-wide text-gold">Momen yang tersimpan</p>
-                <h2 class="mt-1 font-serif text-2xl font-semibold text-ink">Jelajahi Dokumentasi</h2>
-            </div>
-            <p class="text-sm text-ink/60">{{ $items->total() }} dokumentasi ditemukan</p>
+    <form method="GET" action="{{ route('galeri') }}" class="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[minmax(280px,1.6fr)_minmax(170px,.85fr)_minmax(190px,.9fr)_auto_1px_auto] lg:items-center lg:gap-4">
+        <div class="relative sm:col-span-2 xl:col-span-1">
+            <label for="q" class="sr-only">Cari dokumentasi</label>
+            <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/60" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path stroke-linecap="round" d="m16 16 4.5 4.5"/></svg>
+            <input id="q" type="search" name="q" value="{{ $q }}" placeholder="Cari dokumentasi..." class="h-12 w-full rounded-2xl border border-peach/70 bg-white/45 pl-12 pr-4 text-sm text-ink placeholder:text-ink/50 outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/15">
         </div>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(220px,1.5fr)_repeat(3,minmax(145px,1fr))_auto] lg:items-end">
-            <div class="sm:col-span-2 lg:col-span-1">
-                <label for="q" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink/60">Cari dokumentasi</label>
-                <input id="q" type="search" name="q" value="{{ $q }}" placeholder="Cari judul dokumentasi" class="w-full rounded-xl border border-peach/80 bg-cream/55 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/45 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20">
-            </div>
-            <div>
-                <label for="tipe" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink/60">Jenis dokumentasi</label>
-                <select id="tipe" name="tipe" class="w-full rounded-xl border border-peach/80 bg-cream/55 px-3.5 py-2.5 text-sm text-ink focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20">
-                    <option value="">Semua jenis</option><option value="foto" @selected($tipe === 'foto')>Foto</option><option value="video" @selected($tipe === 'video')>Video</option>
-                </select>
-            </div>
-            <div>
-                <label for="dari" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink/60">Dari tanggal</label>
-                <input id="dari" type="date" name="dari" value="{{ $dari }}" class="w-full rounded-xl border border-peach/80 bg-cream/55 px-3 py-2.5 text-sm text-ink focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20">
-            </div>
-            <div>
-                <label for="sampai" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink/60">Sampai tanggal</label>
-                <input id="sampai" type="date" name="sampai" value="{{ $sampai }}" class="w-full rounded-xl border border-peach/80 bg-cream/55 px-3 py-2.5 text-sm text-ink focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20">
-            </div>
-            <div class="flex gap-2 sm:col-span-2 lg:col-span-1 lg:flex-col">
-                <button class="btn btn-primary flex-1">Terapkan</button>
-                @if($q || $tipe || $dari || $sampai)<a href="{{ route('galeri') }}" class="btn btn-outline flex-1 text-center">Reset</a>@endif
-            </div>
+        <div class="relative">
+            <label for="tipe" class="sr-only">Jenis dokumentasi</label>
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/65" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10m-7 6h4"/></svg>
+            <select id="tipe" name="tipe" class="h-12 w-full appearance-none rounded-2xl border border-peach/70 bg-white/45 pl-10 pr-10 text-sm text-ink outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/15">
+                <option value="">Semua jenis</option><option value="foto" @selected($tipe === 'foto')>Foto</option><option value="video" @selected($tipe === 'video')>Video</option>
+            </select>
+            <svg class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/65" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="relative">
+            <label for="tanggal" class="sr-only">Tanggal dokumentasi</label>
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/65" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>
+            <input id="tanggal" type="date" name="tanggal" value="{{ $tanggal }}" aria-label="Tanggal dokumentasi" class="h-12 w-full rounded-2xl border border-peach/70 bg-white/45 pl-10 pr-3 text-sm text-ink outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/15">
+        </div>
+        <button class="btn btn-primary h-12 w-full rounded-2xl px-5 sm:col-span-1 lg:col-span-1">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16l-6.5 7.5v5l-3 1.5v-6.5L4 5Z"/></svg>
+            Terapkan
+        </button>
+        <span class="hidden h-10 w-px bg-peach/90 xl:block" aria-hidden="true"></span>
+        <div class="flex items-center justify-between gap-3 sm:col-span-1 lg:col-span-1 lg:block lg:text-right">
+            <p class="text-xs text-ink/65 sm:text-sm">{{ $items->total() }} dokumentasi ditemukan</p>
+            @if($q || $tipe || $tanggal || $dari || $sampai)<a href="{{ route('galeri') }}" class="shrink-0 text-xs font-semibold text-ink/65 underline underline-offset-4 hover:text-ink lg:mt-1 lg:block">Reset</a>@endif
         </div>
     </form>
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -88,8 +84,8 @@
                 <span class="mx-auto flex h-12 w-12 items-center justify-center text-gold" aria-hidden="true">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 15-5-5L5 20"/></svg>
                 </span>
-                <p class="mt-4 font-serif text-xl font-semibold text-ink">{{ $q || $tipe || $dari || $sampai ? 'Dokumentasi tidak ditemukan' : 'Belum ada dokumentasi' }}</p>
-                <p class="mt-1 text-sm text-ink/60">{{ $q || $tipe || $dari || $sampai ? 'Coba ubah kata kunci atau rentang tanggal.' : 'Dokumentasi kegiatan Ni Pollok akan tampil di sini.' }}</p>
+                <p class="mt-4 font-serif text-xl font-semibold text-ink">{{ $q || $tipe || $tanggal || $dari || $sampai ? 'Dokumentasi tidak ditemukan' : 'Belum ada dokumentasi' }}</p>
+                <p class="mt-1 text-sm text-ink/60">{{ $q || $tipe || $tanggal || $dari || $sampai ? 'Coba ubah kata kunci atau tanggal.' : 'Dokumentasi kegiatan Ni Pollok akan tampil di sini.' }}</p>
             </div>
         @endforelse
     </div>
