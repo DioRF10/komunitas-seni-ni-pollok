@@ -10,6 +10,7 @@
 @section('content')
 <section class="mx-auto max-w-7xl px-5 pb-16 sm:px-6 lg:px-12" x-data="{
     step: {{ $errors->has('persetujuan_aturan') || $errors->has('persetujuan_data_pribadi') ? 3 : ($errors->has('minat_seni') || $errors->has('alasan_bergabung') ? 2 : 1) }},
+    agreementModal: null,
     availabilityUrl: @js(route('register.availability', [], false)),
     availability: { email: null, no_whatsapp: null },
     availabilityMessages: { email: '', no_whatsapp: '' },
@@ -170,16 +171,16 @@
             <h2 id="step-three-title" class="font-serif text-2xl font-semibold text-ink">Persetujuan</h2>
             <p class="mb-6 mt-2 text-sm text-ink/65">Mohon baca dan setujui persyaratan berikut sebelum melanjutkan pendaftaran.</p>
             <div class="space-y-4">
-                <label class="flex cursor-pointer items-center gap-4 rounded-2xl bg-peach/35 p-5 sm:p-6">
+                <div class="flex flex-col gap-4 rounded-2xl bg-peach/35 p-5 sm:flex-row sm:items-center sm:p-6">
                     <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-ink" aria-hidden="true"><svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm7 0v5h5M9 13h6m-6 4h6"/></svg></span>
-                    <span class="flex-1"><strong class="block text-ink">Persetujuan Aturan Komunitas</strong><small class="mt-1 block text-ink/65">Saya menyetujui dan bersedia mematuhi seluruh aturan dan ketentuan yang berlaku di Komunitas Seni Ni Pollok.</small></span>
-                    <span class="flex shrink-0 items-center gap-2 text-sm"><input class="h-5 w-5 accent-ink" type="checkbox" name="persetujuan_aturan" value="1" required @checked(old('persetujuan_aturan'))> <span>Saya setuju <b class="text-bata">*</b></span></span>
-                </label>
-                <label class="flex cursor-pointer items-center gap-4 rounded-2xl bg-peach/35 p-5 sm:p-6">
+                    <div class="flex-1"><strong class="block text-ink">Persetujuan Aturan Komunitas</strong><small class="mt-1 block text-ink/65">Mohon baca isi persetujuan sebelum menyetujui.</small><button type="button" @click="agreementModal = 'aturan'" class="mt-2 text-sm font-semibold text-ink underline underline-offset-4">Lihat isi persetujuan</button></div>
+                    <label class="flex shrink-0 cursor-pointer items-center gap-2 text-sm"><input class="h-5 w-5 accent-ink" type="checkbox" name="persetujuan_aturan" value="1" required @checked(old('persetujuan_aturan'))> <span>Saya setuju <b class="text-bata">*</b></span></label>
+                </div>
+                <div class="flex flex-col gap-4 rounded-2xl bg-peach/35 p-5 sm:flex-row sm:items-center sm:p-6">
                     <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-ink" aria-hidden="true"><svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m12 3 8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3Zm-3 9 2 2 4-4"/></svg></span>
-                    <span class="flex-1"><strong class="block text-ink">Persetujuan Penggunaan Data Pribadi</strong><small class="mt-1 block text-ink/65">Saya menyetujui bahwa data pribadi yang saya berikan akan digunakan oleh Komunitas Seni Ni Pollok hanya untuk keperluan administrasi dan kegiatan komunitas.</small></span>
-                    <span class="flex shrink-0 items-center gap-2 text-sm"><input class="h-5 w-5 accent-ink" type="checkbox" name="persetujuan_data_pribadi" value="1" required @checked(old('persetujuan_data_pribadi'))> <span>Saya setuju <b class="text-bata">*</b></span></span>
-                </label>
+                    <div class="flex-1"><strong class="block text-ink">Persetujuan Penggunaan Data Pribadi</strong><small class="mt-1 block text-ink/65">Mohon baca isi persetujuan sebelum menyetujui.</small><button type="button" @click="agreementModal = 'data_pribadi'" class="mt-2 text-sm font-semibold text-ink underline underline-offset-4">Lihat isi persetujuan</button></div>
+                    <label class="flex shrink-0 cursor-pointer items-center gap-2 text-sm"><input class="h-5 w-5 accent-ink" type="checkbox" name="persetujuan_data_pribadi" value="1" required @checked(old('persetujuan_data_pribadi'))> <span>Saya setuju <b class="text-bata">*</b></span></label>
+                </div>
             </div>
         </section>
 
@@ -190,6 +191,59 @@
             <button type="submit" x-show="step === 3" class="btn btn-primary min-w-52">Kirim Pendaftaran</button>
         </div>
     </form>
+    <div x-show="agreementModal !== null" x-cloak x-transition.opacity @click.self="agreementModal = null" @keydown.escape.window="agreementModal = null" class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ink/55 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="agreement-modal-title">
+        <div class="relative my-auto max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-cream p-6 shadow-2xl sm:p-8">
+            <button type="button" @click="agreementModal = null" aria-label="Tutup isi persetujuan" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-ink/70 transition hover:bg-ink/5 hover:text-ink">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+            <h3 id="agreement-modal-title" class="pr-10 font-serif text-2xl font-semibold text-ink" x-text="agreementModal === 'aturan' ? 'Persetujuan Aturan Komunitas' : 'Persetujuan Penggunaan Data Pribadi'"></h3>
+            <div class="mt-5 space-y-5 text-sm leading-relaxed text-ink/75">
+                <article x-show="agreementModal === 'data_pribadi'">
+                    <p class="italic text-ink/60">Mohon baca isi persetujuan sebelum menyetujui.</p>
+                    <ol class="mt-4 list-decimal space-y-0 pl-6 marker:font-semibold marker:text-ink">
+                        <li><strong class="text-ink">Data yang dikumpulkan.</strong> Nama lengkap, tempat dan tanggal lahir, jenis kelamin, alamat, nomor WhatsApp, email, bidang seni yang diminati, dan alasan bergabung. Selama saya menjadi anggota, sistem juga mencatat data kehadiran dan riwayat iuran saya.</li>
+                        <li><strong class="text-ink">Tujuan penggunaan.</strong> Data saya digunakan hanya untuk:
+                            <ol class="mt-2 list-[lower-alpha] space-y-0 pl-6 font-normal marker:text-ink/70">
+                                <li>mengelola keanggotaan dan menghubungi saya terkait kegiatan komunitas;</li>
+                                <li>mengelola iuran, kehadiran, dan jadwal latihan;</li>
+                                <li>mencatat keterlibatan saya dalam acara dan penampilan;</li>
+                                <li>membuat laporan internal komunitas.</li>
+                            </ol>
+                        </li>
+                        <li><strong class="text-ink">Siapa yang dapat mengakses.</strong> Data pribadi saya hanya dapat dilihat oleh pengurus. Anggota lain tidak dapat melihat data pribadi saya. Anggota hanya melihat ringkasan keuangan komunitas tanpa rincian pembayaran perorangan. Data saya tidak dijual atau diberikan kepada pihak lain, kecuali untuk memenuhi ketentuan hukum yang berlaku.</li>
+                        <li><strong class="text-ink">Dokumentasi foto dan video.</strong> Saya menyetujui foto atau video kegiatan yang memuat saya ditampilkan pada website dan media sosial Komunitas Seni Ni Pollok sebagai dokumentasi dan publikasi kegiatan. Jika saya keberatan terhadap dokumentasi tertentu, saya dapat meminta pengurus untuk menurunkannya.</li>
+                        <li><strong class="text-ink">Penyimpanan dan keamanan.</strong> Data disimpan pada sistem informasi komunitas. Kata sandi saya disimpan dalam bentuk terenkripsi, dan akses ke data dibatasi sesuai peran pengguna.</li>
+                        <li><strong class="text-ink">Jangka waktu.</strong> Data saya disimpan selama saya menjadi anggota. Setelah saya berhenti, data saya dinonaktifkan di sistem dan dihapus apabila saya memintanya.</li>
+                        <li><strong class="text-ink">Hak saya.</strong> Saya dapat meminta pengurus untuk melihat, memperbaiki, atau menghapus data saya, serta menarik persetujuan ini kapan saja, dengan konsekuensi keanggotaan saya dapat tidak dilanjutkan. Permintaan disampaikan kepada pengurus melalui nomor WhatsApp resmi komunitas yang tercantum pada halaman Kontak website.</li>
+                        <li><strong class="text-ink">Usia.</strong> Saya menyatakan telah berusia minimal 18 tahun.</li>
+                    </ol>
+                </article>
+                <article x-show="agreementModal === 'aturan'">
+                    <p class="italic text-ink/60">Mohon baca isi persetujuan sebelum menyetujui.</p>
+                    <p>Dengan mendaftar sebagai anggota Komunitas Seni Ni Pollok, saya bersedia mematuhi aturan berikut:</p>
+                    <ol class="mt-4 list-decimal space-y-0 pl-6 marker:font-semibold marker:text-ink">
+                        <li><strong class="text-ink">Data, usia, dan akun.</strong> Saya berusia minimal 18 tahun. Data yang saya isi pada pendaftaran adalah benar dan sesuai identitas saya. Akun saya bersifat pribadi dan tidak saya pinjamkan kepada orang lain.</li>
+                        <li><strong class="text-ink">Latihan dan kegiatan.</strong> Saya berusaha hadir pada latihan dan kegiatan sesuai jadwal yang ditetapkan pengurus. Jika berhalangan, saya memberi tahu pengurus melalui fitur pemberitahuan di sistem sebelum kegiatan dimulai.</li>
+                        <li><strong class="text-ink">Penjadwalan latihan.</strong> Saya mengisi ketersediaan hari latihan dengan jujur dan memperbaruinya jika kesibukan saya berubah. Saya memahami bahwa pengurus menetapkan jadwal latihan dengan mengutamakan hari yang dapat diikuti oleh paling banyak anggota, sehingga jadwal tersebut belum tentu sesuai dengan ketersediaan setiap anggota. Jika saya tidak dapat mengikuti jadwal yang ditetapkan, saya menyampaikannya kepada pengurus, dengan ketentuan:
+                            <ol class="mt-2 list-[lower-alpha] space-y-0 pl-6 font-normal marker:text-ink/70">
+                                <li>ketidakhadiran yang diberitahukan melalui sistem dicatat sebagai izin dan tidak dianggap pelanggaran;</li>
+                                <li>apabila saya tidak dapat mengikuti jadwal latihan secara terus-menerus, pengurus akan membicarakannya secara musyawarah bersama saya, dan keanggotaan saya tidak otomatis dinonaktifkan.</li>
+                            </ol>
+                        </li>
+                        <li><strong class="text-ink">Iuran.</strong> Saya membayar iuran anggota setiap bulan sesuai nominal yang ditetapkan pengurus, secara tunai atau transfer bank. Untuk transfer, saya mengunggah bukti pembayaran melalui sistem.</li>
+                        <li><strong class="text-ink">Sikap dan etika.</strong> Saya menghormati sesama anggota, pengurus, dan pelatih, serta menjaga nama baik komunitas, baik saat kegiatan maupun di luar kegiatan.</li>
+                        <li><strong class="text-ink">Budaya dan perlengkapan.</strong> Saya menghormati nilai adat dan budaya Bali dalam setiap latihan dan penampilan, serta menjaga perlengkapan, kostum, dan sarana milik komunitas.</li>
+                        <li><strong class="text-ink">Penampilan.</strong> Jika saya terlibat dalam suatu acara atau penampilan, saya mengikuti arahan pengurus dan berkomitmen mengikuti persiapan hingga acara selesai.</li>
+                        <li><strong class="text-ink">Dokumentasi.</strong> Saya memahami bahwa kegiatan dapat didokumentasikan dalam bentuk foto atau video sebagaimana dijelaskan pada persetujuan penggunaan data pribadi.</li>
+                        <li><strong class="text-ink">Pelanggaran.</strong> Pelanggaran terhadap aturan ini dibicarakan oleh pengurus secara musyawarah. Apabila tidak ada perbaikan, pengurus dapat menonaktifkan keanggotaan. Ketidakhadiran sebagaimana diatur pada butir 3 bukan merupakan pelanggaran.</li>
+                        <li><strong class="text-ink">Perubahan aturan.</strong> Pengurus dapat memperbarui aturan ini, dan perubahannya diumumkan kepada anggota.</li>
+                        <li><strong class="text-ink">Pengunduran diri.</strong> Jika ingin berhenti menjadi anggota, saya menyampaikannya kepada pengurus.</li>
+                    </ol>
+                </article>
+            </div>
+            <button type="button" @click="agreementModal = null" class="btn btn-primary mt-6 w-full sm:w-auto">Tutup</button>
+        </div>
+    </div>
     <p class="mt-5 text-center text-sm text-ink/70">Sudah punya akun? <button type="button" class="font-semibold text-ink underline" @click="loginModalOpen = true">Masuk</button></p>
 </section>
 @endsection
