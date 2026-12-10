@@ -7,7 +7,7 @@
     <div class="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/60 to-ink/20" aria-hidden="true"></div>
     <div class="relative mx-auto w-full max-w-7xl px-6 py-12 lg:px-12">
         <span class="mb-4 block h-0.5 w-12 bg-peach" aria-hidden="true"></span>
-        <h1 class="font-serif text-4xl font-semibold md:text-5xl">Workshop</h1>
+        <h1 class="font-serif text-3xl font-semibold sm:text-4xl md:text-5xl">Workshop</h1>
         <p class="mt-3 max-w-lg text-sm leading-6 text-white/90 sm:text-base">Belajar seni dan budaya Bali bersama Ni Pollok. Tingkatkan keterampilan, kenali budaya, dan berkarya bersama.</p>
     </div>
 </section>
@@ -52,16 +52,18 @@
                     $statusLabel = $w->labelStatusPendaftaran();
                     $statusClass = ['pendaftaran_dibuka' => 'bg-emerald-100 text-emerald-900', 'segera_dibuka' => 'bg-sky-100 text-sky-900', 'berlangsung' => 'bg-sky-100 text-sky-900', 'kuota_penuh' => 'bg-amber-100 text-amber-950', 'pendaftaran_ditutup' => 'bg-amber-100 text-amber-950', 'selesai' => 'bg-stone-200 text-stone-700', 'dibatalkan' => 'bg-red-100 text-red-900'][$statusKey] ?? 'bg-stone-100 text-stone-700';
                 @endphp
-                <article class="group relative h-[340px] overflow-hidden rounded-2xl bg-ink shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+                <article class="group relative h-[360px] overflow-hidden rounded-2xl bg-ink shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg sm:h-[380px]">
                     <img src="{{ $image }}" alt="Foto {{ $w->judul }}" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]">
                     <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/65 to-transparent"></div>
-                    <time datetime="{{ $w->tanggal->toDateString() }}" class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-cream px-3 py-1.5 text-xs font-bold text-ink shadow-sm">
-                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>
-                        {{ $w->tanggal->translatedFormat('d M Y') }}
-                    </time>
-                    <span class="absolute right-3 top-3 rounded-full px-3 py-1.5 text-xs font-semibold {{ $statusClass }}">{{ $statusLabel }}</span>
-                    <div class="absolute inset-x-0 bottom-0 p-5 text-white">
-                        <h2 class="font-serif text-xl font-semibold leading-snug">{{ $w->judul }}</h2>
+                    <div class="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2">
+                        <time datetime="{{ $w->tanggal->toDateString() }}" class="inline-flex items-center gap-1.5 rounded-full bg-cream px-3 py-1.5 text-xs font-bold text-ink shadow-sm">
+                            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>
+                            {{ $w->tanggal->translatedFormat('d M Y') }}
+                        </time>
+                        <span class="rounded-full px-3 py-1.5 text-xs font-semibold {{ $statusClass }}">{{ $statusLabel }}</span>
+                    </div>
+                    <div class="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
+                        <h2 class="break-words font-serif text-xl font-semibold leading-snug">{{ $w->judul }}</h2>
                         <p class="mt-2 flex items-start gap-2 text-sm text-white/90">
                             <svg class="mt-0.5 h-4 w-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
                             <span>{{ $w->lokasi }}</span>

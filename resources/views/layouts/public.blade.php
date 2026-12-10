@@ -117,7 +117,7 @@
 @include('auth._login-modal')
 
 <footer class="relative mt-12 overflow-hidden bg-ink text-white/80">
-    <div class="relative mx-auto grid max-w-7xl gap-10 px-6 py-10 lg:grid-cols-4 lg:px-12">
+    <div class="relative mx-auto grid max-w-7xl grid-cols-1 gap-8 px-5 py-9 sm:grid-cols-2 sm:gap-10 sm:px-6 sm:py-10 lg:grid-cols-4 lg:px-12">
         <div>
             <a href="{{ route('home') }}" class="inline-flex" aria-label="Komunitas Seni Ni Pollok â€” Beranda">
                 <img src="{{ asset('images/logo.png') }}" alt="Komunitas Seni Ni Pollok" class="h-14 w-auto max-w-[220px] object-contain brightness-0 invert">
@@ -168,7 +168,7 @@
             <p class="mb-3 font-semibold text-white">Alamat</p>
             <div class="flex gap-3">
                 <svg class="mt-0.5 h-5 w-5 shrink-0 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
-                <p>{{ config('komunitas.alamat') }}</p>
+                <p class="min-w-0 break-words">{{ config('komunitas.alamat') }}</p>
             </div>
         </div>
     </div>

@@ -9,7 +9,7 @@
     <div class="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/60 to-ink/20" aria-hidden="true"></div>
     <div class="relative mx-auto w-full max-w-7xl px-6 py-12 lg:px-12">
         <span class="mb-4 block h-0.5 w-12 bg-peach" aria-hidden="true"></span>
-        <h1 class="font-serif text-4xl font-semibold md:text-5xl">Workshop</h1>
+        <h1 class="font-serif text-3xl font-semibold sm:text-4xl md:text-5xl">Workshop</h1>
         <p class="mt-3 max-w-lg text-sm leading-6 text-white/90 sm:text-base">Belajar seni dan budaya Bali bersama Ni Pollok. Tingkatkan keterampilan, kenali budaya, dan berkarya bersama.</p>
     </div>
 </section>
@@ -57,7 +57,7 @@
                 </div>
 
                 <div class="my-4 border-t border-peach/70"></div>
-                <ol class="grid grid-cols-3 gap-2 text-[11px] leading-4 sm:text-xs">
+                <ol class="grid grid-cols-1 gap-3 text-xs leading-5 sm:grid-cols-3 sm:gap-2 sm:leading-4">
                     <li class="flex items-center gap-2">
                         <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-emerald-800"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6"/></svg></span>
                         <span><strong class="block">1. Pendaftaran Diterima</strong><span class="text-ink/60">Data tersimpan</span></span>
@@ -206,17 +206,17 @@
 
             <div class="mt-6 flex flex-col items-center gap-3">
                 @if($dibayar)
-                    <button type="button" @click="kuitansiTerbuka = true" class="btn btn-primary inline-flex min-w-64 items-center justify-center gap-3"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke-linecap="round"/></svg>Lihat Bukti Pembayaran</button>
+                    <button type="button" @click="kuitansiTerbuka = true" class="btn btn-primary inline-flex w-full items-center justify-center gap-3 sm:w-auto sm:min-w-64"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke-linecap="round"/></svg>Lihat Bukti Pembayaran</button>
                     <p class="text-sm text-ink/60">Lihat bukti pembayaran sebagai PDF, lalu unduh atau cetak dari pratinjau PDF.</p>
                 @elseif($reg->status_pembayaran === 'pending')
-                    @if($reg->payment_url)<a href="{{ $reg->payment_url }}" class="btn btn-primary inline-flex min-w-64 justify-center">Lanjutkan Pembayaran <span class="ml-2" aria-hidden="true">→</span></a>@endif
+                    @if($reg->payment_url)<a href="{{ $reg->payment_url }}" class="btn btn-primary inline-flex w-full justify-center sm:w-auto sm:min-w-64">Lanjutkan Pembayaran <span class="ml-2" aria-hidden="true">→</span></a>@endif
                     <form method="POST" action="{{ route('workshop.cancel', $reg->external_id) }}" class="w-full max-w-xs">
                         @csrf
                         <button type="submit" class="w-full rounded-xl border border-red-200 px-4 py-3 text-sm font-semibold text-red-700 transition hover:bg-red-50">Batalkan Pendaftaran</button>
                     </form>
                     <a href="{{ route('workshop.show', $workshop) }}" class="text-sm font-semibold text-ink/70 underline">Kembali ke detail workshop</a>
                 @else
-                    <a href="{{ route('workshop.show', $workshop) }}" class="btn btn-primary inline-flex min-w-64 justify-center">Daftar Ulang <span class="ml-2" aria-hidden="true">→</span></a>
+                    <a href="{{ route('workshop.show', $workshop) }}" class="btn btn-primary inline-flex w-full justify-center sm:w-auto sm:min-w-64">Daftar Ulang <span class="ml-2" aria-hidden="true">→</span></a>
                 @endif
                 @error('cancel')<p class="max-w-md rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">{{ $message }}</p>@enderror
             </div>

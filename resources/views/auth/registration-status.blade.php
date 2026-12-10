@@ -6,7 +6,7 @@
 @section('hero')
 <section class="mx-auto max-w-7xl px-5 pb-8 pt-28 sm:px-6 lg:px-12 lg:pt-36">
     <span class="mb-4 block h-0.5 w-12 bg-gold"></span>
-    <h1 class="font-serif text-4xl font-bold text-ink sm:text-5xl">Status Pendaftaran</h1>
+    <h1 class="font-serif text-3xl font-bold text-ink sm:text-4xl md:text-5xl">Status Pendaftaran</h1>
     <p class="mt-3 text-ink/65">Informasi terbaru mengenai pengajuan keanggotaan Anda.</p>
 </section>
 @endsection

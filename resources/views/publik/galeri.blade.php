@@ -6,7 +6,7 @@
         <div class="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/60 to-ink/20" aria-hidden="true"></div>
         <div class="relative mx-auto w-full max-w-7xl px-6 py-12 lg:px-12">
             <span class="mb-4 block h-0.5 w-12 bg-peach" aria-hidden="true"></span>
-            <h1 class="font-serif text-4xl font-semibold md:text-5xl">Dokumentasi</h1>
+            <h1 class="font-serif text-3xl font-semibold sm:text-4xl md:text-5xl">Dokumentasi</h1>
             <p class="mt-3 max-w-2xl text-white/90">Foto dan video kegiatan serta penampilan Ni Pollok.</p>
         </div>
     </section>
@@ -27,8 +27,8 @@
             </div>
             <p class="text-sm text-ink/60">{{ $items->total() }} dokumentasi ditemukan</p>
         </div>
-        <div class="grid gap-4 lg:grid-cols-[minmax(220px,1.5fr)_repeat(3,minmax(145px,1fr))_auto] lg:items-end">
-            <div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(220px,1.5fr)_repeat(3,minmax(145px,1fr))_auto] lg:items-end">
+            <div class="sm:col-span-2 lg:col-span-1">
                 <label for="q" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink/60">Cari dokumentasi</label>
                 <input id="q" type="search" name="q" value="{{ $q }}" placeholder="Cari judul dokumentasi" class="w-full rounded-xl border border-peach/80 bg-cream/55 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/45 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20">
             </div>
@@ -46,7 +46,7 @@
                 <label for="sampai" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink/60">Sampai tanggal</label>
                 <input id="sampai" type="date" name="sampai" value="{{ $sampai }}" class="w-full rounded-xl border border-peach/80 bg-cream/55 px-3 py-2.5 text-sm text-ink focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20">
             </div>
-            <div class="flex gap-2 lg:flex-col">
+            <div class="flex gap-2 sm:col-span-2 lg:col-span-1 lg:flex-col">
                 <button class="btn btn-primary flex-1">Terapkan</button>
                 @if($q || $tipe || $dari || $sampai)<a href="{{ route('galeri') }}" class="btn btn-outline flex-1 text-center">Reset</a>@endif
             </div>

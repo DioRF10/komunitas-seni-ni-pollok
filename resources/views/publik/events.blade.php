@@ -7,7 +7,7 @@
     <div class="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/60 to-ink/20" aria-hidden="true"></div>
     <div class="relative mx-auto w-full max-w-7xl px-6 py-12 lg:px-12">
         <span class="mb-4 block h-0.5 w-12 bg-peach" aria-hidden="true"></span>
-        <h1 class="font-serif text-4xl font-semibold md:text-5xl">Acara &amp; Penampilan</h1>
+        <h1 class="break-words font-serif text-3xl font-semibold sm:text-4xl md:text-5xl">Acara &amp; Penampilan</h1>
         <p class="mt-3 max-w-2xl text-white/90">Jejak penampilan Ni Pollok, termasuk Pekan Kesenian Bali (PKB).</p>
     </div>
 </section>

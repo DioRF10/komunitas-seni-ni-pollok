@@ -6,7 +6,7 @@
     <section class="mx-auto grid max-w-7xl items-center gap-9 px-6 pb-9 pt-28 lg:grid-cols-[0.9fr_1.1fr] lg:px-12 lg:pb-6 lg:pt-28">
         <div class="max-w-xl">
             <span class="garis-emas"></span>
-            <h1 class="font-serif text-4xl font-semibold leading-tight tracking-tight md:text-5xl">Tentang Ni Pollok</h1>
+            <h1 class="font-serif text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl">Tentang Ni Pollok</h1>
             <p class="mt-2 text-lg leading-relaxed text-ink/85">Mengenal sosok, warisan tari, dan komunitas seni dari Kelandis, Denpasar.</p>
             <p class="mt-6 max-w-lg leading-relaxed text-ink/75">Halaman ini mengajak Anda untuk mengenal lebih dekat sosok Ni Nyoman Pollok, perjalanan sejarahnya, serta bagaimana Komunitas Seni Ni Pollok melestarikan warisan budaya tari Bali hingga kini.</p>
         </div>
@@ -26,7 +26,7 @@
     </section>
 
     <section class="mx-auto max-w-7xl px-6 py-7 lg:px-12" aria-label="Lini masa Ni Nyoman Pollok">
-        <div class="relative grid gap-6 sm:grid-cols-4 sm:gap-3">
+        <div class="relative grid grid-cols-2 gap-5 sm:grid-cols-4 sm:gap-3">
             <div class="absolute left-[12%] right-[12%] top-2 hidden h-px bg-gold/50 sm:block"></div>
             <div class="relative text-center"><span class="mx-auto block h-3 w-3 rounded-full bg-gold"></span><h3 class="mt-2 font-serif text-lg font-bold">1917</h3><p class="text-sm text-ink/75">Lahir di Kelandis</p></div>
             <div class="relative text-center"><span class="mx-auto block h-3 w-3 rounded-full bg-gold"></span><h3 class="mt-2 font-serif text-lg font-bold">Usia 6 Tahun</h3><p class="text-sm text-ink/75">Mulai belajar tari</p></div>

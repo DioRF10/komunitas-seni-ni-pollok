@@ -6,7 +6,7 @@
     <div class="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/60 to-ink/20" aria-hidden="true"></div>
     <div class="relative mx-auto w-full max-w-7xl px-6 py-12 lg:px-12">
         <span class="mb-4 block h-0.5 w-12 bg-peach" aria-hidden="true"></span>
-        <h1 class="font-serif text-4xl font-semibold md:text-5xl">Workshop</h1>
+        <h1 class="font-serif text-3xl font-semibold sm:text-4xl md:text-5xl">Workshop</h1>
         <p class="mt-3 max-w-lg text-sm leading-6 text-white/90 sm:text-base">Belajar seni dan budaya Bali bersama Ni Pollok. Tingkatkan keterampilan, kenali budaya, dan berkarya bersama.</p>
     </div>
 </section>
@@ -25,8 +25,10 @@
         <a href="{{ route('workshops.index') }}" class="inline-flex items-center gap-2 rounded-full bg-peach/70 px-4 py-2 text-sm font-semibold text-ink transition hover:bg-peach"><span aria-hidden="true">&#8592;</span> Kembali ke Workshop</a>
         <div class="relative aspect-[16/9] overflow-hidden rounded-2xl bg-peach/50 shadow-sm">
             <img src="{{ $workshop->foto_path ? asset('storage/'.$workshop->foto_path) : asset('images/hero-dancer.jpg') }}" alt="Foto {{ $workshop->judul }}" class="h-full w-full object-cover">
-            <span class="absolute bottom-3 left-3 rounded-full bg-ink/80 px-4 py-2 text-sm font-semibold text-white">{{ $workshop->tanggal->translatedFormat('d M Y') }}</span>
-            <span class="absolute bottom-3 left-36 rounded-full bg-amber-200 px-4 py-2 text-sm font-semibold text-ink">{{ $workshop->labelStatusPendaftaran() }}</span>
+            <div class="absolute inset-x-3 bottom-3 flex flex-wrap items-center gap-2">
+                <span class="rounded-full bg-ink/80 px-3 py-1.5 text-xs font-semibold text-white sm:px-4 sm:py-2 sm:text-sm">{{ $workshop->tanggal->translatedFormat('d M Y') }}</span>
+                <span class="rounded-full bg-amber-200 px-3 py-1.5 text-xs font-semibold text-ink sm:px-4 sm:py-2 sm:text-sm">{{ $workshop->labelStatusPendaftaran() }}</span>
+            </div>
         </div>
         <div>
             <h2 class="font-serif text-3xl font-semibold">{{ $workshop->judul }}</h2>

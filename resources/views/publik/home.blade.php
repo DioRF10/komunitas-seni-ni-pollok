@@ -2,7 +2,7 @@
 @section('title', 'Komunitas Seni Ni Pollok - Bersama, Berkarya, Melestarikan Budaya')
 
 @section('hero')
-<section class="relative flex min-h-[640px] items-center justify-center overflow-hidden bg-ink md:min-h-[700px]">
+<section class="relative flex min-h-[560px] items-center justify-center overflow-hidden bg-ink sm:min-h-[640px] md:min-h-[700px]">
     <img src="{{ asset('images/hero-ni-pollok.png') }}" alt="Penari Bali tampil dengan busana tradisional di depan gerbang pura" class="absolute inset-0 h-full w-full object-cover object-[58%_center]">
     <div class="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/45 to-ink/65" aria-hidden="true"></div>
 
@@ -10,7 +10,7 @@
         <p class="mx-auto inline-flex items-center gap-3 text-xs font-bold tracking-[0.18em] text-white/90 sm:text-sm">
             <span class="h-px w-7 bg-white/70"></span> KOMUNITAS SENI NI POLLOK <span class="h-px w-7 bg-white/70"></span>
         </p>
-        <h1 class="mx-auto mt-6 max-w-4xl font-sans text-4xl font-bold leading-[1.08] tracking-[-0.035em] text-white sm:text-5xl md:text-6xl lg:text-7xl">Ruang untuk berkarya,<br class="hidden sm:block"> merawat budaya Bali</h1>
+        <h1 class="mx-auto mt-6 max-w-4xl font-sans text-3xl font-bold leading-[1.08] tracking-[-0.035em] text-white sm:text-5xl md:text-6xl lg:text-7xl">Ruang untuk berkarya,<br class="hidden sm:block"> merawat budaya Bali</h1>
         <p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-white/85 sm:text-lg sm:leading-8">Bertumbuh bersama seniman dan pecinta seni, menjaga tradisi, dan membawa budaya Bali ke generasi berikutnya.</p>
         <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
             <a href="{{ route('events.index') }}" class="btn btn-cream !px-7 !py-3.5">Jelajahi Kegiatan</a>
@@ -70,7 +70,7 @@
 </section>
 
 {{-- Acara dan penampilan --}}
-<section class="mx-auto mt-20 max-w-7xl px-6 lg:px-12">
+<section class="mx-auto mt-14 max-w-7xl px-5 sm:mt-20 sm:px-6 lg:px-12">
     <p class="text-sm font-semibold tracking-wide text-gold">Acara &amp; Penampilan Kami</p>
     <div class="mt-2 flex flex-wrap items-end justify-between gap-3">
         <h2 class="font-serif text-3xl font-semibold md:text-4xl">Merayakan seni bersama</h2>
@@ -106,7 +106,7 @@
 </section>
 
 {{-- Dokumentasi --}}
-<section class="mx-auto mt-24 max-w-7xl px-6 lg:px-12">
+<section class="mx-auto mt-16 max-w-7xl px-5 sm:mt-24 sm:px-6 lg:px-12">
     <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
             <p class="text-sm font-semibold tracking-wide text-gold">Dokumentasi Kami</p>
