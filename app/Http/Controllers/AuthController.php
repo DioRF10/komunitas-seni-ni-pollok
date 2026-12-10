@@ -89,7 +89,7 @@ class AuthController extends Controller
             'tanggal_lahir' => 'required|date|before:today',
             'tempat_lahir' => 'required|string|max:100',
             'jenis_kelamin' => 'required|in:laki_laki,perempuan',
-            'minat_seni' => 'required|in:tari,tabuh,tembang,seni_rupa,lainnya',
+            'minat_seni' => 'required|in:tari,tabuh',
             'alasan_bergabung' => 'required|string|max:2000',
             'persetujuan_aturan' => 'accepted',
             'persetujuan_data_pribadi' => 'accepted',

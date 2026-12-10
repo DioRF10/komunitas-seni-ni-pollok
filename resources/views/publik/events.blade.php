@@ -3,8 +3,8 @@
 
 @section('hero')
 <section class="relative flex min-h-[350px] items-center overflow-hidden bg-ink pt-[76px] text-white">
-    <img src="{{ asset('images/hero-dancer.jpg') }}" alt="Penari Bali tampil di panggung" class="absolute inset-0 h-full w-full object-cover object-[60%_center]">
-    <div class="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/60 to-ink/20" aria-hidden="true"></div>
+    <img src="{{ asset('images/hero-dancer.jpg') }}" alt="Penari Bali tampil di panggung" class="absolute inset-0 h-full w-full object-cover object-[60%_center] sepia-[.28]">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#3b2519]/90 via-[#593923]/70 to-[#704a30]/45" aria-hidden="true"></div>
     <div class="relative mx-auto w-full max-w-7xl px-6 py-12 lg:px-12">
         <span class="mb-4 block h-0.5 w-12 bg-peach" aria-hidden="true"></span>
         <h1 class="break-words font-serif text-3xl font-semibold sm:text-4xl md:text-5xl">Acara &amp; Penampilan</h1>

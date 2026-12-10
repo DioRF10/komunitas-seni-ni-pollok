@@ -19,7 +19,7 @@
         <div class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <nav aria-label="Filter kategori workshop" class="flex flex-wrap gap-2">
                 @php
-                    $categories = ['' => 'Semua', 'Tari' => 'Tari', 'Seni Rupa' => 'Seni Rupa', 'Karawitan' => 'Karawitan'];
+                    $categories = ['' => 'Semua', 'Tari' => 'Tari', 'Tabuh' => 'Tabuh'];
                 @endphp
                 @foreach($categories as $value => $label)
                     <a href="{{ route('workshops.index', array_filter(['kategori' => $value ?: null, 'q' => $q ?: null])) }}" @class([

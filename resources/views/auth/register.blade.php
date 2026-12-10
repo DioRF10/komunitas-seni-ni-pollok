@@ -162,7 +162,7 @@
             <h2 id="step-two-title" class="font-serif text-2xl font-semibold text-ink">Data Keanggotaan</h2>
             <p class="mb-6 mt-2 text-sm text-ink/65">Lengkapi informasi berikut untuk melanjutkan pendaftaran.</p>
             <div class="space-y-5">
-                <x-select name="minat_seni" label="Bidang Seni yang Diminati" :options="['tari' => 'Seni Tari', 'tabuh' => 'Seni Tabuh', 'tembang' => 'Seni Tembang', 'seni_rupa' => 'Seni Rupa', 'lainnya' => 'Lainnya']" kosong="Pilih bidang seni" required />
+                <x-select name="minat_seni" label="Bidang Seni yang Diminati" :options="['tari' => 'Seni Tari', 'tabuh' => 'Seni Tabuh']" kosong="Pilih bidang seni" required />
                 <x-textarea name="alasan_bergabung" label="Alasan Bergabung" rows="4" placeholder="Ceritakan alasan Anda bergabung dengan Ni Pollok..." required maxlength="2000" />
             </div>
         </section>

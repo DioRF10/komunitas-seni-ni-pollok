@@ -18,7 +18,7 @@ class WorkshopController extends Controller
     public function index(Request $request)
     {
         $filters = $request->validate([
-            'kategori' => 'nullable|in:Tari,Seni Rupa,Karawitan',
+            'kategori' => 'nullable|in:Tari,Tabuh',
             'q' => 'nullable|string|max:100',
         ]);
 
@@ -30,8 +30,7 @@ class WorkshopController extends Controller
             ->when($filters['kategori'] ?? null, function ($query, $category) {
                 $keywords = match ($category) {
                     'Tari' => ['tari'],
-                    'Seni Rupa' => ['rupa', 'lukis', 'ukir', 'kerajinan', 'wayang'],
-                    'Karawitan' => ['karawitan', 'gamelan', 'tabuh'],
+                    'Tabuh' => ['tabuh', 'karawitan', 'gamelan'],
                 };
 
                 $query->where(function ($query) use ($keywords) {
