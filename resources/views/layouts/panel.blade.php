@@ -32,7 +32,7 @@
     ];
 @endphp
 <div x-data="{ open: false }" class="min-h-screen lg:flex">
-    <aside :class="open ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-40 w-56 shrink-0 transform bg-ink text-white transition duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+    <aside :class="open ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-40 w-64 max-w-[85vw] shrink-0 transform overflow-y-auto overscroll-contain bg-ink pb-5 text-white transition duration-300 lg:sticky lg:top-0 lg:h-screen lg:max-w-none lg:translate-x-0">
         <a href="{{ route('home') }}" class="flex h-24 flex-col items-center justify-center border-b border-white/10 px-5 text-center" aria-label="Ni Pollok - Beranda">
             <img src="{{ asset('images/logo.png') }}" alt="Ni Pollok" class="h-12 max-w-full object-contain brightness-0 invert">
             <span class="mt-1 text-[9px] uppercase tracking-[.45em] text-white/65">Komunitas Seni</span>
@@ -68,19 +68,20 @@
     <div x-show="open" x-cloak x-transition.opacity @click="open = false" class="fixed inset-0 z-30 bg-ink/45 lg:hidden"></div>
 
     <div class="min-w-0 flex-1">
-        <header class="flex h-14 items-center justify-between border-b border-peach/70 bg-cream/90 px-5 sm:px-7 lg:justify-end lg:px-8">
+        <header class="flex min-h-14 items-center justify-between gap-3 border-b border-peach/70 bg-cream/90 px-4 py-2 sm:px-7 lg:justify-end lg:px-8">
             <button type="button" @click="open = true" class="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-ink/5 lg:hidden" aria-label="Buka navigasi">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
-            <div class="flex items-center gap-3 text-xs sm:text-sm">
-                <span class="font-medium text-ink/80">{{ $pengurus ? 'Pengurus Ni Pollok' : auth()->user()->name }}</span>
-                <form method="POST" action="{{ route('logout') }}">@csrf<button class="inline-flex items-center gap-2 rounded-full border border-gold/60 px-4 py-2 text-xs font-semibold text-ink transition hover:bg-ink hover:text-white">Keluar <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 5H5v14h5m4-4 4-3-4-3m4 3H9"/></svg></button></form>
+            <span class="min-w-0 flex-1 truncate text-xs font-semibold text-ink/75 lg:hidden">{{ $pengurus ? 'Panel Pengurus' : 'Area Anggota' }}</span>
+            <div class="flex shrink-0 items-center gap-2 text-xs sm:gap-3 sm:text-sm">
+                <span class="hidden max-w-[38vw] truncate font-medium text-ink/80 sm:inline lg:max-w-none">{{ $pengurus ? 'Pengurus Ni Pollok' : auth()->user()->name }}</span>
+                <form method="POST" action="{{ route('logout') }}" class="shrink-0">@csrf<button class="inline-flex items-center gap-2 rounded-full border border-gold/60 px-3 py-2 text-xs font-semibold text-ink transition hover:bg-ink hover:text-white sm:px-4">Keluar <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 5H5v14h5m4-4 4-3-4-3m4 3H9"/></svg></button></form>
             </div>
         </header>
-        <main class="px-5 pb-10 pt-7 sm:px-7 lg:px-10 lg:pt-8">
+        <main class="min-w-0 px-4 pb-10 pt-6 sm:px-7 sm:pt-7 lg:px-10 lg:pt-8">
             <div class="mb-6">
                 <span class="garis-emas"></span>
-                <h1 class="font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl">@yield('title', 'Panel')</h1>
+                <h1 class="break-words font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl">@yield('title', 'Panel')</h1>
                 @hasSection('subtitle')<p class="mt-2 text-sm text-ink/70 sm:text-base">@yield('subtitle')</p>@endif
             </div>
             <x-alert />

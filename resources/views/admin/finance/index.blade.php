@@ -1,14 +1,14 @@
 @extends('layouts.panel')
 @section('title', 'Keuangan')
 @section('content')
-<div class="grid gap-5 md:grid-cols-3">
-    <div class="card"><p class="text-sm text-ink/60">Kas masuk (sesuai filter)</p><p class="mt-1 font-serif text-2xl font-semibold text-emerald-700"><x-rupiah :nilai="$totalMasuk" /></p></div>
-    <div class="card"><p class="text-sm text-ink/60">Kas keluar (sesuai filter)</p><p class="mt-1 font-serif text-2xl font-semibold text-bata"><x-rupiah :nilai="$totalKeluar" /></p></div>
-    <div class="card"><p class="text-sm text-ink/60">Saldo kas saat ini</p><p class="mt-1 font-serif text-2xl font-semibold"><x-rupiah :nilai="$saldo" /></p></div>
+<div class="grid w-full min-w-0 grid-cols-1 gap-3 sm:gap-5 md:grid-cols-3">
+    <div class="card w-full min-w-0"><p class="text-sm text-ink/60">Kas masuk (sesuai filter)</p><p class="mt-1 break-words font-serif text-xl font-semibold text-emerald-700 sm:break-normal sm:text-2xl"><x-rupiah :nilai="$totalMasuk" /></p></div>
+    <div class="card w-full min-w-0"><p class="text-sm text-ink/60">Kas keluar (sesuai filter)</p><p class="mt-1 break-words font-serif text-xl font-semibold text-bata sm:break-normal sm:text-2xl"><x-rupiah :nilai="$totalKeluar" /></p></div>
+    <div class="card w-full min-w-0"><p class="text-sm text-ink/60">Saldo kas saat ini</p><p class="mt-1 break-words font-serif text-xl font-semibold sm:break-normal sm:text-2xl"><x-rupiah :nilai="$saldo" /></p></div>
 </div>
 
-<div class="mt-6 grid gap-5 lg:grid-cols-3">
-    <form method="POST" action="{{ route('admin.finance.store') }}" class="card space-y-4">
+<div class="mt-6 grid min-w-0 gap-5 lg:grid-cols-3">
+    <form method="POST" action="{{ route('admin.finance.store') }}" class="card min-w-0 space-y-4">
         @csrf
         <h2 class="font-serif text-lg font-semibold">Catat transaksi</h2>
         <x-select name="tipe" label="Jenis" :options="['keluar' => 'Kas keluar', 'masuk' => 'Kas masuk']" />
@@ -20,12 +20,12 @@
         <p class="text-xs text-ink/50">Iuran lunas dan pembayaran workshop tercatat otomatis sebagai kas masuk.</p>
     </form>
 
-    <div class="lg:col-span-2">
-        <form method="GET" class="mb-4 flex flex-wrap items-end gap-3">
+    <div class="min-w-0 lg:col-span-2">
+        <form method="GET" class="mb-4 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-end">
             <x-select name="tipe" label="Jenis" :value="request('tipe')" kosong="Semua" :options="['masuk' => 'Kas masuk', 'keluar' => 'Kas keluar']" />
             <x-input name="dari" label="Dari" type="date" :value="request('dari')" />
             <x-input name="sampai" label="Sampai" type="date" :value="request('sampai')" />
-            <button class="btn btn-outline">Filter</button>
+            <button class="btn btn-outline w-full sm:w-auto">Filter</button>
         </form>
         <div class="card overflow-x-auto p-0">
             <table class="tbl">

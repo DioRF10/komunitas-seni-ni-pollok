@@ -1,7 +1,7 @@
 @extends('layouts.panel')
 @section('title', 'Acara & Penampilan')
 @section('content')
-<div class="mb-5 text-right"><a href="{{ route('admin.events.create') }}" class="btn btn-primary">+ Tambah Acara</a></div>
+<div class="mb-5 flex justify-end"><a href="{{ route('admin.events.create') }}" class="btn btn-primary w-full sm:w-auto">+ Tambah Acara</a></div>
 <div class="card overflow-x-auto p-0">
     <table class="tbl">
         <thead><tr><th>Tanggal</th><th>Acara</th><th>Jenis penampilan</th><th>Anggota terlibat</th><th>Status</th><th class="text-right">Aksi</th></tr></thead>

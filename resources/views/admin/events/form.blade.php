@@ -21,6 +21,6 @@
             @endforelse
         </div>
     </div>
-    <div class="flex gap-3"><button class="btn btn-primary">Simpan</button><a href="{{ route('admin.events.index') }}" class="btn btn-outline">Batal</a></div>
+    <div class="flex flex-col gap-3 sm:flex-row"><button class="btn btn-primary w-full sm:w-auto">Simpan</button><a href="{{ route('admin.events.index') }}" class="btn btn-outline w-full sm:w-auto">Batal</a></div>
 </form>
 @endsection

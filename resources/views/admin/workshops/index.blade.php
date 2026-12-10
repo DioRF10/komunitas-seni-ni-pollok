@@ -1,7 +1,7 @@
 @extends('layouts.panel')
 @section('title', 'Workshop')
 @section('content')
-<div class="mb-5 text-right"><a href="{{ route('admin.workshops.create') }}" class="btn btn-primary">+ Tambah Workshop</a></div>
+<div class="mb-5 flex justify-end"><a href="{{ route('admin.workshops.create') }}" class="btn btn-primary w-full sm:w-auto">+ Tambah Workshop</a></div>
 <div class="card overflow-x-auto p-0">
     <table class="tbl">
         <thead><tr><th>Tanggal</th><th>Workshop</th><th>Biaya</th><th>Peserta (lunas/total)</th><th>Status</th><th class="text-right">Aksi</th></tr></thead>

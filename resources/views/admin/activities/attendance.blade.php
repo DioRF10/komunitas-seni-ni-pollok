@@ -26,6 +26,6 @@
             </tbody>
         </table>
     </div>
-    <div class="mt-5 flex gap-3"><button class="btn btn-primary">Simpan Kehadiran</button><a href="{{ route('admin.activities.index') }}" class="btn btn-outline">Kembali</a></div>
+    <div class="mt-5 flex flex-col gap-3 sm:flex-row"><button class="btn btn-primary w-full sm:w-auto">Simpan Kehadiran</button><a href="{{ route('admin.activities.index') }}" class="btn btn-outline w-full sm:w-auto">Kembali</a></div>
 </form>
 @endsection

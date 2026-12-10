@@ -12,6 +12,6 @@
     <x-input name="lokasi" label="Lokasi" :value="$activity->lokasi" required />
     <x-textarea name="deskripsi" label="Deskripsi" :value="$activity->deskripsi" />
     <x-textarea name="pengumuman" label="Pengumuman untuk anggota" :value="$activity->pengumuman" />
-    <div class="flex gap-3"><button class="btn btn-primary">Simpan</button><a href="{{ route('admin.activities.index') }}" class="btn btn-outline">Batal</a></div>
+    <div class="flex flex-col gap-3 sm:flex-row"><button class="btn btn-primary w-full sm:w-auto">Simpan</button><a href="{{ route('admin.activities.index') }}" class="btn btn-outline w-full sm:w-auto">Batal</a></div>
 </form>
 @endsection

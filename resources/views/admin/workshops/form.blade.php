@@ -28,6 +28,6 @@
     </div>
     <x-textarea name="pengumuman" label="Pengumuman untuk peserta" :value="$workshop->pengumuman" />
     <x-textarea name="yang_didapat" label="Apa yang didapat peserta (satu poin per baris)" rows="5" :value="$workshop->yang_didapat" placeholder="Teknik dasar tari Legong&#10;Sertifikat peserta&#10;Materi latihan" />
-    <div class="flex gap-3"><button class="btn btn-primary">Simpan</button><a href="{{ route('admin.workshops.index') }}" class="btn btn-outline">Batal</a></div>
+    <div class="flex flex-col gap-3 sm:flex-row"><button class="btn btn-primary w-full sm:w-auto">Simpan</button><a href="{{ route('admin.workshops.index') }}" class="btn btn-outline w-full sm:w-auto">Batal</a></div>
 </form>
 @endsection
