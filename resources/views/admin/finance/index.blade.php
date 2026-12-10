@@ -2,9 +2,21 @@
 @section('title', 'Keuangan')
 @section('content')
 <div class="grid w-full min-w-0 grid-cols-1 gap-3 sm:gap-5 md:grid-cols-3">
-    <div class="card w-full min-w-0"><p class="text-sm text-ink/60">Kas masuk (sesuai filter)</p><p class="mt-1 break-words font-serif text-xl font-semibold text-emerald-700 sm:break-normal sm:text-2xl"><x-rupiah :nilai="$totalMasuk" /></p></div>
-    <div class="card w-full min-w-0"><p class="text-sm text-ink/60">Kas keluar (sesuai filter)</p><p class="mt-1 break-words font-serif text-xl font-semibold text-bata sm:break-normal sm:text-2xl"><x-rupiah :nilai="$totalKeluar" /></p></div>
-    <div class="card w-full min-w-0"><p class="text-sm text-ink/60">Saldo kas saat ini</p><p class="mt-1 break-words font-serif text-xl font-semibold sm:break-normal sm:text-2xl"><x-rupiah :nilai="$saldo" /></p></div>
+    <article class="flex min-h-24 w-full min-w-0 items-center gap-4 rounded-2xl border border-peach/80 border-l-4 border-l-emerald-600 bg-white/80 px-4 py-4 shadow-sm sm:px-5">
+        <svg class="h-7 w-7 shrink-0 text-emerald-700" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18m-5 5h2m-9-12 8-1"/></svg>
+        <div class="min-w-0 flex-1"><p class="text-xs font-medium text-ink/60">Kas Masuk</p><p class="mt-0.5 break-words font-serif text-xl font-bold text-emerald-700 sm:break-normal sm:text-2xl"><x-rupiah :nilai="$totalMasuk" /></p></div>
+        <svg class="h-5 w-5 shrink-0 text-emerald-700/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4 16 6-6 4 4 6-7m-5 0h5v5"/></svg>
+    </article>
+    <article class="flex min-h-24 w-full min-w-0 items-center gap-4 rounded-2xl border border-peach/80 border-l-4 border-l-red-500 bg-white/80 px-4 py-4 shadow-sm sm:px-5">
+        <svg class="h-7 w-7 shrink-0 text-red-600" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18m-5 5h2m-9-12 8-1"/></svg>
+        <div class="min-w-0 flex-1"><p class="text-xs font-medium text-ink/60">Kas Keluar</p><p class="mt-0.5 break-words font-serif text-xl font-bold text-red-600 sm:break-normal sm:text-2xl"><x-rupiah :nilai="$totalKeluar" /></p></div>
+        <svg class="h-5 w-5 shrink-0 text-red-500/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4 8 6 6 4-4 6 7m-5 0h5v-5"/></svg>
+    </article>
+    <article class="flex min-h-24 w-full min-w-0 items-center gap-4 rounded-2xl border border-peach/80 border-l-4 border-l-gold bg-white/80 px-4 py-4 shadow-sm sm:px-5">
+        <svg class="h-7 w-7 shrink-0 text-gold" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path stroke-linecap="round" d="M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6m-14 4v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/></svg>
+        <div class="min-w-0 flex-1"><p class="text-xs font-medium text-ink/60">Saldo Kas</p><p class="mt-0.5 break-words font-serif text-xl font-bold text-ink sm:break-normal sm:text-2xl"><x-rupiah :nilai="$saldo" /></p></div>
+        <svg class="h-5 w-5 shrink-0 text-gold/70" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path stroke-linecap="round" d="M3 10h18m-5 5h2"/></svg>
+    </article>
 </div>
 
 <div class="mt-6 grid min-w-0 gap-5 lg:grid-cols-3">
