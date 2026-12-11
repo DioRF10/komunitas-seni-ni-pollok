@@ -1,5 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Rekap Ketersediaan Latihan')
+@section('subtitle', 'Lihat hari latihan yang dapat diikuti anggota untuk membantu menyusun jadwal rutin.')
 @section('content')
 <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
     <p class="max-w-2xl text-sm text-ink/65">Rekap anggota aktif yang sudah mengisi ketersediaan. Persentase dihitung dari {{ $sudahMengisi->count() }} anggota yang telah mengisi, bukan seluruh anggota aktif. Rekap ini hanya bahan pertimbangan dan tidak membuat jadwal otomatis.</p>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Mail\WorkshopRegistrationNotice;
 use App\Models\Workshop;
 use App\Models\WorkshopRegistration;
+use App\Services\WorkshopInvoiceExpiry;
 use App\Services\XenditService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -130,8 +131,9 @@ class WorkshopController extends Controller
         return 'Email konfirmasi dan PDF dikirim ke '.$registration->email.'.';
     }
 
-    public function sukses(string $externalId)
+    public function sukses(string $externalId, WorkshopInvoiceExpiry $invoiceExpiry)
     {
+        $invoiceExpiry->expireOverdue();
         $reg = WorkshopRegistration::with('workshop')->where('external_id', $externalId)->firstOrFail();
 
         return view('publik.workshop-sukses', compact('reg'));

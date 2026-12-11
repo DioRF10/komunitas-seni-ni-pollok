@@ -1,5 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Anggota')
+@section('subtitle', 'Kelola pendaftaran, status keanggotaan, dan data anggota komunitas.')
 @section('content')
 <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
     <form method="GET" class="flex flex-wrap items-end gap-3">

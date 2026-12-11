@@ -1,5 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Kegiatan & Latihan')
+@section('subtitle', 'Atur jadwal kegiatan dan latihan, lalu pantau kehadiran anggota.')
 @section('content')
 <div class="mb-5 flex flex-wrap justify-end gap-2"><a href="{{ route('admin.activities.availability') }}" class="btn btn-outline">Rekap Ketersediaan Latihan</a><a href="{{ route('admin.activities.create') }}" class="btn btn-primary">+ Tambah Kegiatan</a></div>
 <div class="card overflow-x-auto p-0">

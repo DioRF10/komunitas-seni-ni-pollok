@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\{Workshop, WorkshopRegistration};
+use App\Services\WorkshopInvoiceExpiry;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
@@ -31,8 +32,10 @@ class WorkshopController extends Controller
         ];
     }
 
-    public function index()
+    public function index(WorkshopInvoiceExpiry $invoiceExpiry)
     {
+        $invoiceExpiry->expireOverdue();
+
         return view('admin.workshops.index', [
             'workshops' => Workshop::withCount([
                 'registrations as lunas_count' => fn ($q) => $q->where('status_pembayaran', 'paid'),
@@ -41,8 +44,10 @@ class WorkshopController extends Controller
         ]);
     }
 
-    public function verifyPayment(Request $request)
+    public function verifyPayment(Request $request, WorkshopInvoiceExpiry $invoiceExpiry)
     {
+        $invoiceExpiry->expireOverdue();
+
         $data = $request->validate([
             'external_id' => 'nullable|string|max:100',
         ]);
@@ -104,8 +109,10 @@ class WorkshopController extends Controller
         return redirect()->route('admin.workshops.index')->with('status', 'Workshop ditambahkan.');
     }
 
-    public function show(Workshop $workshop)
+    public function show(Workshop $workshop, WorkshopInvoiceExpiry $invoiceExpiry)
     {
+        $invoiceExpiry->expireOverdue();
+
         return view('admin.workshops.show', ['workshop' => $workshop, 'registrations' => $workshop->registrations()->latest()->get()]);
     }
 

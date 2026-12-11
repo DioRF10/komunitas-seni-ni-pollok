@@ -1,5 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Acara & Penampilan')
+@section('subtitle', 'Kelola jadwal acara, jenis penampilan, dan anggota yang terlibat.')
 @section('content')
 <div class="mb-5 flex justify-end"><a href="{{ route('admin.events.create') }}" class="btn btn-primary w-full sm:w-auto">+ Tambah Acara</a></div>
 <div class="card overflow-x-auto p-0">

@@ -1,5 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Kehadiran')
+@section('subtitle', 'Catat kehadiran anggota untuk kegiatan “'.$activity->judul.'”.')
 @section('content')
 <div class="mb-5">
     <h2 class="font-serif text-2xl font-semibold">{{ $activity->judul }}</h2>

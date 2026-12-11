@@ -18,7 +18,7 @@
                 </div>
                 <p class="text-sm text-ink/65">{{ $awalMinggu->translatedFormat('d M') }} &ndash; {{ $awalMinggu->copy()->endOfWeek()->translatedFormat('d M Y') }}</p>
             </div>
-            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
                 @foreach($hariMingguan as $nomorHari => $namaHari)
                     @php
                         $tanggal = $tanggalMingguan->get($nomorHari);
@@ -43,7 +43,7 @@
         <form method="POST" action="{{ route('member.ketersediaan.save') }}" class="rounded-3xl border border-peach/80 bg-white/65 p-4 shadow-sm sm:p-5">
             @csrf
             <div class="flex flex-col gap-4 xl:flex-row xl:items-center">
-                <div class="flex min-w-0 items-center gap-4 xl:w-[42%]">
+            <div class="flex min-w-0 items-center gap-3 sm:gap-4 xl:w-[42%]">
                     <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-ink">
                         <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
                     </span>
@@ -69,7 +69,7 @@
                     @endforeach
                 </div>
 
-                <button class="btn btn-primary shrink-0">{{ $sudahMengisiKetersediaan ? 'Simpan' : 'Simpan Jadwal' }}</button>
+                <button class="btn btn-primary w-full shrink-0 xl:w-auto">{{ $sudahMengisiKetersediaan ? 'Simpan' : 'Simpan Jadwal' }}</button>
             </div>
 
             <details class="mt-2 border-t border-peach/60 pt-3">
@@ -109,7 +109,7 @@
                                             <span class="rounded-full bg-peach/70 px-2.5 py-1 text-[11px] font-semibold capitalize text-ink">{{ $a->jenis }}</span>
                                             @if($catatanHadir)<x-badge :status="$catatanHadir->status" />@endif
                                         </div>
-                                        <h3 class="font-serif text-xl font-semibold">{{ $a->judul }}</h3>
+                                        <h3 class="break-words font-serif text-xl font-semibold">{{ $a->judul }}</h3>
                                         <div class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink/70">
                                             @if($a->waktu_mulai)<span class="inline-flex items-center gap-1.5"><span class="text-gold" aria-hidden="true">&#9676;</span>{{ substr($a->waktu_mulai, 0, 5) }} WITA</span>@endif
                                             <span class="inline-flex items-center gap-1.5"><span class="text-gold" aria-hidden="true">&#9679;</span>{{ $a->lokasi }}</span>

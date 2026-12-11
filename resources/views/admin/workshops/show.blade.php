@@ -1,5 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Peserta Workshop')
+@section('subtitle', 'Kelola pembayaran dan kehadiran peserta untuk workshop “'.$workshop->judul.'”.')
 @section('content')
 <div class="mb-5">
     <h2 class="font-serif text-2xl font-semibold">{{ $workshop->judul }}</h2>

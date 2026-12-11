@@ -1,5 +1,6 @@
 @extends('layouts.panel')
 @section('title', $activity->exists ? 'Ubah Kegiatan' : 'Tambah Kegiatan')
+@section('subtitle', $activity->exists ? 'Perbarui jadwal dan informasi kegiatan atau latihan.' : 'Buat jadwal kegiatan atau latihan untuk anggota.')
 @section('content')
 <form method="POST" action="{{ $activity->exists ? route('admin.activities.update', $activity) : route('admin.activities.store') }}" class="card max-w-2xl space-y-4">
     @csrf @if($activity->exists) @method('PUT') @endif

@@ -1,5 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Keuangan')
+@section('subtitle', 'Catat transaksi dan pantau pemasukan, pengeluaran, serta saldo kas komunitas.')
 @section('content')
 <div class="grid w-full min-w-0 grid-cols-1 gap-3 sm:gap-5 md:grid-cols-3">
     <article class="flex min-h-24 w-full min-w-0 items-center gap-4 rounded-2xl border border-peach/80 border-l-4 border-l-emerald-600 bg-white/80 px-4 py-4 shadow-sm sm:px-5">

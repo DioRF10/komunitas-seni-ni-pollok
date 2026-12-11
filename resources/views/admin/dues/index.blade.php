@@ -1,5 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Iuran Anggota')
+@section('subtitle', 'Kelola tagihan iuran bulanan dan verifikasi pembayaran anggota.')
 @section('content')
 @if($errors->has('iuran'))
     <div class="mb-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800 ring-1 ring-red-200" role="alert">{{ $errors->first('iuran') }}</div>

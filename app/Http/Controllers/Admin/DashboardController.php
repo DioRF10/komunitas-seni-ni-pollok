@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\{Activity, Attendance, Due, Member, Transaction, WorkshopRegistration};
+use App\Services\WorkshopInvoiceExpiry;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(WorkshopInvoiceExpiry $invoiceExpiry)
     {
+        $invoiceExpiry->expireOverdue();
         $periode = now()->format('Y-m');
         $totalAbsen = Attendance::where('dicatat_pengurus', true)->orWhere('izin_dari_anggota', true)->count();
 

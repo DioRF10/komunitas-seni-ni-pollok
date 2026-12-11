@@ -1,5 +1,6 @@
 @extends('layouts.panel')
 @section('title', $workshop->exists ? 'Ubah Workshop' : 'Tambah Workshop')
+@section('subtitle', $workshop->exists ? 'Perbarui informasi dan jadwal workshop.' : 'Tambahkan workshop agar dapat dilihat dan diikuti peserta.')
 @section('content')
 <form method="POST" enctype="multipart/form-data" action="{{ $workshop->exists ? route('admin.workshops.update', $workshop) : route('admin.workshops.store') }}" class="card max-w-2xl space-y-4">
     @csrf @if($workshop->exists) @method('PUT') @endif

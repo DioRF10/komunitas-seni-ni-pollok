@@ -1,5 +1,6 @@
 @extends('layouts.panel')
 @section('title', $member->exists ? 'Ubah Anggota' : 'Tambah Anggota')
+@section('subtitle', $member->exists ? 'Perbarui informasi anggota komunitas.' : 'Tambahkan data anggota baru ke sistem komunitas.')
 @section('content')
 <form method="POST" action="{{ $member->exists ? route('admin.members.update', $member) : route('admin.members.store') }}" class="card max-w-2xl space-y-4">
     @csrf @if($member->exists) @method('PUT') @endif

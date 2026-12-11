@@ -19,9 +19,7 @@
         ['Iuran', 'admin.dues.index', 'admin.dues.*'],
         ['Keuangan', 'admin.finance.index', 'admin.finance.*'],
         ['Kegiatan & Latihan', 'admin.activities.index', 'admin.activities.*'],
-        ['Ketersediaan Latihan', 'admin.activities.availability', 'admin.activities.availability'],
         ['Workshop', 'admin.workshops.index', 'admin.workshops.*'],
-        ['Verifikasi Pembayaran', 'admin.workshops.verify-payment', 'admin.workshops.verify-payment'],
         ['Acara & Penampilan', 'admin.events.index', 'admin.events.*'],
         ['Dokumentasi', 'admin.docs.index', 'admin.docs.*'],
     ] : [

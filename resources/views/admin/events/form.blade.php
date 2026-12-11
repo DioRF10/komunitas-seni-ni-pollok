@@ -1,5 +1,6 @@
 @extends('layouts.panel')
 @section('title', $event->exists ? 'Ubah Acara' : 'Tambah Acara')
+@section('subtitle', $event->exists ? 'Perbarui informasi acara dan penampilan.' : 'Tambahkan acara atau penampilan komunitas.')
 @section('content')
 <form method="POST" action="{{ $event->exists ? route('admin.events.update', $event) : route('admin.events.store') }}" class="card max-w-2xl space-y-4">
     @csrf @if($event->exists) @method('PUT') @endif

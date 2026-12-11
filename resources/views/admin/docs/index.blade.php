@@ -1,5 +1,6 @@
 @extends('layouts.panel')
 @section('title', 'Dokumentasi')
+@section('subtitle', 'Kelola foto dan video dokumentasi kegiatan komunitas.')
 @section('content')
 <div class="mb-5 flex justify-end"><a href="{{ route('admin.docs.create') }}" class="btn btn-primary w-full sm:w-auto">+ Unggah Dokumentasi</a></div>
 <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
