@@ -60,22 +60,26 @@
                     $statusClass = ['rencana' => 'bg-amber-200/70 text-amber-950', 'berlangsung' => 'bg-emerald-200/70 text-emerald-950', 'selesai' => 'bg-stone-200 text-stone-700', 'batal' => 'bg-red-200/70 text-red-900'][$e->status] ?? 'bg-stone-100 text-stone-700';
                     $eventDate = $e->tanggal->translatedFormat('j F Y');
                 @endphp
-                <article class="group flex min-h-56 flex-col rounded-2xl bg-white/75 p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-6">
+                <article class="group relative isolate flex min-h-[290px] flex-col justify-between overflow-hidden rounded-2xl bg-ink p-4 text-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:min-h-[320px] sm:p-5">
+                    <img src="{{ asset('images/tentang-komunitas.jpeg') }}" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-ink/50 via-ink/15 to-ink/90" aria-hidden="true"></div>
                     <div class="flex items-center justify-between gap-3">
-                        <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold {{ $statusClass }}">{{ $statusLabel }}</span>
-                        <time datetime="{{ $e->tanggal->toDateString() }}" class="inline-flex items-center gap-1.5 text-xs font-medium text-ink/60">
+                        <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold shadow-sm backdrop-blur-sm {{ $statusClass }}">{{ $statusLabel }}</span>
+                        <time datetime="{{ $e->tanggal->toDateString() }}" class="inline-flex items-center gap-1.5 rounded-full bg-ink/30 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path stroke-linecap="round" d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>
                             {{ $eventDate }}
                         </time>
                     </div>
-                    <h3 class="mt-5 font-serif text-xl font-semibold leading-snug text-ink">{{ $e->nama }}</h3>
-                    <p class="mt-2 flex items-start gap-2 text-sm leading-relaxed text-ink/70">
-                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-gold" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+                    <div>
+                    <h3 class="mt-4 font-serif text-xl font-semibold leading-snug text-white">{{ $e->nama }}</h3>
+                    <p class="mt-2 flex items-start gap-2 text-sm leading-relaxed text-white/80">
+                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-peach" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
                         <span>{{ $e->lokasi }}</span>
                     </p>
-                    <div class="mt-auto flex items-center justify-between gap-3 pt-5">
-                        <span class="rounded-full bg-peach/40 px-3 py-1.5 text-xs font-semibold text-ink/75">{{ $e->jenis_penampilan }}</span>
-                        <button type="button" class="btn btn-primary btn-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2" @click="$dispatch('open-event-detail', { title: @js($e->nama), status: @js($statusLabel), date: @js($eventDate), location: @js($e->lokasi), type: @js($e->jenis_penampilan), description: @js($e->deskripsi) })">Detail</button>
+                    <div class="mt-auto flex items-center justify-between gap-3 pt-4">
+                        <span class="rounded-full border border-white/35 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">{{ $e->jenis_penampilan }}</span>
+                        <button type="button" class="btn btn-cream btn-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" @click="$dispatch('open-event-detail', { title: @js($e->nama), status: @js($statusLabel), date: @js($eventDate), location: @js($e->lokasi), type: @js($e->jenis_penampilan), description: @js($e->deskripsi) })">Detail</button>
+                    </div>
                     </div>
                 </article>
             @empty
