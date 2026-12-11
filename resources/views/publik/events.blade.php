@@ -34,7 +34,7 @@
                         <span class="inline-flex items-center gap-1.5 text-sm text-ink/70"><svg class="h-4 w-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>{{ $upcomingEvent->lokasi }}</span>
                     </div>
                 </div>
-                <button type="button" class="btn btn-primary shrink-0" @click="$dispatch('open-event-detail', { title: @js($upcomingEvent->nama), status: @js($upcomingStatus), date: @js($upcomingDate), location: @js($upcomingEvent->lokasi), type: @js($upcomingEvent->jenis_penampilan), description: @js($upcomingEvent->deskripsi) })">Lihat Detail <span aria-hidden="true">→</span></button>
+                <button type="button" class="group/link inline-flex shrink-0 items-center gap-2 rounded-full px-1.5 py-1.5 text-sm font-semibold text-ink/80 transition hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2" @click="$dispatch('open-event-detail', { title: @js($upcomingEvent->nama), status: @js($upcomingStatus), date: @js($upcomingDate), location: @js($upcomingEvent->lokasi), type: @js($upcomingEvent->jenis_penampilan), description: @js($upcomingEvent->deskripsi) })">Baca selengkapnya <span aria-hidden="true" class="transition-transform group-hover/link:translate-x-0.5">→</span></button>
             </article>
         @endif
 
@@ -75,7 +75,7 @@
                     </p>
                     <div class="mt-auto flex items-center justify-between gap-3 pt-5">
                         <span class="rounded-full bg-peach/40 px-3 py-1.5 text-xs font-semibold text-ink/75">{{ $e->jenis_penampilan }}</span>
-                        <button type="button" class="group/link inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-gold transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2" @click="$dispatch('open-event-detail', { title: @js($e->nama), status: @js($statusLabel), date: @js($eventDate), location: @js($e->lokasi), type: @js($e->jenis_penampilan), description: @js($e->deskripsi) })">Detail <span aria-hidden="true" class="transition-transform group-hover/link:translate-x-0.5">→</span></button>
+                        <button type="button" class="btn btn-primary btn-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2" @click="$dispatch('open-event-detail', { title: @js($e->nama), status: @js($statusLabel), date: @js($eventDate), location: @js($e->lokasi), type: @js($e->jenis_penampilan), description: @js($e->deskripsi) })">Detail</button>
                     </div>
                 </article>
             @empty

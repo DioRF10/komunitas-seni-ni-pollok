@@ -96,7 +96,7 @@
                     <span>{{ $acaraItem->lokasi }}</span>
                 </p>
                 <div class="mt-auto pt-3">
-                    <button type="button" class="group/link inline-flex items-center gap-2 rounded-full bg-peach/45 px-3 py-1.5 text-xs font-semibold text-ink/80 transition hover:bg-ink hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2" @click="$dispatch('open-event-detail', { title: @js($acaraItem->nama), status: @js($statusLabel), date: @js($eventDate), location: @js($acaraItem->lokasi), type: @js($acaraItem->jenis_penampilan), description: @js($acaraItem->deskripsi) })">Baca selengkapnya <span aria-hidden="true" class="transition-transform group-hover/link:translate-x-0.5">→</span></button>
+                    <button type="button" class="group/link inline-flex items-center gap-2 rounded-full px-1.5 py-1.5 text-xs font-semibold text-ink/80 transition hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2" @click="$dispatch('open-event-detail', { title: @js($acaraItem->nama), status: @js($statusLabel), date: @js($eventDate), location: @js($acaraItem->lokasi), type: @js($acaraItem->jenis_penampilan), description: @js($acaraItem->deskripsi) })">Baca selengkapnya <span aria-hidden="true" class="transition-transform group-hover/link:translate-x-0.5">→</span></button>
                 </div>
             </article>
         @empty
