@@ -11,7 +11,6 @@ use Illuminate\Support\Facades\Route;
 // ===== Publik (masyarakat) =====
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::view('/tentang', 'publik.tentang')->name('tentang');
-Route::view('/kontak', 'publik.kontak')->name('kontak');
 Route::get('/acara', [HomeController::class, 'events'])->name('events.index');
 Route::get('/dokumentasi', [HomeController::class, 'galeri'])->name('galeri');
 

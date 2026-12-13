@@ -141,7 +141,7 @@
 
             <section class="rounded-2xl border border-peach/70 bg-[#f5ece7] p-4">
                 <h2 class="flex items-center gap-2 text-xs font-semibold"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01" stroke-linecap="round"/></svg>Informasi Penting</h2>
-                <p class="mt-1 pl-6 text-[11px] leading-4 text-ink/70">@if($dibayar)Tunjukkan bukti pembayaran atau kode pendaftaran kepada panitia saat hadir di {{ $workshop->lokasi }}. @elseJika terdapat kendala, silakan hubungi kami. @endif<a href="{{ route('kontak') }}" class="font-semibold underline">Kontak</a>.</p>
+                <p class="mt-1 pl-6 text-[11px] leading-4 text-ink/70">@if($dibayar)Tunjukkan bukti pembayaran atau kode pendaftaran kepada panitia saat hadir di {{ $workshop->lokasi }}. @elseJika terdapat kendala, silakan hubungi kami melalui WhatsApp atau email di footer.@endif</p>
             </section>
         </aside>
     </div>
@@ -225,7 +225,7 @@
 
     <aside class="mt-6 flex gap-4 rounded-2xl bg-peach/45 p-5 sm:items-center sm:px-6">
         <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl font-bold text-ink" aria-hidden="true">i</span>
-        <div><h2 class="font-semibold">Informasi Penting</h2><p class="mt-1 text-sm leading-relaxed text-ink/70">Jika terdapat kendala, silakan hubungi kami melalui kontak yang tersedia di halaman <a href="{{ route('kontak') }}" class="font-medium text-ink underline">Kontak</a>.</p></div>
+        <div><h2 class="font-semibold">Informasi Penting</h2><p class="mt-1 text-sm leading-relaxed text-ink/70">Jika terdapat kendala, silakan hubungi kami melalui WhatsApp atau email di footer.</p></div>
     </aside>
 
     @if($dibayar)
