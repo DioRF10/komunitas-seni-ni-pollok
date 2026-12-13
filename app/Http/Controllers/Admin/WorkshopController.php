@@ -140,7 +140,7 @@ class WorkshopController extends Controller
     {
         abort_unless($registration->status_pembayaran === 'paid', 422, 'Hanya peserta yang sudah membayar yang dapat diverifikasi.');
         $registration->update(['terverifikasi' => true]);
-        return back()->with('status', 'Peserta diverifikasi.');
+        return back()->with('status', 'Bukti pembayaran ditandai sudah diperiksa.');
     }
 
     public function hadir(WorkshopRegistration $registration)

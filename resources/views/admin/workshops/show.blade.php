@@ -16,9 +16,9 @@
                 <td><p>{{ $r->no_whatsapp }}</p><p class="text-xs text-ink/50">{{ $r->email }}</p></td>
                 <td><x-badge :status="$r->status_pembayaran" />@if($r->paid_at)<p class="mt-1 text-xs text-ink/50">{{ $r->paid_at->translatedFormat('d M Y H:i') }}</p>@endif</td>
                 <td>
-                    @if($r->terverifikasi)<x-badge status="aktif" />
+                    @if($r->terverifikasi)<span class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100" aria-hidden="true">✓</span>Sudah diperiksa</span>
                     @elseif($r->status_pembayaran === 'paid')
-                        <form method="POST" action="{{ route('admin.registrations.verifikasi', $r) }}">@csrf<button class="btn btn-primary btn-sm">Verifikasi</button></form>
+                        <form method="POST" action="{{ route('admin.registrations.verifikasi', $r) }}">@csrf<button class="btn btn-primary btn-sm">Tandai sudah diperiksa</button></form>
                     @else<span class="text-xs text-ink/50">-</span>@endif
                 </td>
                 <td>

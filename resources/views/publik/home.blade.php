@@ -7,8 +7,8 @@
     <div class="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/45 to-ink/65" aria-hidden="true"></div>
 
     <div class="relative mx-auto w-full max-w-5xl px-6 pb-12 pt-28 text-center sm:px-10 md:pt-32">
-        <p class="mx-auto inline-flex items-center gap-3 text-xs font-bold tracking-[0.18em] text-white/90 sm:text-sm">
-            <span class="h-px w-7 bg-white/70"></span> KOMUNITAS SENI NI POLLOK <span class="h-px w-7 bg-white/70"></span>
+        <p class="mx-auto text-xs font-bold tracking-[0.18em] text-white/90 sm:text-sm">
+            KOMUNITAS SENI NI POLLOK
         </p>
         <h1 class="mx-auto mt-6 max-w-4xl font-sans text-3xl font-bold leading-[1.08] tracking-[-0.035em] text-white sm:text-5xl md:text-6xl lg:text-7xl">Ruang untuk berkarya,<br class="hidden sm:block"> merawat budaya Bali</h1>
         <p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-white/85 sm:text-lg sm:leading-8">Bertumbuh bersama seniman dan pecinta seni, menjaga tradisi, dan membawa budaya Bali ke generasi berikutnya.</p>

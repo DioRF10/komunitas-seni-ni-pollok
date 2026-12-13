@@ -87,6 +87,23 @@
                 </div>
             </dl>
 
+            <div class="flex flex-col gap-3 border-t border-peach/60 bg-cream/50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                @if($registration->terverifikasi)
+                    <p class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-800">
+                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100" aria-hidden="true">✓</span>
+                        Bukti pembayaran sudah diperiksa pengurus
+                    </p>
+                @elseif($registration->status_pembayaran === 'paid')
+                    <p class="text-sm text-ink/65">Tandai setelah bukti pembayaran selesai diperiksa.</p>
+                    <form method="POST" action="{{ route('admin.registrations.verifikasi', $registration) }}">
+                        @csrf
+                        <button class="btn btn-primary w-full sm:w-auto">Tandai sudah diperiksa</button>
+                    </form>
+                @else
+                    <p class="text-sm text-ink/60">Tanda pemeriksaan tersedia setelah pembayaran berstatus lunas.</p>
+                @endif
+            </div>
+
             <p class="border-t border-peach/60 bg-cream/50 px-5 py-3 text-xs leading-relaxed text-ink/60 sm:px-6">
                 Status dibaca dari database. Pembayaran workshop berbayar hanya ditandai terverifikasi jika status lunas, tanggal pembayaran, dan ID invoice Xendit tercatat setelah konfirmasi webhook.
             </p>
