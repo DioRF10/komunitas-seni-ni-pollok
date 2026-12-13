@@ -17,6 +17,7 @@
     $penuh = $sisa !== null && $sisa <= 0;
     $statusWorkshop = $workshop->statusPendaftaran();
     $user = auth()->user();
+    $memberAccount = $user?->role === 'anggota' ? $user->member : null;
     $judulWorkshop = mb_strtolower($workshop->judul);
     $kategori = str_contains($judulWorkshop, 'tari') ? 'Tari' : (str_contains($judulWorkshop, 'wayang') || str_contains($judulWorkshop, 'rupa') || str_contains($judulWorkshop, 'lukis') || str_contains($judulWorkshop, 'kerajinan') ? 'Seni Rupa' : (str_contains($judulWorkshop, 'karawitan') || str_contains($judulWorkshop, 'gamelan') || str_contains($judulWorkshop, 'tabuh') ? 'Karawitan' : 'Seni'));
 @endphp
@@ -81,11 +82,20 @@
             @else
                 <form method="POST" action="{{ route('workshop.register', $workshop) }}" class="space-y-4" x-data="{ jumlah: {{ (int) old('jumlah_peserta', 1) }}, maksimum: {{ $sisa ?? 99 }} }">
                     @csrf
-                    <x-input name="nama" label="Nama lengkap" :value="old('nama', optional($user?->member)->nama_lengkap)" placeholder="Masukkan nama lengkap" required />
-                    <x-input name="email" label="Email" type="email" :value="old('email', $user?->email)" placeholder="nama@email.com" required />
-                    <x-input name="no_whatsapp" label="Nomor WhatsApp" :value="old('no_whatsapp', optional($user?->member)->no_whatsapp)" placeholder="08xxxxxxxxxx" required />
+                    @if($memberAccount)
+                        <div class="rounded-xl border border-peach/70 bg-cream/60 p-4">
+                            <p class="text-xs font-semibold uppercase tracking-wide text-ink/55">Mendaftar sebagai anggota</p>
+                            <p class="mt-2 font-semibold text-ink">{{ $memberAccount->nama_lengkap }}</p>
+                            <p class="mt-1 text-sm text-ink/70">{{ $user->email }} <span class="mx-1 text-ink/35">&middot;</span> {{ $memberAccount->no_whatsapp }}</p>
+                            <p class="mt-2 text-xs text-ink/55">Data pendaftaran menggunakan informasi profil anggota.</p>
+                        </div>
+                    @else
+                        <x-input name="nama" label="Nama lengkap" :value="old('nama', optional($user?->member)->nama_lengkap)" placeholder="Masukkan nama lengkap" required />
+                        <x-input name="email" label="Email" type="email" :value="old('email', $user?->email)" placeholder="nama@email.com" required />
+                        <x-input name="no_whatsapp" label="Nomor WhatsApp" :value="old('no_whatsapp', optional($user?->member)->no_whatsapp)" placeholder="08xxxxxxxxxx" required />
+                    @endif
                     <div>
-                        <label class="mb-1 block text-sm font-medium text-ink">Jumlah Peserta <span class="text-bata">*</span></label>
+                        <label class="mb-1 block text-sm font-medium text-ink">Jumlah Slot / Peserta <span class="text-bata">*</span></label>
                         <div class="flex items-center justify-between rounded-xl border border-peach bg-cream/40 p-1.5">
                             <button type="button" @click="jumlah = Math.max(1, jumlah - 1)" class="h-9 w-9 rounded-xl bg-ink font-bold text-white transition hover:bg-gold" aria-label="Kurangi jumlah peserta">−</button>
                             <span class="font-semibold" x-text="jumlah"></span>

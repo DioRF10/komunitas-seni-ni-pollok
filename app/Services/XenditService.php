@@ -12,6 +12,19 @@ use RuntimeException;
  */
 class XenditService
 {
+    public function getInvoice(string $invoiceId): array
+    {
+        $secretKey = config('services.xendit.secret_key');
+        if (! $secretKey) {
+            throw new RuntimeException('XENDIT_SECRET_KEY belum dikonfigurasi.');
+        }
+
+        return Http::timeout(20)->withBasicAuth($secretKey, '')
+            ->get('https://api.xendit.co/v2/invoices/'.rawurlencode($invoiceId))
+            ->throw()
+            ->json();
+    }
+
     public function expireInvoice(string $invoiceId): void
     {
         $secretKey = config('services.xendit.secret_key');

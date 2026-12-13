@@ -175,7 +175,7 @@
                 <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full text-amber-700" aria-hidden="true"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
                 <h1 class="mt-3 font-serif text-2xl font-semibold sm:text-3xl">Menunggu Pembayaran</h1>
                 @if($reg->payment_url)
-                    <p class="mx-auto mt-2 max-w-2xl leading-relaxed text-ink/70">Selesaikan pembayaran agar pendaftaran workshop Anda berhasil. Jika baru saja membayar, status akan diperbarui setelah pembayaran kami terima.</p>
+                    <p class="mx-auto mt-2 max-w-2xl leading-relaxed text-ink/70">Selesaikan pembayaran agar pendaftaran workshop Anda berhasil. Jika sudah membayar tetapi status belum berubah, tekan “Periksa status pembayaran”.</p>
                 @else
                     <p class="mx-auto mt-2 max-w-2xl leading-relaxed text-ink/70">Pendaftaran Anda sudah tersimpan. Integrasi pembayaran belum diaktifkan, sehingga status saat ini menunggu pembayaran.</p>
                 @endif
@@ -210,6 +210,7 @@
                     <p class="text-sm text-ink/60">Lihat bukti pembayaran sebagai PDF, lalu unduh atau cetak dari pratinjau PDF.</p>
                 @elseif($reg->status_pembayaran === 'pending')
                     @if($reg->payment_url)<a href="{{ $reg->payment_url }}" class="btn btn-primary inline-flex w-full justify-center sm:w-auto sm:min-w-64">Lanjutkan Pembayaran <span class="ml-2" aria-hidden="true">→</span></a>@endif
+                    @if($reg->xendit_invoice_id)<a href="{{ route('workshop.sukses', $reg->external_id) }}" class="btn btn-outline inline-flex w-full justify-center sm:w-auto">Periksa status pembayaran</a>@endif
                     <form method="POST" action="{{ route('workshop.cancel', $reg->external_id) }}" class="w-full max-w-xs">
                         @csrf
                         <button type="submit" class="w-full rounded-xl border border-red-200 px-4 py-3 text-sm font-semibold text-red-700 transition hover:bg-red-50">Batalkan Pendaftaran</button>
