@@ -18,7 +18,7 @@
                     <div class="flex flex-wrap justify-end gap-2">
                         <a href="{{ route('admin.activities.attendance', $a) }}" class="btn btn-primary btn-sm">Kehadiran</a>
                         <a href="{{ route('admin.activities.edit', $a) }}" class="btn btn-outline btn-sm">Ubah</a>
-                        <form method="POST" action="{{ route('admin.activities.destroy', $a) }}" onsubmit="return confirm('Hapus kegiatan ini?')">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Hapus</button></form>
+                        <form method="POST" action="{{ route('admin.activities.destroy', $a) }}" data-confirm="Hapus kegiatan ini?">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Hapus</button></form>
                     </div>
                 </td>
             </tr>

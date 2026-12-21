@@ -29,7 +29,12 @@
         ['Keuangan Komunitas', 'member.keuangan', 'member.keuangan'],
     ];
 @endphp
-<div x-data="{ open: false }" class="min-h-screen lg:flex">
+<div
+    x-data="{ open: false, confirmOpen: false, confirmMessage: '', confirmForm: null }"
+    @submit.capture="if ($event.target.matches('form[data-confirm]')) { $event.preventDefault(); confirmForm = $event.target; confirmMessage = confirmForm.dataset.confirm; confirmOpen = true; }"
+    @keydown.escape.window="confirmOpen = false; confirmForm = null"
+    class="min-h-screen lg:flex"
+>
     <aside :class="open ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-40 w-64 max-w-[85vw] shrink-0 transform overflow-y-auto overscroll-contain bg-ink pb-5 text-white transition duration-300 lg:sticky lg:top-0 lg:h-screen lg:max-w-none lg:translate-x-0">
         <a href="{{ route('home') }}" class="flex h-24 flex-col items-center justify-center border-b border-white/10 px-5 text-center" aria-label="Ni Pollok - Beranda">
             <img src="{{ asset('images/logo.png') }}" alt="Ni Pollok" class="h-12 max-w-full object-contain brightness-0 invert">
@@ -85,6 +90,23 @@
             <x-alert />
             @yield('content')
         </main>
+    </div>
+    <div x-show="confirmOpen" x-cloak x-transition.opacity class="fixed inset-0 z-[100] flex items-center justify-center bg-ink/55 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="confirmation-title" @click.self="confirmOpen = false; confirmForm = null">
+        <section x-show="confirmOpen" x-transition class="w-full max-w-md rounded-2xl border border-peach/80 bg-white p-6 shadow-2xl sm:p-7">
+            <div class="flex items-start gap-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-700" aria-hidden="true">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13.1a2 2 0 0 0-3.4 0Z"/></svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                    <h2 id="confirmation-title" class="font-serif text-xl font-semibold text-ink">Konfirmasi tindakan</h2>
+                    <p class="mt-2 text-sm leading-relaxed text-ink/70" x-text="confirmMessage"></p>
+                </div>
+            </div>
+            <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                <button type="button" @click="confirmOpen = false; confirmForm = null" class="btn btn-outline justify-center">Batal</button>
+                <button type="button" @click="confirmForm.submit(); confirmOpen = false; confirmForm = null" class="btn btn-danger justify-center">Ya, lanjutkan</button>
+            </div>
+        </section>
     </div>
 </div>
 </body>

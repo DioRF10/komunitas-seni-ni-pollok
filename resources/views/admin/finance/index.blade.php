@@ -52,7 +52,7 @@
                         <td class="whitespace-nowrap text-right font-semibold {{ $t->tipe === 'masuk' ? 'text-emerald-700' : 'text-bata' }}">{{ $t->tipe === 'masuk' ? '+' : '-' }} <x-rupiah :nilai="$t->jumlah" /></td>
                         <td class="text-right">
                             @unless($t->due_id || $t->workshop_registration_id)
-                                <form method="POST" action="{{ route('admin.finance.destroy', $t) }}" onsubmit="return confirm('Hapus transaksi ini?')">@csrf @method('DELETE')<button class="text-xs text-bata underline">Hapus</button></form>
+                                <form method="POST" action="{{ route('admin.finance.destroy', $t) }}" data-confirm="Hapus transaksi ini?">@csrf @method('DELETE')<button class="text-xs text-bata underline">Hapus</button></form>
                             @endunless
                         </td>
                     </tr>

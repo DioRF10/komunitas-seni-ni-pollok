@@ -15,7 +15,7 @@
                 <div class="mt-1 flex items-center gap-2 text-xs text-ink/60"><span class="capitalize">{{ $d->tipe }}</span> &middot; <span>{{ $d->publik ? 'Publik' : 'Internal' }}</span></div>
                 <div class="mt-3 flex flex-wrap gap-2">
                     <a href="{{ route('admin.docs.edit', $d) }}" class="btn btn-outline btn-sm">Ubah</a>
-                    <form method="POST" action="{{ route('admin.docs.destroy', $d) }}" onsubmit="return confirm('Hapus dokumentasi ini?')">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Hapus</button></form>
+                    <form method="POST" action="{{ route('admin.docs.destroy', $d) }}" data-confirm="Hapus dokumentasi ini?">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Hapus</button></form>
                 </div>
             </div>
         </div>

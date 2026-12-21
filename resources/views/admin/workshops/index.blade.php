@@ -21,7 +21,7 @@
                     <div class="flex flex-wrap justify-end gap-2">
                         <a href="{{ route('admin.workshops.show', $w) }}" class="btn btn-primary btn-sm">Peserta</a>
                         <a href="{{ route('admin.workshops.edit', $w) }}" class="btn btn-outline btn-sm">Ubah</a>
-                        <form method="POST" action="{{ route('admin.workshops.destroy', $w) }}" onsubmit="return confirm('Hapus workshop beserta data pendaftarnya?')">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Hapus</button></form>
+                        <form method="POST" action="{{ route('admin.workshops.destroy', $w) }}" data-confirm="Hapus workshop beserta data pendaftarnya?">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Hapus</button></form>
                     </div>
                 </td>
             </tr>

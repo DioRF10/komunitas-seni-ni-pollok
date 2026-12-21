@@ -25,10 +25,10 @@
                     <div class="flex flex-wrap justify-end gap-2">
                         @if($m->status === 'pending')
                             <form method="POST" action="{{ route('admin.members.approve', $m) }}">@csrf<button class="btn btn-primary btn-sm">Setujui</button></form>
-                            <form method="POST" action="{{ route('admin.members.reject', $m) }}" onsubmit="return confirm('Tolak pendaftaran ini?')">@csrf<button class="btn btn-danger btn-sm">Tolak</button></form>
+                            <form method="POST" action="{{ route('admin.members.reject', $m) }}" data-confirm="Tolak pendaftaran ini?">@csrf<button class="btn btn-danger btn-sm">Tolak</button></form>
                         @endif
                         <a href="{{ route('admin.members.edit', $m) }}" class="btn btn-outline btn-sm">Ubah</a>
-                        <form method="POST" action="{{ route('admin.members.destroy', $m) }}" onsubmit="return confirm('Hapus anggota beserta riwayatnya?')">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Hapus</button></form>
+                        <form method="POST" action="{{ route('admin.members.destroy', $m) }}" data-confirm="Hapus anggota beserta riwayatnya?">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Hapus</button></form>
                     </div>
                 </td>
             </tr>

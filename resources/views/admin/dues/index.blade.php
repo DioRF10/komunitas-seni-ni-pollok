@@ -48,7 +48,7 @@
                                     <form method="POST" action="{{ route('admin.dues.verifikasi', $d) }}">@csrf<button class="btn btn-primary btn-sm">{{ $d->metode === 'tunai' ? 'Konfirmasi tunai' : 'Verifikasi transfer' }}</button></form>
                                     <form method="POST" action="{{ route('admin.dues.tolak', $d) }}">@csrf<button class="btn btn-danger btn-sm">Tolak</button></form>
                                 @elseif($d->status === 'belum_bayar')
-                                    <form method="POST" action="{{ route('admin.dues.tunai', $d) }}" onsubmit="return confirm('Catat pembayaran tunai?')">@csrf<button class="btn btn-primary btn-sm">Catat tunai</button></form>
+                                    <form method="POST" action="{{ route('admin.dues.tunai', $d) }}" data-confirm="Catat pembayaran tunai?">@csrf<button class="btn btn-primary btn-sm">Catat tunai</button></form>
                                 @endif
                             </div>
                         </td>

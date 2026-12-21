@@ -17,7 +17,7 @@
                 <td>
                     <div class="flex justify-end gap-2">
                         <a href="{{ route('admin.events.edit', $e) }}" class="btn btn-outline btn-sm">Ubah</a>
-                        <form method="POST" action="{{ route('admin.events.destroy', $e) }}" onsubmit="return confirm('Hapus acara ini?')">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Hapus</button></form>
+                        <form method="POST" action="{{ route('admin.events.destroy', $e) }}" data-confirm="Hapus acara ini?">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Hapus</button></form>
                     </div>
                 </td>
             </tr>
