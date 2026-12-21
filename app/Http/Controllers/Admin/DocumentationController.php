@@ -118,6 +118,6 @@ class DocumentationController extends Controller
         }
         $doc->delete();
 
-        return back()->with('status', 'Dokumentasi dihapus.');
+        return redirect()->route('admin.docs.index')->with('status', 'Dokumentasi dihapus.');
     }
 }
