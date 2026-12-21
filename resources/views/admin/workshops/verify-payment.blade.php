@@ -91,13 +91,13 @@
                 @if($registration->terverifikasi)
                     <p class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-800">
                         <span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100" aria-hidden="true">✓</span>
-                        Bukti pembayaran sudah diperiksa pengurus
+                        Pembayaran sudah terverifikasi. Tidak perlu diperiksa lagi.
                     </p>
                 @elseif($registration->status_pembayaran === 'paid')
                     <p class="text-sm text-ink/65">Tandai setelah bukti pembayaran selesai diperiksa.</p>
                     <form method="POST" action="{{ route('admin.registrations.verifikasi', $registration) }}">
                         @csrf
-                        <button class="btn btn-primary w-full sm:w-auto">Tandai sudah diperiksa</button>
+                        <button class="btn btn-primary w-full sm:w-auto">Verifikasi pembayaran</button>
                     </form>
                 @else
                     <p class="text-sm text-ink/60">Tanda pemeriksaan tersedia setelah pembayaran berstatus lunas.</p>

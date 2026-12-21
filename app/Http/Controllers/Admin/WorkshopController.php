@@ -67,7 +67,7 @@ class WorkshopController extends Controller
 
             $statusLabel = match (true) {
                 $status === 'paid' && $gratis => 'Gratis — tidak memerlukan pembayaran',
-                $xenditConfirmed => 'Pembayaran Terverifikasi',
+                $xenditConfirmed => 'Lunas',
                 $status === 'paid' => 'Lunas, konfirmasi pembayaran belum lengkap',
                 in_array($status, ['pending', 'unpaid', 'belum_bayar'], true) => 'Belum Dibayar',
                 in_array($status, ['failed', 'failure', 'gagal'], true) => 'Gagal',
@@ -139,14 +139,17 @@ class WorkshopController extends Controller
     public function verifikasi(WorkshopRegistration $registration)
     {
         abort_unless($registration->status_pembayaran === 'paid', 422, 'Hanya peserta yang sudah membayar yang dapat diverifikasi.');
-        $registration->update(['terverifikasi' => true]);
-        return back()->with('status', 'Bukti pembayaran ditandai sudah diperiksa.');
+
+        $updated = WorkshopRegistration::query()
+            ->whereKey($registration->id)
+            ->where('terverifikasi', false)
+            ->update(['terverifikasi' => true]);
+
+        if (! $updated) {
+            return back()->with('status', 'Pembayaran peserta ini sudah terverifikasi sebelumnya.');
+        }
+
+        return back()->with('status', 'Pembayaran peserta berhasil diverifikasi.');
     }
 
-    public function hadir(WorkshopRegistration $registration)
-    {
-        abort_unless($registration->terverifikasi, 422, 'Verifikasi peserta terlebih dahulu.');
-        $registration->update(['hadir' => ! $registration->hadir]);
-        return back();
-    }
 }

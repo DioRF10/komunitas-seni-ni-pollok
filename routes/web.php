@@ -75,7 +75,6 @@ Route::middleware(['auth', 'role:pengurus'])->prefix('pengurus')->name('admin.')
     Route::get('workshop/verifikasi-pembayaran', [Admin\WorkshopController::class, 'verifyPayment'])->name('workshops.verify-payment');
     Route::resource('workshop', Admin\WorkshopController::class)->parameters(['workshop' => 'workshop'])->names('workshops');
     Route::post('peserta/{registration}/verifikasi', [Admin\WorkshopController::class, 'verifikasi'])->name('registrations.verifikasi');
-    Route::post('peserta/{registration}/hadir', [Admin\WorkshopController::class, 'hadir'])->name('registrations.hadir');
 
     Route::resource('acara', Admin\EventController::class)->parameters(['acara' => 'event'])->names('events')->except('show');
     Route::resource('dokumentasi', Admin\DocumentationController::class)->parameters(['dokumentasi' => 'doc'])->names('docs')->except('show');
