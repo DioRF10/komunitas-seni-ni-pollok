@@ -27,7 +27,7 @@
         <x-select name="tipe" label="Jenis" :options="['keluar' => 'Kas keluar', 'masuk' => 'Kas masuk']" />
         <x-select name="kategori" label="Kategori" :options="array_combine(['perlengkapan','konsumsi','transportasi','kebutuhan komunitas','donasi','lainnya'], ['Perlengkapan','Konsumsi','Transportasi','Kebutuhan komunitas','Donasi / pemasukan lain','Lainnya'])" />
         <x-input name="jumlah" label="Jumlah (Rp)" type="number" min="1" required />
-        <x-input name="tanggal" label="Tanggal" type="date" :value="now()->format('Y-m-d')" required />
+        <x-input name="tanggal" label="Tanggal" type="date" :value="now()->format('Y-m-d')" :max="now()->format('Y-m-d')" required />
         <x-input name="keterangan" label="Keterangan" placeholder="mis. beli kain kostum" />
         <button class="btn btn-primary w-full">Simpan</button>
         <p class="text-xs text-ink/50">Iuran lunas dan pembayaran workshop tercatat otomatis sebagai kas masuk.</p>

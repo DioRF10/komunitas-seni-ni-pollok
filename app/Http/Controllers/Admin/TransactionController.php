@@ -32,8 +32,10 @@ class TransactionController extends Controller
             'tipe' => 'required|in:masuk,keluar',
             'kategori' => 'required|string|max:50',
             'jumlah' => 'required|integer|min:1',
-            'tanggal' => 'required|date',
+            'tanggal' => 'required|date|before_or_equal:today',
             'keterangan' => 'nullable|string|max:255',
+        ], [
+            'tanggal.before_or_equal' => 'Tanggal transaksi tidak boleh melebihi tanggal hari ini.',
         ]);
 
         Transaction::create($data + ['created_by' => auth()->id()]);
